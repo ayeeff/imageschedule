@@ -1,12 +1,6 @@
 {
   "updatedAt": "2026-11-26T10:53:14.008Z",
   "completed": {
-    "karachi": {
-      "status": "ok",
-      "mode": "full-area",
-      "model": "@cf/black-forest-labs/flux-2-klein-9b",
-      "r2At": "2026-11-26T08:19:05.366Z"
-    },
     "delhi": {
       "status": "ok",
       "mode": "full-area",
