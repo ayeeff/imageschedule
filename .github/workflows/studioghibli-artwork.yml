@@ -8,7 +8,7 @@ on:
       limit:
         description: "Number of cities to generate in this wave"
         required: false
-        default: "3"
+        default: "5"
       cities:
         description: "Optional comma-separated city slugs (e.g. berlin,amsterdam)"
         required: false
@@ -35,13 +35,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Generate Studio Ghibli AI artwork wave
+      - name: Generate Studio Ghibli AI artwork wave (Cloudflare Workers AI FLUX.2)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          WAVE_LIMIT: ${{ github.event.inputs.limit || '3' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WAVE_LIMIT: ${{ github.event.inputs.limit || '5' }}
           WAVE_CITIES: ${{ github.event.inputs.cities || '' }}
         run: node scripts/generate_ghibli_wave.mjs
 

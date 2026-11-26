@@ -1,18 +1,19 @@
 /**
  * scripts/generate_ghibli_wave.mjs
  *
- * Scheduled GitHub Actions artwork generator for Studio Ghibli isometric city cores.
- * Reads targets.json + state/patched.json, generates 4 quadrants (2x2) per city using
- * @google/genai (gemini-2.5-flash-image) conditioned on:
- *   - refs/<slug>/<slug>-ref-<qx>-<qy>.jpg (geographic layout)
- *   - ghibli_ref.jpg (exact Studio Ghibli pixel-art color scheme & style)
+ * Scheduled GitHub Actions artwork generator for Studio Ghibli isometric city cores
+ * using Cloudflare Workers AI (@cf/black-forest-labs/flux-2-klein-9b) with dual-image
+ * conditioning:
+ *   - input_image_0: refs/<slug>/<slug>-ref-<qx>-<qy>.jpg (exact geographic layout)
+ *   - input_image_1: ghibli_ref.jpg (exact Studio Ghibli pixel-art palette & style)
+ *
+ * Zero external npm dependencies (uses Node 22 built-in fetch + FormData + Blob).
  * Saves outputs to artwork/<slug>/<slug>-ai-<qx>-<qy>.jpg and updates state/patched.json.
- * Exits cleanly on HTTP 429 / RESOURCE_EXHAUSTED so the next scheduled run resumes automatically.
+ * Exits cleanly on HTTP 429 / quota limit so the next scheduled run resumes automatically.
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { GoogleGenAI } from "@google/genai";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGETS_PATH = path.join(ROOT, "targets.json");
@@ -21,17 +22,17 @@ const STYLE_REF_PATH = path.join(ROOT, "ghibli_ref.jpg");
 const REFS_DIR = path.join(ROOT, "refs");
 const ARTWORK_DIR = path.join(ROOT, "artwork");
 
-const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b";
 const QUAD_NAMES = { "0,0": "NW", "1,0": "NE", "0,1": "SW", "1,1": "SE" };
 
 function parseArgs(argv) {
-  let limit = Number(process.env.WAVE_LIMIT || 3);
+  let limit = Number(process.env.WAVE_LIMIT || 5);
   let cities = (process.env.WAVE_CITIES || "")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
   for (const a of argv) {
-    if (a.startsWith("--limit=")) limit = Math.max(1, Number(a.slice(8)) || 3);
+    if (a.startsWith("--limit=")) limit = Math.max(1, Number(a.slice(8)) || 5);
     else if (a.startsWith("--cities=")) {
       cities = a.slice(9).split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
     }
@@ -56,63 +57,74 @@ function saveState(state) {
 
 function buildPrompt(slug, qx, qy) {
   const quad = QUAD_NAMES[`${qx},${qy}`];
-  return [
-    `Generate a 1:1 square high-resolution crisp isometric pixel-art / cel-shaded architectural map tile for the ${quad} quadrant (${qx},${qy}) of central ${slug}.`,
-    `Image 1 is the exact geographic layout to preserve; Image 2 is the exact Studio Ghibli pixel-art color palette and architectural style to match.`,
-    `CRITICAL REQUIREMENTS:`,
-    `1. Exact geographic alignment: keep every road, intersection, park, river, coastline, railway, and city block in the exact same position and orientation as Image 1.`,
-    `2. Crisp, distinct individual 3D isometric buildings (NOT a blur): dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), cool slate-teal shaded sides (#446273 / #334e5e), tidy dark windows, mossy meadow-green & mint-teal rooftops (#6ea855 / #4db3a2), and occasional warm terracotta brick roofs (#cc6b47).`,
-    `3. Exact Image 2 color scheme: calm warm sandy-beige roads (#d6b68b / #c49f74), mint-teal water (#4db3a2), lush stepped green park trees (#86bd60 / #437544) with warm marigold accents (#e8a848).`,
-    `4. Subtle Studio Ghibli touches: tiny map-scale Totoro in a green park clearing, tiny black cat Jiji on a terracotta roof, or tiny soot sprites near shaded alleys.`,
-    `5. Full-bleed edge-to-edge orthographic isometric map tile: NO borders, NO frames, NO text, NO sky horizon.`,
-  ].join("\n");
+  return (
+    `Transform image 0 (orthographic isometric city map of ${slug}, ${quad} quadrant) into the exact crisp ` +
+    `hand-drawn Studio Ghibli pixel-art and cel-shaded architectural style and color palette of image 1. ` +
+    `Keep every road, intersection, river, coastline, railway, park, and city block in the exact same position ` +
+    `and orientation as image 0 so adjacent tiles stitch seamlessly. Render crisp, distinct 3D isometric buildings ` +
+    `(not a blur) with dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), cool ` +
+    `slate-teal shaded sides (#446273), mossy meadow-green and mint-teal rooftops (#6ea855, #4db3a2), ` +
+    `occasional warm terracotta brick roofs (#cc6b47), calm warm sandy-beige roads (#d6b68b), mint-teal water ` +
+    `(#4db3a2), lush stepped green park trees with marigold orange flowers (#e8a848), and subtle map-scale ` +
+    `Studio Ghibli touches (a tiny Totoro in a park clearing or black cat Jiji on a terracotta roof). ` +
+    `Full-bleed edge-to-edge isometric map tile, no borders, no frames, no text, no sky horizon.`
+  );
 }
 
-function isQuotaError(err) {
-  const msg = String(err?.message || err || "").toUpperCase();
-  return msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("QUOTA");
+function isQuotaError(status, msg) {
+  const u = String(msg || "").toUpperCase();
+  return status === 429 || u.includes("429") || u.includes("QUOTA") || u.includes("RATE LIMIT") || u.includes("LIMIT EXCEEDED");
 }
 
-async function generateQuadrant(ai, styleB64, slug, qx, qy) {
+async function generateQuadrant(accountId, token, styleBuf, slug, qx, qy) {
   const refPath = path.join(REFS_DIR, slug, `${slug}-ref-${qx}-${qy}.jpg`);
   if (!fs.existsSync(refPath)) throw new Error(`Missing ref image: ${refPath}`);
-  const refB64 = fs.readFileSync(refPath).toString("base64");
+  const refBuf = fs.readFileSync(refPath);
 
-  const res = await ai.models.generateContent({
-    model: MODEL,
-    config: {
-      responseModalities: ["TEXT", "IMAGE"],
-    },
-    contents: [
-      {
-        role: "user",
-        parts: [
-          { inlineData: { mimeType: "image/jpeg", data: refB64 } },
-          { inlineData: { mimeType: "image/jpeg", data: styleB64 } },
-          { text: buildPrompt(slug, qx, qy) },
-        ],
-      },
-    ],
+  const form = new FormData();
+  form.append("prompt", buildPrompt(slug, qx, qy));
+  form.append("input_image_0", new Blob([refBuf], { type: "image/jpeg" }), `${slug}-ref-${qx}-${qy}.jpg`);
+  form.append("input_image_1", new Blob([styleBuf], { type: "image/jpeg" }), "ghibli_ref.jpg");
+  form.append("width", "1024");
+  form.append("height", "1024");
+
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${MODEL}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
   });
 
-  const parts = res?.candidates?.[0]?.content?.parts || [];
-  const imgPart = parts.find((p) => p.inlineData?.data);
-  if (!imgPart) {
-    throw new Error(`Model returned no image data for ${slug} (${qx},${qy})`);
+  const ct = res.headers.get("content-type") || "";
+  if (!res.ok) {
+    const txt = (await res.text()).slice(0, 400);
+    const err = new Error(`HTTP ${res.status}: ${txt}`);
+    err.status = res.status;
+    throw err;
   }
-  const ext = (imgPart.inlineData.mimeType || "").includes("png") ? "png" : "jpg";
+
+  let imgBuf;
+  if (ct.includes("application/json")) {
+    const j = await res.json();
+    const b64 = j?.result?.image;
+    if (!b64) throw new Error(`No image in JSON response for ${slug} (${qx},${qy})`);
+    imgBuf = Buffer.from(b64, "base64");
+  } else {
+    imgBuf = Buffer.from(await res.arrayBuffer());
+  }
+
   const outDir = path.join(ARTWORK_DIR, slug);
   fs.mkdirSync(outDir, { recursive: true });
-  const outPath = path.join(outDir, `${slug}-ai-${qx}-${qy}.${ext}`);
-  fs.writeFileSync(outPath, Buffer.from(imgPart.inlineData.data, "base64"));
-  console.log(`  [OK] ${path.relative(ROOT, outPath)} (${(fs.statSync(outPath).size / 1024).toFixed(0)} KB)`);
+  const outPath = path.join(outDir, `${slug}-ai-${qx}-${qy}.jpg`);
+  fs.writeFileSync(outPath, imgBuf);
+  console.log(`  [OK] ${path.relative(ROOT, outPath)} (${(imgBuf.length / 1024).toFixed(0)} KB)`);
   return outPath;
 }
 
 async function main() {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-  if (!apiKey) {
-    console.error("Missing GEMINI_API_KEY environment variable. Add it in GitHub Repo Settings -> Secrets -> Actions.");
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (!accountId || !token) {
+    console.error("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN secret.");
     process.exit(1);
   }
 
@@ -125,7 +137,7 @@ async function main() {
     .filter((slug) => !doneSet.has(slug))
     .slice(0, limit);
 
-  console.log(`=== Studio Ghibli Artwork Wave (model=${MODEL}) ===`);
+  console.log(`=== Studio Ghibli Artwork Wave (Cloudflare Workers AI: ${MODEL}) ===`);
   console.log(`Completed: ${doneSet.size}/${targets.length} | Queued this run: ${queue.length} (${queue.join(", ") || "none"})`);
 
   if (queue.length === 0) {
@@ -133,8 +145,7 @@ async function main() {
     return;
   }
 
-  const ai = new GoogleGenAI({ apiKey });
-  const styleB64 = fs.readFileSync(STYLE_REF_PATH).toString("base64");
+  const styleBuf = fs.readFileSync(STYLE_REF_PATH);
 
   let hitQuota = false;
   let newFiles = 0;
@@ -151,13 +162,13 @@ async function main() {
           continue;
         }
         try {
-          await generateQuadrant(ai, styleB64, slug, qx, qy);
+          await generateQuadrant(accountId, token, styleBuf, slug, qx, qy);
           okCount++;
           newFiles++;
         } catch (err) {
           console.error(`  [ERR] ${slug} (${qx},${qy}): ${err.message}`);
-          if (isQuotaError(err)) {
-            console.log("  Quota reached (429) — stopping wave cleanly to preserve progress.");
+          if (isQuotaError(err.status, err.message)) {
+            console.log("  Quota/rate limit reached — stopping wave cleanly to preserve progress.");
             hitQuota = true;
             break;
           }
@@ -167,7 +178,7 @@ async function main() {
     }
 
     if (okCount === 4) {
-      state.completed[slug] = { status: "ok", quads: 4, generatedAt: new Date().toISOString() };
+      state.completed[slug] = { status: "ok", quads: 4, model: MODEL, generatedAt: new Date().toISOString() };
       saveState(state);
       console.log(`  [DONE] ${slug} (4/4 quadrants saved)`);
     }
