@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T05:30:50.089Z",
+  "updatedAt": "2026-11-26T06:32:01.394Z",
   "completed": {
     "melbourne": {
       "status": "ok",
@@ -664,6 +664,26 @@
       "status": "ok",
       "model": "@cf/black-forest-labs/flux-2-klein-9b",
       "r2At": "2026-11-26T05:30:50.089Z"
+    },
+    "newyork": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:31:15.791Z"
+    },
+    "seoul": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:31:17.725Z"
+    },
+    "paris": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:31:26.643Z"
+    },
+    "nanjing": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:32:01.394Z"
     }
   }
 }
