@@ -1,0 +1,10 @@
+{
+  "updatedAt": "2026-11-26T02:05:00.000Z",
+  "completed": {
+    "tokyo": { "status": "ok", "quads": 4 },
+    "melbourne": { "status": "ok", "quads": 4 },
+    "doha": { "status": "ok", "quads": 4 },
+    "beijing": { "status": "ok", "quads": 4 },
+    "hongkong": { "status": "ok", "quads": 4 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "imageschedule",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled GitHub Actions generator for Studio Ghibli 2048x2048 isometric city core artwork (137 global cities).",
+  "scripts": {
+    "wave": "node scripts/generate_ghibli_wave.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}

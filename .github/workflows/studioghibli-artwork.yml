@@ -1,0 +1,58 @@
+name: Studio Ghibli AI Artwork Schedule
+
+on:
+  schedule:
+    - cron: "30 */5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of cities to generate in this wave"
+        required: false
+        default: "3"
+      cities:
+        description: "Optional comma-separated city slugs (e.g. berlin,amsterdam)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studioghibli-artwork
+  cancel-in-progress: false
+
+jobs:
+  generate-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Studio Ghibli AI artwork wave
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WAVE_LIMIT: ${{ github.event.inputs.limit || '3' }}
+          WAVE_CITIES: ${{ github.event.inputs.cities || '' }}
+        run: node scripts/generate_ghibli_wave.mjs
+
+      - name: Commit and push generated artwork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artwork/ state/patched.json
+          if git diff --cached --quiet; then
+            echo "No new artwork generated in this wave."
+          else
+            COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
+            git commit -m "Add Studio Ghibli AI artwork wave (${COUNT}/137 cities)"
+            git push
+          fi
