@@ -1,0 +1,815 @@
+{
+  "updatedAt": "2026-11-26T15:35:22.025Z",
+  "completed": {
+    "hongkong": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:25:49.552Z"
+    },
+    "berlin": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:29:11.604Z"
+    },
+    "amsterdam": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:32:32.614Z"
+    },
+    "chongqing": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:35:57.136Z"
+    },
+    "delhi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:38:41.729Z"
+    },
+    "shanghai": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:41:34.296Z"
+    },
+    "karachi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:42:32.723Z"
+    },
+    "newyork": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:45:16.090Z"
+    },
+    "london": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:47:54.124Z"
+    },
+    "paris": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:50:41.070Z"
+    },
+    "singapore": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:53:49.107Z"
+    },
+    "seoul": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:56:34.855Z"
+    },
+    "sydney": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T11:59:35.391Z"
+    },
+    "melbourne": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:03:09.641Z"
+    },
+    "tokyo": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:06:54.753Z"
+    },
+    "shenzhen": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:10:01.061Z"
+    },
+    "chengdu": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:12:50.736Z"
+    },
+    "guangzhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:15:35.407Z"
+    },
+    "suzhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:18:47.216Z"
+    },
+    "hangzhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:22:01.221Z"
+    },
+    "wuhan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:24:41.205Z"
+    },
+    "nanjing": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:27:30.545Z"
+    },
+    "tianjin": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:29:51.973Z"
+    },
+    "ningbo": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:32:19.026Z"
+    },
+    "qingdao": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:34:48.798Z"
+    },
+    "wuxi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:37:07.775Z"
+    },
+    "changsha": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:39:25.682Z"
+    },
+    "zhengzhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:41:44.395Z"
+    },
+    "foshan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:44:11.295Z"
+    },
+    "hefei": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:46:41.631Z"
+    },
+    "jinan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:49:11.345Z"
+    },
+    "xian": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:51:38.117Z"
+    },
+    "osaka": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:54:21.402Z"
+    },
+    "taipei": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:56:50.642Z"
+    },
+    "mumbai": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T12:59:17.616Z"
+    },
+    "jakarta": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:01:40.426Z"
+    },
+    "bangkok": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:04:07.889Z"
+    },
+    "nagoya": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:06:35.669Z"
+    },
+    "moscow": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:09:09.245Z"
+    },
+    "istanbul": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:11:39.203Z"
+    },
+    "madrid": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:14:25.604Z"
+    },
+    "milan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:16:48.603Z"
+    },
+    "frankfurt": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:19:19.415Z"
+    },
+    "munich": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:21:46.504Z"
+    },
+    "barcelona": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:24:13.094Z"
+    },
+    "rome": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:26:32.658Z"
+    },
+    "dublin": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:28:48.809Z"
+    },
+    "zurich": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:31:08.782Z"
+    },
+    "brussels": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:33:31.703Z"
+    },
+    "vienna": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:35:48.275Z"
+    },
+    "stockholm": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:38:05.133Z"
+    },
+    "dubai": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:40:27.572Z"
+    },
+    "riyadh": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:42:57.962Z"
+    },
+    "losangeles": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:45:21.959Z"
+    },
+    "chicago": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:47:53.230Z"
+    },
+    "sanfrancisco": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:50:23.101Z"
+    },
+    "dallas": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:52:47.195Z"
+    },
+    "houston": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:55:12.093Z"
+    },
+    "washingtondc": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:57:33.223Z"
+    },
+    "boston": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T13:59:53.733Z"
+    },
+    "atlanta": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:02:19.661Z"
+    },
+    "seattle": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:04:46.800Z"
+    },
+    "miami": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:07:33.192Z"
+    },
+    "philadelphia": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:10:05.163Z"
+    },
+    "phoenix": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:12:32.678Z"
+    },
+    "detroit": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:15:01.243Z"
+    },
+    "minneapolis": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:17:33.145Z"
+    },
+    "sandiego": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:20:05.140Z"
+    },
+    "denver": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:22:35.965Z"
+    },
+    "austin": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:25:01.201Z"
+    },
+    "toronto": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:27:19.834Z"
+    },
+    "mexicocity": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:29:42.588Z"
+    },
+    "saopaulo": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:32:10.779Z"
+    },
+    "buenosaires": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:34:40.021Z"
+    },
+    "dhaka": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:35:38.644Z"
+    },
+    "lagos": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:36:31.806Z"
+    },
+    "kinshasa": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:37:27.622Z"
+    },
+    "hochiminh": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:38:19.831Z"
+    },
+    "bangalore": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:39:15.882Z"
+    },
+    "shijiazhuang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:40:15.348Z"
+    },
+    "lahore": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:41:11.471Z"
+    },
+    "harbin": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:42:06.893Z"
+    },
+    "dongguan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:42:57.738Z"
+    },
+    "cairo": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:43:52.162Z"
+    },
+    "lima": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:44:41.965Z"
+    },
+    "hyderabad": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:45:35.890Z"
+    },
+    "weifang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:46:32.346Z"
+    },
+    "shenyang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:47:33.779Z"
+    },
+    "kualalumpur": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:48:29.435Z"
+    },
+    "tehran": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:49:27.238Z"
+    },
+    "nanning": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:50:24.097Z"
+    },
+    "hanoi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:51:17.031Z"
+    },
+    "kunming": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:52:12.569Z"
+    },
+    "fuzhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:53:04.445Z"
+    },
+    "baghdad": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:54:03.668Z"
+    },
+    "bogota": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:54:57.272Z"
+    },
+    "ahmedabad": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:55:54.003Z"
+    },
+    "dalian": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:56:52.569Z"
+    },
+    "yangon": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:57:48.909Z"
+    },
+    "yantai": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:58:47.650Z"
+    },
+    "luoyang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T14:59:50.267Z"
+    },
+    "riodejaneiro": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:00:43.769Z"
+    },
+    "chennai": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:01:43.296Z"
+    },
+    "khartoum": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:02:40.470Z"
+    },
+    "santiago": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:03:50.723Z"
+    },
+    "nanchang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:04:52.555Z"
+    },
+    "belohorizonte": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:06:17.425Z"
+    },
+    "fortlauderdale": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:07:21.676Z"
+    },
+    "pune": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:08:38.488Z"
+    },
+    "puebla": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:09:32.594Z"
+    },
+    "huizhou": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:10:31.843Z"
+    },
+    "guiyang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:11:35.117Z"
+    },
+    "surat": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:12:38.612Z"
+    },
+    "ankara": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:13:44.958Z"
+    },
+    "addisababa": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:14:55.544Z"
+    },
+    "abidjan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:16:04.943Z"
+    },
+    "saintpetersburg": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:17:13.875Z"
+    },
+    "nairobi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:18:20.977Z"
+    },
+    "anyang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:19:23.166Z"
+    },
+    "alexandria": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:20:21.472Z"
+    },
+    "kabul": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:21:26.884Z"
+    },
+    "taiyuan": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:22:29.385Z"
+    },
+    "johannesburg": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:23:26.050Z"
+    },
+    "mesa": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:24:19.047Z"
+    },
+    "daressalaam": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:25:14.169Z"
+    },
+    "jeddah": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:26:09.192Z"
+    },
+    "riverside": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:27:10.489Z"
+    },
+    "sanbernardino": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:28:08.373Z"
+    },
+    "kolkata": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:29:14.611Z"
+    },
+    "casablanca": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:30:06.574Z"
+    },
+    "tacoma": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:31:12.592Z"
+    },
+    "bamako": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:32:25.225Z"
+    },
+    "zhaoqing": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:33:28.075Z"
+    },
+    "pyongyang": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:34:21.519Z"
+    },
+    "urumqi": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T15:35:22.024Z"
+    }
+  }
+}
