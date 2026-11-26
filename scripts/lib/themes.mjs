@@ -34,22 +34,22 @@ export const THEMES = {
     styleRef: "cyber_ref.jpg",
     styleMime: "image/jpeg",
     stateFile: "state/r2-full-cyberpunk.json",
-    bg: { r: 74, g: 88, b: 102, alpha: 1 },
-    modulate: { brightness: 1.18, saturation: 1.08 },
+    bg: { r: 46, g: 58, b: 72, alpha: 1 },
     alreadyOnR2: [],
     prompt: (slug, quad) =>
       `Transform image 0 (orthographic isometric city map of ${slug}, tile ${quad}) into the exact crisp ` +
-      `bright golden-hour daylight Cyberpunk Night City architectural pixel-art style and color palette of image 1. ` +
-      `Keep every road, intersection, river, coastline, railway, park, and city block in the exact same position ` +
-      `and orientation as image 0 so adjacent tiles stitch seamlessly. Render bright, high-visibility, razor-sharp 3D ` +
-      `isometric futuristic megabuildings and concrete-and-steel towers (#6b7f91, #9aaab8, #cbbba0) bathed in warm ` +
-      `late-afternoon golden sunlight (#f2c57c), accented with vibrant glowing cyan (#00eaff), hot coral-magenta ` +
-      `(#ff3d8a), and warm amber (#ffbe3b) holographic billboards and neon roof trim, yellow-ochre industrial ` +
-      `rooftop cranes and gantries (#d9a326), bright sunlit slate asphalt avenues (#56606d) with crisp lane markings, ` +
-      `and bright steel-teal waterways (#4c8599). Bright, clear daylight-dusk exposure — never pitch-black or dark. ` +
-      `Full-bleed edge-to-edge isometric map tile, no borders, no frames, no text labels, no sky horizon.`,
+      `Cyberpunk 2077 Night City architectural pixel-art style and color palette of image 1 under even, glare-free ` +
+      `overcast twilight lighting. Keep every road, intersection, river, coastline, railway, park, and city block in ` +
+      `the exact same position and orientation as image 0 so adjacent tiles stitch seamlessly. Render crisp, evenly lit ` +
+      `3D isometric futuristic megabuildings with slate-blue and gunmetal steel-concrete facades (#3b4c5e, #54687a, ` +
+      `#738494), crisp 1px dark architectural outlines (#18212b), vibrant neon cyan (#00e5ff), hot magenta (#ff3385), ` +
+      `and warm amber (#ffaa2b) holographic billboards and lit window grids, industrial yellow rooftop cranes (#c9972c), ` +
+      `clean medium-dark slate asphalt avenues (#2f3844) with crisp lane markings, and deep steel-teal waterways (#2b5769). ` +
+      `Even, matte, balanced mid-tone contrast — strictly NO sun glare, NO lens flare, NO bloom, NO blown-out white or ` +
+      `yellow highlights, and never pitch-black. Full-bleed edge-to-edge isometric map tile, no borders, no frames, ` +
+      `no text labels, no sky horizon.`,
     safePrompt: (slug) =>
-      `Bright golden-hour sunlit isometric pixel-art futuristic cyberpunk city map illustration of ${slug} matching the bright sunlit concrete towers, glowing cyan and coral billboards, and warm amber lighting of image 1, strictly preserving the exact roads, rivers, parks, and building blocks of image 0. High visibility, bright exposure, no text, no borders.`,
+      `Evenly lit, glare-free isometric pixel-art Cyberpunk Night City map illustration of ${slug} matching the slate-blue megabuildings, crisp dark outlines, and vibrant cyan, magenta, and amber neon signs of image 1, strictly preserving the exact roads, rivers, parks, and building blocks of image 0. Balanced mid-tone exposure, no sun glare, no bloom, no text, no borders.`,
   },
 
   sinosphere: {
