@@ -394,17 +394,25 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
     console.warn(`  [WARN] ${slug}: no satellite.pmtiles (${err.message?.slice(0, 80)}), falling back to ${baseKey}`);
   }
 
-  const z14Tiles = [...tileMap.values()].filter((t) => t.z === 14);
-  if (z14Tiles.length === 0) throw new Error(`No z14 tiles found in ${baseKey}`);
+  const existingZ14 = [...tileMap.values()].filter((t) => t.z === 14);
+  if (existingZ14.length === 0) throw new Error(`No z14 tiles found in ${baseKey}`);
 
-  const minX = Math.min(...z14Tiles.map((t) => t.x));
-  const maxX = Math.max(...z14Tiles.map((t) => t.x));
-  const minY = Math.min(...z14Tiles.map((t) => t.y));
-  const maxY = Math.max(...z14Tiles.map((t) => t.y));
+  const minX = Math.min(...existingZ14.map((t) => t.x));
+  const maxX = Math.max(...existingZ14.map((t) => t.x));
+  const minY = Math.min(...existingZ14.map((t) => t.y));
+  const maxY = Math.max(...existingZ14.map((t) => t.y));
   const gridW = maxX - minX + 1;
   const gridH = maxY - minY + 1;
 
-  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, ref=${satPm ? "satellite" : "base"})`);
+  // Fill 100% of the rectangular z14 bounding box so there are ZERO missing corner/edge tiles
+  const z14Tiles = [];
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      z14Tiles.push({ z: 14, x, y });
+    }
+  }
+
+  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} full rect, ref=${satPm ? "satellite" : "base"})`);
 
   const aiGrid = [];
   const pending = [...z14Tiles];
@@ -434,8 +442,6 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
           const zx = t14.x * n + tx;
           const zy = t14.y * n + ty;
           const key = `${z}/${zx}/${zy}`;
-          // Only overwrite/write tiles within the archive's original footprint (or always for z14)
-          if (z > 14 && !tileMap.has(key)) continue;
           const tileBuf = await sharp(mosaic.raw, { raw: { width: mosaic.width, height: mosaic.height, channels: 4 } })
             .extract({
               left: Math.round(baseLeft + tx * sw),
