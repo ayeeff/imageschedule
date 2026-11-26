@@ -93,4 +93,29 @@ export const THEMES = {
     safePrompt: (slug) =>
       `Crisp daylight isometric pixel-art architectural city map illustration of ${slug} in classic SimCity / isometric.nyc style matching image 1, strictly preserving the exact roads, rivers, parks, and buildings of image 0. No text, no borders.`,
   },
+
+  rainforest: {
+    suffix: "rainforest",
+    baseSuffix: "studioghibli",
+    label: "Rainforest Solarpunk 3D Pixel Art",
+    styleRef: "rainforest_ref.jpg",
+    styleMime: "image/jpeg",
+    stateFile: "state/r2-patched-rainforest.json",
+    bg: { r: 79, g: 138, b: 71, alpha: 1 },
+    alreadyOnR2: [],
+    prompt: (slug, quad) =>
+      `Transform image 0 (orthographic isometric city map of ${slug}, ${quad} quadrant) into the exact crisp ` +
+      `overgrown rainforest solarpunk anime pixel-art architectural style and lush daylight palette of image 1. ` +
+      `Keep every road, intersection, river, coastline, railway, park, and city block in the exact same position ` +
+      `and orientation as image 0 so adjacent tiles stitch seamlessly. Render crisp, distinct 3D isometric ` +
+      `multi-tiered weathered cedar and teak timber buildings (#6b472d, #8c5d38) with dark forest-ink outlines ` +
+      `(#1d2b22), sun-baked terracotta and rust-red gabled roofs (#c9643b, #b85634), elevated timber-and-steel ` +
+      `skybridges linking stacked rooftops, lush cascading emerald rainforest vines, rooftop potted gardens, ` +
+      `dense tropical canopy trees (#2d6e36, #4fa347, #8bc34a) with occasional bright coral-red flower clusters ` +
+      `(#e05246), sun-dappled cobblestone alleys and warm stone streets (#c9b79c), and clear turquoise-jade ` +
+      `rainforest rivers and waterways (#3b9c8f). ` +
+      `Full-bleed edge-to-edge isometric map tile, no borders, no frames, no text, no sky horizon.`,
+    safePrompt: (slug) =>
+      `Crisp daylight isometric pixel-art architectural city map illustration of ${slug} in lush overgrown tropical rainforest timber-village and terracotta-roof style matching image 1, strictly preserving the exact roads, rivers, parks, and building footprints of image 0. No text, no borders.`,
+  },
 };

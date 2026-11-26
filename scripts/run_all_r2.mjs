@@ -2,12 +2,12 @@
  * scripts/run_all_r2.mjs
  *
  * Theme-driven Cloudflare Workers AI (@cf/black-forest-labs/flux-2-klein-9b) -> Cloudflare R2 pipeline.
- * Supports THEME=studioghibli | cyberpunk | sinosphere | isometric (or --theme=<name>).
+ * Supports THEME=studioghibli | cyberpunk | sinosphere | isometric | rainforest (or --theme=<name>).
  *
  * For each remaining city in targets.json:
  *  1. Generates 4 high-res 1024x1024 quadrants using dual-image FLUX.2 Klein 9B (auto-retry with FLUX.2 Dev on 3030/5xx).
  *  2. Saves raw AI quadrants to R2: globe/data/<slug>-2d/<theme>-ai/<slug>-ai-<qx>-<qy>.jpg
- *  3. Downloads globe/data/<slug>-2d/<slug>-<theme>.pmtiles from R2.
+ *  3. Downloads globe/data/<slug>-2d/<slug>-<baseSuffix|theme>.pmtiles from R2.
  *  4. Seam-blends the 2048x2048 mosaic with sharp, slices z14/z15/z16 tiles, refreshes z13/z12 parents,
  *     verifies PMTiles v3, and uploads directly back to globe/data/<slug>-2d/<slug>-<theme>.pmtiles.
  *  5. Records completion in state/r2-patched[-<theme>].json (tiny JSON only — zero binary bloat in Git).
@@ -220,8 +220,9 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug) {
     }
   }
 
+  const baseKey = `data/${slug}-2d/${slug}-${theme.baseSuffix || theme.suffix}.pmtiles`;
   const pmKey = `data/${slug}-2d/${slug}-${theme.suffix}.pmtiles`;
-  const obj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: pmKey }));
+  const obj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: baseKey }));
   const pmBuf = await streamToBuffer(obj.Body);
   const pm = new PMTiles(new FileSource(new Blob([pmBuf])));
   const h = await pm.getHeader();
