@@ -98,15 +98,26 @@ async function generateQuadrant(theme, accountId, token, styleBuf, slug, qx, qy)
   const quad = QUAD_NAMES[`${qx},${qy}`];
   const prompt = theme.prompt(slug, quad);
 
-  try {
-    return await callCfAiModel(accountId, token, MODEL, prompt, refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
-  } catch (err) {
-    const msg = String(err?.message || "");
-    if (msg.includes("3030") || err.status >= 500) {
-      console.warn(`  [RETRY -> ${FALLBACK_MODEL}] ${slug} (${qx},${qy}) after: ${msg.slice(0, 120)}`);
-      return await callCfAiModel(accountId, token, FALLBACK_MODEL, theme.safePrompt(slug), refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const maxAttempts = 5;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await callCfAiModel(accountId, token, MODEL, prompt, refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
+    } catch (err) {
+      const msg = String(err?.message || "");
+      const isRateLimit = err.status === 429 || msg.includes("3040");
+      if (isRateLimit && attempt < maxAttempts) {
+        const delayMs = Math.round(5000 * 2 ** (attempt - 1) + Math.random() * 2000);
+        console.warn(`  [RETRY 429 #${attempt}/${maxAttempts - 1} in ${(delayMs / 1000).toFixed(1)}s] ${slug} (${qx},${qy})`);
+        await sleep(delayMs);
+        continue;
+      }
+      if (msg.includes("3030") || err.status >= 500) {
+        console.warn(`  [RETRY -> ${FALLBACK_MODEL}] ${slug} (${qx},${qy}) after: ${msg.slice(0, 120)}`);
+        return await callCfAiModel(accountId, token, FALLBACK_MODEL, theme.safePrompt(slug), refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
+      }
+      throw err;
     }
-    throw err;
   }
 }
 
