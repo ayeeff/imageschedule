@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T05:35:12.237Z",
+  "updatedAt": "2026-11-26T06:31:24.195Z",
   "completed": {
     "doha": {
       "status": "ok",
@@ -675,6 +675,16 @@
       "status": "ok",
       "model": "@cf/black-forest-labs/flux-2-klein-9b",
       "r2At": "2026-11-26T05:35:12.237Z"
+    },
+    "chongqing": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:31:20.874Z"
+    },
+    "shanghai": {
+      "status": "ok",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-26T06:31:24.195Z"
     }
   }
 }
