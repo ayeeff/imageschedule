@@ -6,11 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Number of cities to generate in this wave"
+        description: "Max cities this run (0 = ALL remaining cities at once)"
         required: false
-        default: "5"
+        default: "0"
+      concurrency:
+        description: "Parallel cities (1-4)"
+        required: false
+        default: "3"
       cities:
-        description: "Optional comma-separated city slugs (e.g. berlin,amsterdam)"
+        description: "Optional comma-separated city slugs"
         required: false
         default: ""
 
@@ -19,13 +23,13 @@ permissions:
   actions: write
 
 concurrency:
-  group: studioghibli-artwork
+  group: studioghibli-r2
   cancel-in-progress: false
 
 jobs:
-  generate-artwork:
+  generate-to-r2:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,35 +39,41 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate Studio Ghibli AI artwork wave (Cloudflare Workers AI FLUX.2)
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate FLUX.2 Klein 9B cores & patch directly to R2 globe/data/<slug>-2d/
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          WAVE_LIMIT: ${{ github.event.inputs.limit || '5' }}
+          R2_DATALAKE_ACCESS_KEY_ID: ${{ secrets.R2_DATALAKE_ACCESS_KEY_ID }}
+          R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
+          WAVE_LIMIT: ${{ github.event.inputs.limit || '0' }}
+          WAVE_CONCURRENCY: ${{ github.event.inputs.concurrency || '3' }}
           WAVE_CITIES: ${{ github.event.inputs.cities || '' }}
-        run: node scripts/generate_ghibli_wave.mjs
+        run: node scripts/run_all_r2.mjs
 
-      - name: Commit and push generated artwork
+      - name: Commit lightweight R2 progress state (no binary artwork in git)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artwork/ state/patched.json
+          git add state/r2-patched.json
           if git diff --cached --quiet; then
-            echo "No new artwork generated in this wave."
+            echo "No new state changes."
           else
-            COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
-            git commit -m "Add Studio Ghibli AI artwork wave (${COUNT}/137 cities)"
+            COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
+            git commit -m "Update R2 Studio Ghibli AI progress (${COUNT}/137 cities)"
             git push
           fi
 
-      - name: Auto-disable schedule when all 137 cities are complete
+      - name: Auto-disable schedule when all 137 cities are patched on R2
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DONE=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
+          DONE=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
           TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('targets.json','utf8')).length)")
-          echo "Progress: ${DONE}/${TOTAL}"
+          echo "R2 Progress: ${DONE}/${TOTAL}"
           if [ "$DONE" -ge "$TOTAL" ]; then
-            echo "All ${TOTAL} cities complete — disabling schedule."
+            echo "All ${TOTAL} cities live on R2 globe — disabling schedule."
             gh workflow disable studioghibli-artwork.yml
           fi

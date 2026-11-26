@@ -1,13 +1,15 @@
 {
   "name": "imageschedule",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Scheduled GitHub Actions generator for Studio Ghibli 2048x2048 isometric city core artwork (137 global cities).",
+  "description": "GitHub Actions pipeline generating Studio Ghibli FLUX.2 Klein 9B city cores and saving directly to Cloudflare R2 globe/data/<slug>-2d/.",
   "scripts": {
-    "wave": "node scripts/generate_ghibli_wave.mjs"
+    "run-r2": "node scripts/run_all_r2.mjs"
   },
   "dependencies": {
-    "@google/genai": "^1.0.0"
+    "@aws-sdk/client-s3": "^3.700.0",
+    "pmtiles": "^3.2.1",
+    "sharp": "^0.33.5"
   }
 }
