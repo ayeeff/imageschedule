@@ -1,8 +1,6 @@
-name: Rainforest AI Artwork Schedule
+name: Rainforest AI Artwork
 
 on:
-  schedule:
-    - cron: "29,59 * * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -20,7 +18,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: rainforest-r2
@@ -57,13 +54,4 @@ jobs:
             git commit -m "Update R2 Rainforest AI progress (${COUNT}/137 cities)"
             git pull --rebase origin main
             git push
-          fi
-      - name: Auto-disable schedule when all 137 cities are patched on R2
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          DONE=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched-rainforest.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
-          TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('targets.json','utf8')).length)")
-          if [ "$DONE" -ge "$TOTAL" ]; then
-            gh workflow disable rainforest-artwork.yml
           fi
