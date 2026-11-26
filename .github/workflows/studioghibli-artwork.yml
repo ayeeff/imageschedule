@@ -2,7 +2,7 @@ name: Studio Ghibli AI Artwork Schedule
 
 on:
   schedule:
-    - cron: "30 */5 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: studioghibli-artwork
@@ -55,4 +56,16 @@ jobs:
             COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
             git commit -m "Add Studio Ghibli AI artwork wave (${COUNT}/137 cities)"
             git push
+          fi
+
+      - name: Auto-disable schedule when all 137 cities are complete
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DONE=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
+          TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('targets.json','utf8')).length)")
+          echo "Progress: ${DONE}/${TOTAL}"
+          if [ "$DONE" -ge "$TOTAL" ]; then
+            echo "All ${TOTAL} cities complete — disabling schedule."
+            gh workflow disable studioghibli-artwork.yml
           fi

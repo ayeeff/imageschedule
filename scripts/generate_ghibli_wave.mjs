@@ -137,6 +137,7 @@ async function main() {
   const styleB64 = fs.readFileSync(STYLE_REF_PATH).toString("base64");
 
   let hitQuota = false;
+  let newFiles = 0;
   for (const slug of queue) {
     console.log(`\n--- City: ${slug} ---`);
     let okCount = 0;
@@ -152,6 +153,7 @@ async function main() {
         try {
           await generateQuadrant(ai, styleB64, slug, qx, qy);
           okCount++;
+          newFiles++;
         } catch (err) {
           console.error(`  [ERR] ${slug} (${qx},${qy}): ${err.message}`);
           if (isQuotaError(err)) {
@@ -172,8 +174,8 @@ async function main() {
     if (hitQuota) break;
   }
 
-  saveState(state);
-  console.log(`\nTotal completed: ${Object.keys(state.completed).length}/${targets.length}`);
+  if (newFiles > 0) saveState(state);
+  console.log(`\nTotal completed: ${Object.keys(state.completed).length}/${targets.length} (new quadrants: ${newFiles})`);
 }
 
 main().catch((err) => {
