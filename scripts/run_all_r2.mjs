@@ -153,44 +153,70 @@ async function enumerateAllTiles(pm, h) {
   return map;
 }
 
-async function buildZ14RefImage(refTileMap, fallbackTileMap, x14, y14, bg) {
-  for (const src of [refTileMap, fallbackTileMap]) {
-    if (!src) continue;
-    const composites = [];
+async function buildZ14RefImage(satPm, fallbackTileMap, x14, y14, bg) {
+  if (satPm) {
+    // O(1) direct lookups on satellite.pmtiles (never enumerate its [-180..180] world bounds!)
+    const satComps = [];
     for (let dy = 0; dy < 2; dy++) {
       for (let dx = 0; dx < 2; dx++) {
-        const child = src.get(`15/${x14 * 2 + dx}/${y14 * 2 + dy}`);
-        if (child) {
-          composites.push({
-            input: await sharp(child.data).resize(512, 512, { fit: "fill" }).toBuffer(),
+        const res = await satPm.getZxy(15, x14 * 2 + dx, y14 * 2 + dy);
+        if (res && res.data) {
+          satComps.push({
+            input: await sharp(Buffer.from(res.data)).resize(512, 512, { fit: "fill" }).toBuffer(),
             left: dx * 512,
             top: dy * 512,
           });
         }
       }
     }
-    if (composites.length === 4) {
+    if (satComps.length === 4) {
       return await sharp({ create: { width: TILE_PX, height: TILE_PX, channels: 4, background: bg } })
-        .composite(composites)
+        .composite(satComps)
         .jpeg({ quality: 92 })
         .toBuffer();
     }
-    const t14 = src.get(`14/${x14}/${y14}`);
-    if (t14) {
-      return await sharp(t14.data).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
+    const r14 = await satPm.getZxy(14, x14, y14);
+    if (r14 && r14.data) {
+      return await sharp(Buffer.from(r14.data)).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
     }
-    const t13 = src.get(`13/${Math.floor(x14 / 2)}/${Math.floor(y14 / 2)}`);
-    if (t13) {
+    const r13 = await satPm.getZxy(13, Math.floor(x14 / 2), Math.floor(y14 / 2));
+    if (r13 && r13.data) {
       const qx = x14 % 2, qy = y14 % 2;
-      const meta = await sharp(t13.data).metadata();
+      const b13 = Buffer.from(r13.data);
+      const meta = await sharp(b13).metadata();
       const hw = Math.floor((meta.width || 512) / 2);
       const hh = Math.floor((meta.height || 512) / 2);
-      return await sharp(t13.data)
+      return await sharp(b13)
         .extract({ left: qx * hw, top: qy * hh, width: hw, height: hh })
         .resize(TILE_PX, TILE_PX, { fit: "fill" })
         .jpeg({ quality: 92 })
         .toBuffer();
     }
+  }
+
+  // Fallback to base tileMap if satellite tile is absent
+  const composites = [];
+  for (let dy = 0; dy < 2; dy++) {
+    for (let dx = 0; dx < 2; dx++) {
+      const child = fallbackTileMap.get(`15/${x14 * 2 + dx}/${y14 * 2 + dy}`);
+      if (child) {
+        composites.push({
+          input: await sharp(child.data).resize(512, 512, { fit: "fill" }).toBuffer(),
+          left: dx * 512,
+          top: dy * 512,
+        });
+      }
+    }
+  }
+  if (composites.length === 4) {
+    return await sharp({ create: { width: TILE_PX, height: TILE_PX, channels: 4, background: bg } })
+      .composite(composites)
+      .jpeg({ quality: 92 })
+      .toBuffer();
+  }
+  const t14 = fallbackTileMap.get(`14/${x14}/${y14}`);
+  if (t14) {
+    return await sharp(t14.data).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
   }
   throw new Error(`No reference tile available for 14/${x14}/${y14}`);
 }
@@ -356,15 +382,14 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
   const meta = (await pm.getMetadata()) || {};
   const tileMap = await enumerateAllTiles(pm, h);
 
-  // Load uniform real-world satellite basemap as input_image_0 so CBD and outer metro share 100% identical scale
-  let refTileMap = null;
+  // Load uniform real-world satellite basemap for O(1) direct getZxy lookups (never enumerate its world bounds!)
+  let satPm = null;
   try {
     const satKey = `data/${slug}-2d/${slug}-satellite.pmtiles`;
     const satObj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: satKey }));
     const satBuf = await streamToBuffer(satObj.Body);
-    const satPm = new PMTiles(new FileSource(new Blob([satBuf])));
-    const satH = await satPm.getHeader();
-    refTileMap = await enumerateAllTiles(satPm, satH);
+    satPm = new PMTiles(new FileSource(new Blob([satBuf])));
+    await satPm.getHeader();
   } catch (err) {
     console.warn(`  [WARN] ${slug}: no satellite.pmtiles (${err.message?.slice(0, 80)}), falling back to ${baseKey}`);
   }
@@ -379,14 +404,14 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
   const gridW = maxX - minX + 1;
   const gridH = maxY - minY + 1;
 
-  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, ref=${refTileMap ? "satellite" : "base"})`);
+  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, ref=${satPm ? "satellite" : "base"})`);
 
   const aiGrid = [];
   const pending = [...z14Tiles];
   async function tileWorker() {
     while (pending.length > 0) {
       const t = pending.shift();
-      const refBuf = await buildZ14RefImage(refTileMap, tileMap, t.x, t.y, theme.bg);
+      const refBuf = await buildZ14RefImage(satPm, tileMap, t.x, t.y, theme.bg);
       const tag = `z14-${t.x}-${t.y}`;
       const buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf);
       aiGrid.push({ x: t.x, y: t.y, buf });
