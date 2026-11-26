@@ -63,6 +63,7 @@ jobs:
           else
             COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
             git commit -m "Update R2 Studio Ghibli AI progress (${COUNT}/137 cities)"
+            git pull --rebase origin main
             git push
           fi
 

@@ -28,6 +28,7 @@ const ARTWORK_DIR = path.join(ROOT, "artwork");
 const TMP_DIR = path.join(os.tmpdir(), "studioghibli-r2");
 
 const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b";
+const FALLBACK_MODEL = "@cf/black-forest-labs/flux-2-dev";
 const QUAD_NAMES = { "0,0": "NW", "1,0": "NE", "0,1": "SW", "1,1": "SE" };
 const ALREADY_ON_R2 = ["tokyo", "melbourne", "doha", "beijing", "hongkong"];
 
@@ -66,23 +67,15 @@ function buildPrompt(slug, qx, qy) {
   );
 }
 
-async function generateQuadrant(accountId, token, styleBuf, slug, qx, qy) {
-  // Reuse already-generated quadrant from repo artwork/ if present (e.g. berlin..shanghai)
-  const localArt = path.join(ARTWORK_DIR, slug, `${slug}-ai-${qx}-${qy}.jpg`);
-  if (fs.existsSync(localArt)) return fs.readFileSync(localArt);
-
-  const refPath = path.join(REFS_DIR, slug, `${slug}-ref-${qx}-${qy}.jpg`);
-  if (!fs.existsSync(refPath)) throw new Error(`Missing ref image: ${refPath}`);
-  const refBuf = fs.readFileSync(refPath);
-
+async function callCfAiModel(accountId, token, model, prompt, refBuf, styleBuf, slug, qx, qy) {
   const form = new FormData();
-  form.append("prompt", buildPrompt(slug, qx, qy));
+  form.append("prompt", prompt);
   form.append("input_image_0", new Blob([refBuf], { type: "image/jpeg" }), `${slug}-ref-${qx}-${qy}.jpg`);
   form.append("input_image_1", new Blob([styleBuf], { type: "image/jpeg" }), "ghibli_ref.jpg");
   form.append("width", "1024");
   form.append("height", "1024");
 
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${MODEL}`, {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
     body: form,
@@ -99,6 +92,31 @@ async function generateQuadrant(accountId, token, styleBuf, slug, qx, qy) {
     return Buffer.from(j.result.image, "base64");
   }
   return Buffer.from(await res.arrayBuffer());
+}
+
+async function generateQuadrant(accountId, token, styleBuf, slug, qx, qy) {
+  // Reuse already-generated quadrant from repo artwork/ if present (e.g. berlin..shanghai)
+  const localArt = path.join(ARTWORK_DIR, slug, `${slug}-ai-${qx}-${qy}.jpg`);
+  if (fs.existsSync(localArt)) return fs.readFileSync(localArt);
+
+  const refPath = path.join(REFS_DIR, slug, `${slug}-ref-${qx}-${qy}.jpg`);
+  if (!fs.existsSync(refPath)) throw new Error(`Missing ref image: ${refPath}`);
+  const refBuf = fs.readFileSync(refPath);
+  const prompt = buildPrompt(slug, qx, qy);
+
+  try {
+    return await callCfAiModel(accountId, token, MODEL, prompt, refBuf, styleBuf, slug, qx, qy);
+  } catch (err) {
+    const msg = String(err?.message || "");
+    // Auto-retry once with FLUX.2 Dev fallback on Cloudflare code 3030 false-positive or 5xx
+    if (msg.includes("3030") || err.status >= 500) {
+      const safePrompt =
+        `Hand-painted architectural isometric map illustration of ${slug} in soft Studio Ghibli watercolor and cel-shaded style matching image 1, preserving the exact streets, parks, rivers, and buildings of image 0. Calm sandy roads, mint-teal water, cream buildings, green trees, no text, no borders.`;
+      console.warn(`  [RETRY -> ${FALLBACK_MODEL}] ${slug} (${qx},${qy}) after: ${msg.slice(0, 120)}`);
+      return await callCfAiModel(accountId, token, FALLBACK_MODEL, safePrompt, refBuf, styleBuf, slug, qx, qy);
+    }
+    throw err;
+  }
 }
 
 async function streamToBuffer(body) {
