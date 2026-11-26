@@ -153,40 +153,112 @@ async function enumerateAllTiles(pm, h) {
   return map;
 }
 
-async function buildZ14RefImage(tileMap, x14, y14, bg) {
-  const composites = [];
-  for (let dy = 0; dy < 2; dy++) {
-    for (let dx = 0; dx < 2; dx++) {
-      const child = tileMap.get(`15/${x14 * 2 + dx}/${y14 * 2 + dy}`);
-      if (child) {
-        composites.push({
-          input: await sharp(child.data).resize(512, 512, { fit: "fill" }).toBuffer(),
-          left: dx * 512,
-          top: dy * 512,
-        });
+async function buildZ14RefImage(refTileMap, fallbackTileMap, x14, y14, bg) {
+  for (const src of [refTileMap, fallbackTileMap]) {
+    if (!src) continue;
+    const composites = [];
+    for (let dy = 0; dy < 2; dy++) {
+      for (let dx = 0; dx < 2; dx++) {
+        const child = src.get(`15/${x14 * 2 + dx}/${y14 * 2 + dy}`);
+        if (child) {
+          composites.push({
+            input: await sharp(child.data).resize(512, 512, { fit: "fill" }).toBuffer(),
+            left: dx * 512,
+            top: dy * 512,
+          });
+        }
       }
     }
+    if (composites.length === 4) {
+      return await sharp({ create: { width: TILE_PX, height: TILE_PX, channels: 4, background: bg } })
+        .composite(composites)
+        .jpeg({ quality: 92 })
+        .toBuffer();
+    }
+    const t14 = src.get(`14/${x14}/${y14}`);
+    if (t14) {
+      return await sharp(t14.data).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
+    }
+    const t13 = src.get(`13/${Math.floor(x14 / 2)}/${Math.floor(y14 / 2)}`);
+    if (t13) {
+      const qx = x14 % 2, qy = y14 % 2;
+      const meta = await sharp(t13.data).metadata();
+      const hw = Math.floor((meta.width || 512) / 2);
+      const hh = Math.floor((meta.height || 512) / 2);
+      return await sharp(t13.data)
+        .extract({ left: qx * hw, top: qy * hh, width: hw, height: hh })
+        .resize(TILE_PX, TILE_PX, { fit: "fill" })
+        .jpeg({ quality: 92 })
+        .toBuffer();
+    }
   }
-  if (composites.length === 4) {
-    return await sharp({ create: { width: TILE_PX, height: TILE_PX, channels: 4, background: bg } })
-      .composite(composites)
-      .jpeg({ quality: 92 })
-      .toBuffer();
+  throw new Error(`No reference tile available for 14/${x14}/${y14}`);
+}
+
+function harmonizeGridColors(rawTiles) {
+  if (rawTiles.length < 2) return;
+  const stats = rawTiles.map(({ raw }) => {
+    const n = raw.length / 4;
+    let sr = 0, sg = 0, sb = 0;
+    for (let i = 0; i < raw.length; i += 4) { sr += raw[i]; sg += raw[i + 1]; sb += raw[i + 2]; }
+    const mr = sr / n, mg = sg / n, mb = sb / n;
+    let vr = 0, vg = 0, vb = 0;
+    for (let i = 0; i < raw.length; i += 4) {
+      vr += (raw[i] - mr) ** 2;
+      vg += (raw[i + 1] - mg) ** 2;
+      vb += (raw[i + 2] - mb) ** 2;
+    }
+    return { mr, mg, mb, dr: Math.sqrt(vr / n) || 1, dg: Math.sqrt(vg / n) || 1, db: Math.sqrt(vb / n) || 1 };
+  });
+  const median = (arr) => { const s = [...arr].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+  const tmr = median(stats.map((s) => s.mr));
+  const tmg = median(stats.map((s) => s.mg));
+  const tmb = median(stats.map((s) => s.mb));
+  const tdr = median(stats.map((s) => s.dr));
+  const tdg = median(stats.map((s) => s.dg));
+  const tdb = median(stats.map((s) => s.db));
+
+  const alpha = 0.78;
+  for (let idx = 0; idx < rawTiles.length; idx++) {
+    const { raw } = rawTiles[idx];
+    const s = stats[idx];
+    const scaleR = 1 + alpha * (Math.min(1.35, Math.max(0.7, tdr / s.dr)) - 1);
+    const scaleG = 1 + alpha * (Math.min(1.35, Math.max(0.7, tdg / s.dg)) - 1);
+    const scaleB = 1 + alpha * (Math.min(1.35, Math.max(0.7, tdb / s.db)) - 1);
+    const shiftR = alpha * (tmr - s.mr);
+    const shiftG = alpha * (tmg - s.mg);
+    const shiftB = alpha * (tmb - s.mb);
+    for (let i = 0; i < raw.length; i += 4) {
+      raw[i] = Math.max(0, Math.min(255, Math.round((raw[i] - s.mr) * scaleR + s.mr + shiftR)));
+      raw[i + 1] = Math.max(0, Math.min(255, Math.round((raw[i + 1] - s.mg) * scaleG + s.mg + shiftG)));
+      raw[i + 2] = Math.max(0, Math.min(255, Math.round((raw[i + 2] - s.mb) * scaleB + s.mb + shiftB)));
+    }
   }
-  const t14 = tileMap.get(`14/${x14}/${y14}`);
-  return await sharp(t14.data).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
 }
 
 async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
   const W = gridW * TILE_PX;
   const H = gridH * TILE_PX;
-  const composites = await Promise.all(
-    aiGrid.map(async (item) => ({
-      input: await sharp(item.buf).resize(TILE_PX, TILE_PX, { fit: "fill" }).toBuffer(),
-      left: (item.x - minX) * TILE_PX,
-      top: (item.y - minY) * TILE_PX,
-    })),
+  const rawTiles = await Promise.all(
+    aiGrid.map(async (item) => {
+      const { data } = await sharp(item.buf)
+        .resize(TILE_PX, TILE_PX, { fit: "fill" })
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      return { x: item.x, y: item.y, raw: data };
+    }),
   );
+
+  // Pull any warm/cool/reddish outlier tiles toward the city's global median palette
+  harmonizeGridColors(rawTiles);
+
+  const composites = rawTiles.map((item) => ({
+    input: item.raw,
+    raw: { width: TILE_PX, height: TILE_PX, channels: 4 },
+    left: (item.x - minX) * TILE_PX,
+    top: (item.y - minY) * TILE_PX,
+  }));
   const { data } = await sharp({
     create: { width: W, height: H, channels: 4, background: bg },
   })
@@ -195,9 +267,9 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
     .toBuffer({ resolveWithObject: true });
 
   const has = new Set(aiGrid.map((t) => `${t.x},${t.y}`));
-  const band = 14;
+  const band = 48;
 
-  // Blend every vertical seam between adjacent rendered z14 tiles
+  // Smooth cosine-weighted vertical seam blend across adjacent z14 tiles
   for (let gy = 0; gy < gridH; gy++) {
     for (let gx = 1; gx < gridW; gx++) {
       if (!has.has(`${minX + gx - 1},${minY + gy}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
@@ -210,16 +282,16 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
           const refL = (y * W + sx - band) * 4;
           const refR = (y * W + sx + band) * 4;
           const t = (k + band) / (band * 2);
-          const w = 1 - Math.abs(k) / band;
+          const w = 0.5 * (1 + Math.cos((Math.PI * Math.abs(k)) / band));
           for (let c = 0; c < 3; c++) {
-            data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refL + c] * (1 - t) + data[refR + c] * t) * (0.55 * w));
+            data[idx + c] = Math.round(data[idx + c] * (1 - 0.6 * w) + (data[refL + c] * (1 - t) + data[refR + c] * t) * (0.6 * w));
           }
         }
       }
     }
   }
 
-  // Blend every horizontal seam between adjacent rendered z14 tiles
+  // Smooth cosine-weighted horizontal seam blend across adjacent z14 tiles
   for (let gy = 1; gy < gridH; gy++) {
     for (let gx = 0; gx < gridW; gx++) {
       if (!has.has(`${minX + gx},${minY + gy - 1}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
@@ -232,9 +304,9 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
           const refT = ((sy - band) * W + x) * 4;
           const refB = ((sy + band) * W + x) * 4;
           const t = (k + band) / (band * 2);
-          const w = 1 - Math.abs(k) / band;
+          const w = 0.5 * (1 + Math.cos((Math.PI * Math.abs(k)) / band));
           for (let c = 0; c < 3; c++) {
-            data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refT + c] * (1 - t) + data[refB + c] * t) * (0.55 * w));
+            data[idx + c] = Math.round(data[idx + c] * (1 - 0.6 * w) + (data[refT + c] * (1 - t) + data[refB + c] * t) * (0.6 * w));
           }
         }
       }
@@ -284,6 +356,19 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
   const meta = (await pm.getMetadata()) || {};
   const tileMap = await enumerateAllTiles(pm, h);
 
+  // Load uniform real-world satellite basemap as input_image_0 so CBD and outer metro share 100% identical scale
+  let refTileMap = null;
+  try {
+    const satKey = `data/${slug}-2d/${slug}-satellite.pmtiles`;
+    const satObj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: satKey }));
+    const satBuf = await streamToBuffer(satObj.Body);
+    const satPm = new PMTiles(new FileSource(new Blob([satBuf])));
+    const satH = await satPm.getHeader();
+    refTileMap = await enumerateAllTiles(satPm, satH);
+  } catch (err) {
+    console.warn(`  [WARN] ${slug}: no satellite.pmtiles (${err.message?.slice(0, 80)}), falling back to ${baseKey}`);
+  }
+
   const z14Tiles = [...tileMap.values()].filter((t) => t.z === 14);
   if (z14Tiles.length === 0) throw new Error(`No z14 tiles found in ${baseKey}`);
 
@@ -294,14 +379,14 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
   const gridW = maxX - minX + 1;
   const gridH = maxY - minY + 1;
 
-  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, z${h.minZoom}-z${h.maxZoom})`);
+  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, ref=${refTileMap ? "satellite" : "base"})`);
 
   const aiGrid = [];
   const pending = [...z14Tiles];
   async function tileWorker() {
     while (pending.length > 0) {
       const t = pending.shift();
-      const refBuf = await buildZ14RefImage(tileMap, t.x, t.y, theme.bg);
+      const refBuf = await buildZ14RefImage(refTileMap, tileMap, t.x, t.y, theme.bg);
       const tag = `z14-${t.x}-${t.y}`;
       const buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf);
       aiGrid.push({ x: t.x, y: t.y, buf });
