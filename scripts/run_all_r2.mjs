@@ -1,16 +1,20 @@
 /**
  * scripts/run_all_r2.mjs
  *
- * Theme-driven Cloudflare Workers AI (@cf/black-forest-labs/flux-2-klein-9b) -> Cloudflare R2 pipeline.
+ * Full-PMTiles-area Cloudflare Workers AI (@cf/black-forest-labs/flux-2-klein-9b) -> Cloudflare R2 pipeline.
  * Supports THEME=studioghibli | cyberpunk | sinosphere | isometric | rainforest (or --theme=<name>).
  *
- * For each remaining city in targets.json:
- *  1. Generates 4 high-res 1024x1024 quadrants using dual-image FLUX.2 Klein 9B (auto-retry with FLUX.2 Dev on 3030/5xx).
- *  2. Saves raw AI quadrants to R2: globe/data/<slug>-2d/<theme>-ai/<slug>-ai-<qx>-<qy>.jpg
- *  3. Downloads globe/data/<slug>-2d/<slug>-<baseSuffix|theme>.pmtiles from R2.
- *  4. Seam-blends the 2048x2048 mosaic with sharp, slices z14/z15/z16 tiles, refreshes z13/z12 parents,
- *     verifies PMTiles v3, and uploads directly back to globe/data/<slug>-2d/<slug>-<theme>.pmtiles.
- *  5. Records completion in state/r2-patched[-<theme>].json (tiny JSON only — zero binary bloat in Git).
+ * For every city in targets.json:
+ *  1. Downloads globe/data/<slug>-2d/<slug>-<baseSuffix|theme>.pmtiles from R2 and enumerates ALL tiles.
+ *  2. Builds a crisp 1024x1024 orthographic map reference for EVERY z14 tile in the entire PMTiles archive
+ *     (stitching its 2x2 z15 children when present, otherwise resizing the z14 tile).
+ *  3. Generates a 1024x1024 FLUX.2 Klein 9B render for EVERY z14 tile across the full city (with HTTP 429/3040
+ *     exponential backoff retry and 3030/5xx FLUX.2 Dev fallback, plus optional brightness/saturation modulation).
+ *  4. Assembles the full-city mosaic, seam-blends EVERY shared horizontal & vertical tile border, slices ALL
+ *     existing z14/z15/z16 tiles, and downsamples ALL z13/z12 parent tiles so 100% of the PMTiles area matches
+ *     with zero CBD-vs-metro seam.
+ *  5. Verifies PMTiles v3, uploads directly back to globe/data/<slug>-2d/<slug>-<theme>.pmtiles, and updates
+ *     state/r2-full-<theme>.json.
  */
 
 import fs from "node:fs";
@@ -24,13 +28,11 @@ import { THEMES } from "./lib/themes.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGETS_PATH = path.join(ROOT, "targets.json");
-const REFS_DIR = path.join(ROOT, "refs");
-const ARTWORK_DIR = path.join(ROOT, "artwork");
 const TMP_DIR = path.join(os.tmpdir(), "isometric-r2");
 
 const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b";
 const FALLBACK_MODEL = "@cf/black-forest-labs/flux-2-dev";
-const QUAD_NAMES = { "0,0": "NW", "1,0": "NE", "0,1": "SW", "1,1": "SE" };
+const TILE_PX = 1024;
 
 function resolveTheme() {
   const arg = process.argv.find((a) => a.startsWith("--theme="));
@@ -43,7 +45,7 @@ function resolveTheme() {
 function loadState(statePath, alreadyOnR2) {
   if (!fs.existsSync(statePath)) {
     const completed = {};
-    for (const s of alreadyOnR2) completed[s] = { status: "ok", source: "initial" };
+    for (const s of alreadyOnR2 || []) completed[s] = { status: "ok", source: "initial" };
     return { updatedAt: "", completed };
   }
   try {
@@ -59,13 +61,13 @@ function saveState(statePath, state) {
   fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
 }
 
-async function callCfAiModel(accountId, token, model, prompt, refBuf, styleBuf, styleMime, styleName, slug, qx, qy) {
+async function callCfAiModel(accountId, token, model, prompt, refBuf, styleBuf, styleMime, styleName, slug, tag) {
   const form = new FormData();
   form.append("prompt", prompt);
-  form.append("input_image_0", new Blob([refBuf], { type: "image/jpeg" }), `${slug}-ref-${qx}-${qy}.jpg`);
+  form.append("input_image_0", new Blob([refBuf], { type: "image/jpeg" }), `${slug}-ref-${tag}.jpg`);
   form.append("input_image_1", new Blob([styleBuf], { type: styleMime }), styleName);
-  form.append("width", "1024");
-  form.append("height", "1024");
+  form.append("width", String(TILE_PX));
+  form.append("height", String(TILE_PX));
 
   const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`, {
     method: "POST",
@@ -80,45 +82,47 @@ async function callCfAiModel(accountId, token, model, prompt, refBuf, styleBuf, 
   const ct = res.headers.get("content-type") || "";
   if (ct.includes("application/json")) {
     const j = await res.json();
-    if (!j?.result?.image) throw new Error(`No image in CF AI JSON for ${slug} (${qx},${qy})`);
+    if (!j?.result?.image) throw new Error(`No image in CF AI JSON for ${slug} (${tag})`);
     return Buffer.from(j.result.image, "base64");
   }
   return Buffer.from(await res.arrayBuffer());
 }
 
-async function generateQuadrant(theme, accountId, token, styleBuf, slug, qx, qy) {
-  if (theme.suffix === "studioghibli") {
-    const localArt = path.join(ARTWORK_DIR, slug, `${slug}-ai-${qx}-${qy}.jpg`);
-    if (fs.existsSync(localArt)) return fs.readFileSync(localArt);
-  }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  const refPath = path.join(REFS_DIR, slug, `${slug}-ref-${qx}-${qy}.jpg`);
-  if (!fs.existsSync(refPath)) throw new Error(`Missing ref image: ${refPath}`);
-  const refBuf = fs.readFileSync(refPath);
-  const quad = QUAD_NAMES[`${qx},${qy}`];
-  const prompt = theme.prompt(slug, quad);
-
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const maxAttempts = 5;
+async function generateTileAi(theme, accountId, token, styleBuf, slug, tag, refBuf) {
+  const prompt = theme.prompt(slug, tag);
+  const maxAttempts = 6;
+  let outBuf;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      return await callCfAiModel(accountId, token, MODEL, prompt, refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
+      outBuf = await callCfAiModel(accountId, token, MODEL, prompt, refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, tag);
+      break;
     } catch (err) {
       const msg = String(err?.message || "");
       const isRateLimit = err.status === 429 || msg.includes("3040");
       if (isRateLimit && attempt < maxAttempts) {
-        const delayMs = Math.round(5000 * 2 ** (attempt - 1) + Math.random() * 2000);
-        console.warn(`  [RETRY 429 #${attempt}/${maxAttempts - 1} in ${(delayMs / 1000).toFixed(1)}s] ${slug} (${qx},${qy})`);
+        const delayMs = Math.round(4000 * 2 ** (attempt - 1) + Math.random() * 2000);
+        console.warn(`  [RETRY 429 #${attempt}/${maxAttempts - 1} in ${(delayMs / 1000).toFixed(1)}s] ${slug} (${tag})`);
         await sleep(delayMs);
         continue;
       }
       if (msg.includes("3030") || err.status >= 500) {
-        console.warn(`  [RETRY -> ${FALLBACK_MODEL}] ${slug} (${qx},${qy}) after: ${msg.slice(0, 120)}`);
-        return await callCfAiModel(accountId, token, FALLBACK_MODEL, theme.safePrompt(slug), refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, qx, qy);
+        console.warn(`  [RETRY -> ${FALLBACK_MODEL}] ${slug} (${tag}) after: ${msg.slice(0, 120)}`);
+        outBuf = await callCfAiModel(accountId, token, FALLBACK_MODEL, theme.safePrompt(slug), refBuf, styleBuf, theme.styleMime, theme.styleRef, slug, tag);
+        break;
       }
       throw err;
     }
   }
+  if (theme.modulate) {
+    outBuf = await sharp(outBuf)
+      .resize(TILE_PX, TILE_PX, { fit: "fill" })
+      .modulate(theme.modulate)
+      .jpeg({ quality: 92 })
+      .toBuffer();
+  }
+  return outBuf;
 }
 
 async function streamToBuffer(body) {
@@ -149,90 +153,130 @@ async function enumerateAllTiles(pm, h) {
   return map;
 }
 
-async function stitchAndBlendMosaic(quads, bg) {
-  const Q = 1024;
-  const M = 2048;
+async function buildZ14RefImage(tileMap, x14, y14, bg) {
+  const composites = [];
+  for (let dy = 0; dy < 2; dy++) {
+    for (let dx = 0; dx < 2; dx++) {
+      const child = tileMap.get(`15/${x14 * 2 + dx}/${y14 * 2 + dy}`);
+      if (child) {
+        composites.push({
+          input: await sharp(child.data).resize(512, 512, { fit: "fill" }).toBuffer(),
+          left: dx * 512,
+          top: dy * 512,
+        });
+      }
+    }
+  }
+  if (composites.length === 4) {
+    return await sharp({ create: { width: TILE_PX, height: TILE_PX, channels: 4, background: bg } })
+      .composite(composites)
+      .jpeg({ quality: 92 })
+      .toBuffer();
+  }
+  const t14 = tileMap.get(`14/${x14}/${y14}`);
+  return await sharp(t14.data).resize(TILE_PX, TILE_PX, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer();
+}
+
+async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
+  const W = gridW * TILE_PX;
+  const H = gridH * TILE_PX;
   const composites = await Promise.all(
-    quads.map(async (q) => ({
-      input: await sharp(q.buf).resize(Q, Q, { fit: "fill" }).toBuffer(),
-      left: q.dx * Q,
-      top: q.dy * Q,
+    aiGrid.map(async (item) => ({
+      input: await sharp(item.buf).resize(TILE_PX, TILE_PX, { fit: "fill" }).toBuffer(),
+      left: (item.x - minX) * TILE_PX,
+      top: (item.y - minY) * TILE_PX,
     })),
   );
-  const { data, info } = await sharp({
-    create: { width: M, height: M, channels: 4, background: bg },
+  const { data } = await sharp({
+    create: { width: W, height: H, channels: 4, background: bg },
   })
     .composite(composites)
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const band = 12;
-  for (let y = 0; y < M; y++) {
-    for (let k = -band; k < band; k++) {
-      const idx = (y * M + Q + k) * 4;
-      const refL = (y * M + Q - band) * 4;
-      const refR = (y * M + Q + band) * 4;
-      const t = (k + band) / (band * 2);
-      const w = 1 - Math.abs(k) / band;
-      for (let c = 0; c < 3; c++) {
-        data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refL + c] * (1 - t) + data[refR + c] * t) * (0.55 * w));
+  const has = new Set(aiGrid.map((t) => `${t.x},${t.y}`));
+  const band = 14;
+
+  // Blend every vertical seam between adjacent rendered z14 tiles
+  for (let gy = 0; gy < gridH; gy++) {
+    for (let gx = 1; gx < gridW; gx++) {
+      if (!has.has(`${minX + gx - 1},${minY + gy}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
+      const sx = gx * TILE_PX;
+      const y0 = gy * TILE_PX;
+      const y1 = y0 + TILE_PX;
+      for (let y = y0; y < y1; y++) {
+        for (let k = -band; k < band; k++) {
+          const idx = (y * W + sx + k) * 4;
+          const refL = (y * W + sx - band) * 4;
+          const refR = (y * W + sx + band) * 4;
+          const t = (k + band) / (band * 2);
+          const w = 1 - Math.abs(k) / band;
+          for (let c = 0; c < 3; c++) {
+            data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refL + c] * (1 - t) + data[refR + c] * t) * (0.55 * w));
+          }
+        }
       }
     }
   }
-  for (let x = 0; x < M; x++) {
-    for (let k = -band; k < band; k++) {
-      const idx = ((Q + k) * M + x) * 4;
-      const refT = ((Q - band) * M + x) * 4;
-      const refB = ((Q + band) * M + x) * 4;
-      const t = (k + band) / (band * 2);
-      const w = 1 - Math.abs(k) / band;
-      for (let c = 0; c < 3; c++) {
-        data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refT + c] * (1 - t) + data[refB + c] * t) * (0.55 * w));
+
+  // Blend every horizontal seam between adjacent rendered z14 tiles
+  for (let gy = 1; gy < gridH; gy++) {
+    for (let gx = 0; gx < gridW; gx++) {
+      if (!has.has(`${minX + gx},${minY + gy - 1}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
+      const sy = gy * TILE_PX;
+      const x0 = gx * TILE_PX;
+      const x1 = x0 + TILE_PX;
+      for (let x = x0; x < x1; x++) {
+        for (let k = -band; k < band; k++) {
+          const idx = ((sy + k) * W + x) * 4;
+          const refT = ((sy - band) * W + x) * 4;
+          const refB = ((sy + band) * W + x) * 4;
+          const t = (k + band) / (band * 2);
+          const w = 1 - Math.abs(k) / band;
+          for (let c = 0; c < 3; c++) {
+            data[idx + c] = Math.round(data[idx + c] * (1 - 0.55 * w) + (data[refT + c] * (1 - t) + data[refB + c] * t) * (0.55 * w));
+          }
+        }
       }
     }
   }
-  return { raw: data, width: info.width, height: info.height, channels: info.channels };
+
+  return { raw: data, width: W, height: H, channels: 4 };
 }
 
-async function downsampleParent(tileMap, childZ, parentZ, px, py, bg) {
-  const composites = [];
-  for (let dy = 0; dy < 2; dy++) {
-    for (let dx = 0; dx < 2; dx++) {
-      const ch = tileMap.get(`${childZ}/${px * 2 + dx}/${py * 2 + dy}`);
-      if (ch) {
-        composites.push({ input: await sharp(ch.data).resize(256, 256).toBuffer(), left: dx * 256, top: dy * 256 });
+async function downsampleZoomLevel(tileMap, childZ, parentZ, bg) {
+  const parents = new Map();
+  for (const t of tileMap.values()) {
+    if (t.z !== childZ) continue;
+    const px = Math.floor(t.x / 2);
+    const py = Math.floor(t.y / 2);
+    const k = `${px}/${py}`;
+    if (!parents.has(k)) parents.set(k, { px, py });
+  }
+  for (const { px, py } of parents.values()) {
+    const composites = [];
+    for (let dy = 0; dy < 2; dy++) {
+      for (let dx = 0; dx < 2; dx++) {
+        const ch = tileMap.get(`${childZ}/${px * 2 + dx}/${py * 2 + dy}`);
+        if (ch) {
+          composites.push({ input: await sharp(ch.data).resize(256, 256).toBuffer(), left: dx * 256, top: dy * 256 });
+        }
       }
     }
+    if (composites.length === 0) continue;
+    const outBuf = await sharp({ create: { width: 512, height: 512, channels: 4, background: bg } })
+      .composite(composites)
+      .webp({ quality: 88 })
+      .toBuffer();
+    tileMap.set(`${parentZ}/${px}/${py}`, { z: parentZ, x: px, y: py, data: outBuf });
   }
-  if (composites.length === 0) return;
-  const outBuf = await sharp({ create: { width: 512, height: 512, channels: 4, background: bg } })
-    .composite(composites)
-    .webp({ quality: 88 })
-    .toBuffer();
-  tileMap.set(`${parentZ}/${px}/${py}`, { z: parentZ, x: px, y: py, data: outBuf });
 }
 
-async function processCity(theme, s3, accountId, cfToken, styleBuf, slug) {
+async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileConcurrency) {
   const t0 = Date.now();
-  const quads = [];
-  for (const dy of [0, 1]) {
-    for (const dx of [0, 1]) {
-      const buf = await generateQuadrant(theme, accountId, cfToken, styleBuf, slug, dx, dy);
-      quads.push({ dx, dy, buf });
-      await s3.send(
-        new PutObjectCommand({
-          Bucket: "globe",
-          Key: `data/${slug}-2d/${theme.suffix}-ai/${slug}-ai-${dx}-${dy}.jpg`,
-          Body: buf,
-          ContentType: "image/jpeg",
-          CacheControl: "public, max-age=604800",
-        }),
-      );
-    }
-  }
-
   const baseKey = `data/${slug}-2d/${slug}-${theme.baseSuffix || theme.suffix}.pmtiles`;
   const pmKey = `data/${slug}-2d/${slug}-${theme.suffix}.pmtiles`;
+
   const obj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: baseKey }));
   const pmBuf = await streamToBuffer(obj.Body);
   const pm = new PMTiles(new FileSource(new Blob([pmBuf])));
@@ -240,32 +284,67 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug) {
   const meta = (await pm.getMetadata()) || {};
   const tileMap = await enumerateAllTiles(pm, h);
 
-  const n14 = 2 ** 14;
-  const x14 = Math.floor(((h.centerLon + 180) / 360) * n14);
-  const rad = (h.centerLat * Math.PI) / 180;
-  const y14 = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n14);
+  const z14Tiles = [...tileMap.values()].filter((t) => t.z === 14);
+  if (z14Tiles.length === 0) throw new Error(`No z14 tiles found in ${baseKey}`);
 
-  const mosaic = await stitchAndBlendMosaic(quads, theme.bg);
+  const minX = Math.min(...z14Tiles.map((t) => t.x));
+  const maxX = Math.max(...z14Tiles.map((t) => t.x));
+  const minY = Math.min(...z14Tiles.map((t) => t.y));
+  const maxY = Math.max(...z14Tiles.map((t) => t.y));
+  const gridW = maxX - minX + 1;
+  const gridH = maxY - minY + 1;
+
+  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} grid, z${h.minZoom}-z${h.maxZoom})`);
+
+  const aiGrid = [];
+  const pending = [...z14Tiles];
+  async function tileWorker() {
+    while (pending.length > 0) {
+      const t = pending.shift();
+      const refBuf = await buildZ14RefImage(tileMap, t.x, t.y, theme.bg);
+      const tag = `z14-${t.x}-${t.y}`;
+      const buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf);
+      aiGrid.push({ x: t.x, y: t.y, buf });
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(tileConcurrency, pending.length) }, () => tileWorker()));
+
+  const mosaic = await stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, theme.bg);
   const maxOffset = Math.min(2, Math.max(0, h.maxZoom - 14));
-  for (let offset = 0; offset <= maxOffset; offset++) {
-    const z = 14 + offset;
-    const n = 2 ** offset;
-    const sw = 2048 / n;
-    for (let ty = 0; ty < n; ty++) {
-      for (let tx = 0; tx < n; tx++) {
-        const tileBuf = await sharp(mosaic.raw, { raw: { width: 2048, height: 2048, channels: 4 } })
-          .extract({ left: Math.round(tx * sw), top: Math.round(ty * sw), width: Math.round(sw), height: Math.round(sw) })
-          .resize(512, 512)
-          .webp({ quality: 90 })
-          .toBuffer();
-        tileMap.set(`${z}/${x14 * n + tx}/${y14 * n + ty}`, { z, x: x14 * n + tx, y: y14 * n + ty, data: tileBuf });
+
+  for (const t14 of z14Tiles) {
+    const baseLeft = (t14.x - minX) * TILE_PX;
+    const baseTop = (t14.y - minY) * TILE_PX;
+    for (let offset = 0; offset <= maxOffset; offset++) {
+      const z = 14 + offset;
+      const n = 2 ** offset;
+      const sw = TILE_PX / n;
+      for (let ty = 0; ty < n; ty++) {
+        for (let tx = 0; tx < n; tx++) {
+          const zx = t14.x * n + tx;
+          const zy = t14.y * n + ty;
+          const key = `${z}/${zx}/${zy}`;
+          // Only overwrite/write tiles within the archive's original footprint (or always for z14)
+          if (z > 14 && !tileMap.has(key)) continue;
+          const tileBuf = await sharp(mosaic.raw, { raw: { width: mosaic.width, height: mosaic.height, channels: 4 } })
+            .extract({
+              left: Math.round(baseLeft + tx * sw),
+              top: Math.round(baseTop + ty * sw),
+              width: Math.round(sw),
+              height: Math.round(sw),
+            })
+            .resize(512, 512)
+            .webp({ quality: 88 })
+            .toBuffer();
+          tileMap.set(key, { z, x: zx, y: zy, data: tileBuf });
+        }
       }
     }
   }
 
-  const x13 = Math.floor(x14 / 2), y13 = Math.floor(y14 / 2);
-  await downsampleParent(tileMap, 14, 13, x13, y13, theme.bg);
-  await downsampleParent(tileMap, 13, 12, Math.floor(x13 / 2), Math.floor(y13 / 2), theme.bg);
+  // Refresh ALL z13 and z12 parent tiles from the full-city AI z14 layer
+  if (h.minZoom <= 13) await downsampleZoomLevel(tileMap, 14, 13, theme.bg);
+  if (h.minZoom <= 12) await downsampleZoomLevel(tileMap, 13, 12, theme.bg);
 
   fs.mkdirSync(TMP_DIR, { recursive: true });
   const tmpOut = path.join(TMP_DIR, `${slug}-${theme.suffix}.pmtiles`);
@@ -276,12 +355,11 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug) {
     center: [h.centerLon, h.centerLat],
     centerZoom: h.centerZoom,
     tileType: 4,
-    metadata: { ...meta, name: `${slug} ${theme.label} (FLUX.2 AI Core)` },
+    metadata: { ...meta, name: `${slug} ${theme.label} (Full-Area FLUX.2 AI)` },
   });
 
-  const sampleZ = Math.min(16, h.maxZoom);
-  const mult = 2 ** (sampleZ - 14);
-  const ver = await verifyPmtilesV3(tmpOut, { z: sampleZ, x: x14 * mult, y: y14 * mult });
+  const sampleTile = z14Tiles[Math.floor(z14Tiles.length / 2)];
+  const ver = await verifyPmtilesV3(tmpOut, { z: 14, x: sampleTile.x, y: sampleTile.y });
   const outBody = fs.readFileSync(tmpOut);
   await s3.send(
     new PutObjectCommand({
@@ -295,7 +373,7 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug) {
   fs.rmSync(tmpOut, { force: true });
 
   const sec = ((Date.now() - t0) / 1000).toFixed(1);
-  console.log(`  [R2 OK] ${slug} -> globe/${pmKey} (${(outBody.length / 1024 / 1024).toFixed(2)} MB, ${ver.numTiles} tiles, ${sec}s)`);
+  console.log(`  [R2 FULL OK] ${slug} -> globe/${pmKey} (${z14Tiles.length} z14 AI tiles, ${(outBody.length / 1024 / 1024).toFixed(2)} MB, ${ver.numTiles} total tiles, ${sec}s)`);
 }
 
 async function main() {
@@ -308,20 +386,24 @@ async function main() {
     throw new Error("Missing Cloudflare / R2 secrets.");
   }
 
-  const concurrency = Math.max(1, Math.min(4, Number(process.env.WAVE_CONCURRENCY || 3)));
+  const cityConcurrency = Math.max(1, Math.min(3, Number(process.env.WAVE_CONCURRENCY || 2)));
+  const tileConcurrency = Math.max(1, Math.min(6, Number(process.env.TILE_CONCURRENCY || 4)));
   const limit = Number(process.env.WAVE_LIMIT || 0);
   const filterCities = (process.env.WAVE_CITIES || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const forceCities = process.env.WAVE_FORCE === "1" || filterCities.length > 0;
 
   const statePath = path.join(ROOT, theme.stateFile);
   const targets = JSON.parse(fs.readFileSync(TARGETS_PATH, "utf8"));
   const state = loadState(statePath, theme.alreadyOnR2);
   const doneSet = new Set(Object.keys(state.completed || {}));
 
-  let queue = (filterCities.length > 0 ? filterCities : targets).filter((s) => !doneSet.has(s));
+  let queue = forceCities
+    ? (filterCities.length > 0 ? filterCities : targets)
+    : targets.filter((s) => !doneSet.has(s));
   if (limit > 0) queue = queue.slice(0, limit);
 
-  console.log(`=== ${theme.label} FLUX.2 -> R2 globe Direct Pipeline ===`);
-  console.log(`Completed: ${doneSet.size}/${targets.length} | Queued now: ${queue.length} | Concurrency: ${concurrency}`);
+  console.log(`=== ${theme.label} FULL-AREA FLUX.2 -> R2 globe Pipeline ===`);
+  console.log(`Completed: ${doneSet.size}/${targets.length} | Queued: ${queue.length} | Cities x Tiles: ${cityConcurrency} x ${tileConcurrency}`);
   if (queue.length === 0) return;
 
   const s3 = new S3Client({
@@ -336,8 +418,8 @@ async function main() {
     while (queue.length > 0) {
       const slug = queue.shift();
       try {
-        await processCity(theme, s3, accountId, cfToken, styleBuf, slug);
-        state.completed[slug] = { status: "ok", model: MODEL, r2At: new Date().toISOString() };
+        await processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileConcurrency);
+        state.completed[slug] = { status: "ok", mode: "full-area", model: MODEL, r2At: new Date().toISOString() };
         saveState(statePath, state);
         ok++;
       } catch (err) {
@@ -347,8 +429,8 @@ async function main() {
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, () => worker()));
-  console.log(`\n=== DONE (${theme.suffix}): ok=${ok}, fail=${fail}, total_r2=${Object.keys(state.completed).length}/${targets.length} ===`);
+  await Promise.all(Array.from({ length: Math.min(cityConcurrency, queue.length) }, () => worker()));
+  console.log(`\n=== DONE (${theme.suffix}): ok=${ok}, fail=${fail}, total_full=${Object.keys(state.completed).length}/${targets.length} ===`);
   if (fail > 0 && ok === 0) process.exit(1);
 }
 

@@ -1,18 +1,20 @@
-name: Isometric.nyc AI Artwork Schedule
+name: Isometric.nyc AI Artwork
 
 on:
-  schedule:
-    - cron: "11,41 * * * *"
   workflow_dispatch:
     inputs:
       limit:
-        description: "Max cities this run (0 = ALL remaining cities at once)"
+        description: "Max cities this run (0 = ALL remaining cities)"
         required: false
         default: "0"
       concurrency:
-        description: "Parallel cities (1-4)"
+        description: "Parallel cities (1-3)"
         required: false
-        default: "3"
+        default: "2"
+      tile_concurrency:
+        description: "Parallel z14 tiles per city (1-6)"
+        required: false
+        default: "4"
       cities:
         description: "Optional comma-separated city slugs"
         required: false
@@ -20,7 +22,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: isometric-r2
@@ -29,14 +30,14 @@ concurrency:
 jobs:
   generate-isometric-to-r2:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: npm install --no-audit --no-fund
-      - name: Generate Isometric.nyc FLUX.2 cores & patch directly to R2 globe/data/<slug>-2d/
+      - name: Generate Full-Area Isometric.nyc FLUX.2 PMTiles & upload to R2
         env:
           THEME: isometric
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -44,26 +45,21 @@ jobs:
           R2_DATALAKE_ACCESS_KEY_ID: ${{ secrets.R2_DATALAKE_ACCESS_KEY_ID }}
           R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
           WAVE_LIMIT: ${{ github.event.inputs.limit || '0' }}
-          WAVE_CONCURRENCY: ${{ github.event.inputs.concurrency || '3' }}
+          WAVE_CONCURRENCY: ${{ github.event.inputs.concurrency || '2' }}
+          TILE_CONCURRENCY: ${{ github.event.inputs.tile_concurrency || '4' }}
           WAVE_CITIES: ${{ github.event.inputs.cities || '' }}
         run: node scripts/run_all_r2.mjs
-      - name: Commit lightweight R2 progress state
+      - name: Commit lightweight R2 full-area progress state
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/r2-patched-isometric.json
-          if ! git diff --cached --quiet; then
-            COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched-isometric.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
-            git commit -m "Update R2 Isometric.nyc AI progress (${COUNT}/137 cities)"
-            git pull --rebase origin main
-            git push
-          fi
-      - name: Auto-disable schedule when all 137 cities are patched on R2
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          DONE=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-patched-isometric.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
-          TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('targets.json','utf8')).length)")
-          if [ "$DONE" -ge "$TOTAL" ]; then
-            gh workflow disable isometric-artwork.yml
+          if [ -f state/r2-full-isometric.json ]; then
+            git add state/r2-full-isometric.json
+            if ! git diff --cached --quiet; then
+              COUNT=$(node -e "const s=JSON.parse(require('fs').readFileSync('state/r2-full-isometric.json','utf8')); console.log(Object.keys(s.completed||{}).length)")
+              git commit -m "Update R2 Isometric.nyc full-area progress (${COUNT}/137 cities)"
+              git pull --rebase origin main
+              git push
+            fi
           fi
