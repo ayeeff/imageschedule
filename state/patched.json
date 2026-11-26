@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T02:41:10.442Z",
+  "updatedAt": "2026-11-26T04:06:18.999Z",
   "completed": {
     "tokyo": {
       "status": "ok",
@@ -20,6 +20,36 @@
     "hongkong": {
       "status": "ok",
       "quads": 4
+    },
+    "berlin": {
+      "status": "ok",
+      "quads": 4,
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "generatedAt": "2026-11-26T04:03:06.520Z"
+    },
+    "amsterdam": {
+      "status": "ok",
+      "quads": 4,
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "generatedAt": "2026-11-26T04:04:02.529Z"
+    },
+    "chongqing": {
+      "status": "ok",
+      "quads": 4,
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "generatedAt": "2026-11-26T04:05:03.239Z"
+    },
+    "delhi": {
+      "status": "ok",
+      "quads": 4,
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "generatedAt": "2026-11-26T04:05:38.766Z"
+    },
+    "shanghai": {
+      "status": "ok",
+      "quads": 4,
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "generatedAt": "2026-11-26T04:06:18.999Z"
     }
   }
 }
