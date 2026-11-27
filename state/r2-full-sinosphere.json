@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T15:33:02.600Z",
+  "updatedAt": "2026-11-27T05:50:18.399Z",
   "completed": {
     "beijing": {
       "status": "ok",
@@ -816,6 +816,12 @@
       "mode": "full-area",
       "model": "@cf/black-forest-labs/flux-2-klein-9b",
       "r2At": "2026-11-26T15:33:02.600Z"
+    },
+    "doha": {
+      "status": "ok",
+      "mode": "full-area",
+      "model": "@cf/black-forest-labs/flux-2-klein-9b",
+      "r2At": "2026-11-27T05:50:18.399Z"
     }
   }
 }
