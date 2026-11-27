@@ -100,10 +100,10 @@ async function generateTileAi(theme, accountId, token, styleBuf, slug, tag, refB
       break;
     } catch (err) {
       const msg = String(err?.message || "");
-      const isRateLimit = err.status === 429 || msg.includes("3040");
-      if (isRateLimit && attempt < maxAttempts) {
+      const isTransient = err.status === 429 || err.status === 408 || msg.includes("3040") || msg.includes("3046");
+      if (isTransient && attempt < maxAttempts) {
         const delayMs = Math.round(4000 * 2 ** (attempt - 1) + Math.random() * 2000);
-        console.warn(`  [RETRY 429 #${attempt}/${maxAttempts - 1} in ${(delayMs / 1000).toFixed(1)}s] ${slug} (${tag})`);
+        console.warn(`  [RETRY ${err.status || "transient"} #${attempt}/${maxAttempts - 1} in ${(delayMs / 1000).toFixed(1)}s] ${slug} (${tag})`);
         await sleep(delayMs);
         continue;
       }
