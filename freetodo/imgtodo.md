@@ -1,0 +1,568 @@
+# Outer Suburbs & Iconic Metro Hubs Rendering Queue (`todo/imgtodo.md`)
+
+High-popularity outer suburbs, satellite urban hubs, coastal/mountain destinations, and iconic districts sitting **outside the ~11–12 km inner-CBD AI core** across all **137 target cities** (Doha + Top 100 by Population + GDP > \$200B Flagships).
+
+These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transparent-parent) Gemini Nano / AI tile patching into `<slug>-isometric.pmtiles` (and sibling artstyles), following the Box Hill & Mount Dandenong prototype pattern.
+
+---
+
+## Middle East & North Africa (incl. Doha)
+
+- **doha**
+  - [ ] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`)
+  - [ ] The Pearl-Qatar (`25.3712, 51.5515`)
+  - [ ] Katara Cultural Village & West Bay Lagoon (`25.3596, 51.5260`)
+  - [ ] Education City / Al Rayyan (`25.3145, 51.4385`)
+  - [ ] Al Wakrah Souq & Marina (`25.1715, 51.6067`)
+- **dubai**
+  - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`)
+  - [ ] Dubai Marina & JBR (`25.0805, 55.1403`)
+  - [ ] Expo City Dubai (`24.9609, 55.1508`)
+  - [ ] Global Village & Arabian Ranches (`25.0694, 55.3053`)
+- **riyadh**
+  - [ ] Diriyah / At-Turaif Historic District (`24.7341, 46.5750`)
+  - [ ] King Abdullah Financial District (KAFD) (`24.7647, 46.6400`)
+  - [ ] Diplomatic Quarter (`24.6775, 46.6258`)
+- **jeddah**
+  - [ ] Obhur Corniche & Resort Strip (`21.7450, 39.0920`)
+  - [ ] King Abdulaziz International Airport / North Jeddah (`21.6796, 39.1565`)
+- **cairo**
+  - [ ] Giza Pyramids Plateau (`29.9792, 31.1342`)
+  - [ ] New Cairo / Fifth Settlement (`30.0074, 31.4913`)
+  - [ ] Sheikh Zayed City & 6th of October (`30.0365, 30.9850`)
+  - [ ] Maadi Leafy Suburb (`29.9602, 31.2569`)
+- **alexandria**
+  - [ ] Montaza Palace & Gardens (`31.2885, 30.0160`)
+  - [ ] Borg El Arab / Agami Coast (`31.0950, 29.7600`)
+- **tehran**
+  - [ ] Darband & Tochal Mountain Foothills (`35.8180, 51.4250`)
+  - [ ] Chitgar Lake & West Tehran (`35.7448, 51.2130`)
+  - [ ] Lavasan Foothill Town (`35.8210, 51.6300`)
+- **baghdad**
+  - [ ] Kadhimiya Shrine District (`33.3799, 44.3378`)
+  - [ ] Mansour & Yarmouk (`33.3120, 44.3420`)
+- **casablanca**
+  - [ ] Ain Diab Corniche & Morocco Mall (`33.5750, -7.7050`)
+  - [ ] Bouskoura Green Forest Suburb (`33.4489, -7.6486`)
+  - [ ] Mohammedia Coastal Hub (`33.6866, -7.3830`)
+
+---
+
+## Oceania
+
+- **melbourne** *(Prototype city — 3 tiles patched, 5 remaining in Box Hill / Mt Dandenong)*
+  - [x] Mont Albert / Box Hill West (`14/14795/10053`, `-37.8141, 145.0964`)
+  - [x] Box Hill Central & Box Hill Gardens (`14/14796/10053`, `-37.8141, 145.1184`)
+  - [x] Mount Dandenong West / Montrose Foothills (`14/14806/10054`, `-37.8315, 145.3381`)
+  - [ ] Box Hill South / Surrey Hills East (`14/14795/10054`) & Blackburn South (`14/14796/10054`)
+  - [ ] Mount Dandenong Summit / SkyHigh (`14/14807/10054`), Ferny Creek (`14/14806/10055`), Olinda & Sassafras (`14/14807/10055`)
+  - [ ] Glen Waverley & The Glen (`-37.8780, 145.1645`)
+  - [ ] Brighton Beach Bathing Boxes & Sandringham (`-37.9195, 144.9875`)
+  - [ ] Frankston Waterfront & Oliver's Hill (`-38.1414, 145.1225`)
+  - [ ] Williamstown Historic Seaport (`-37.8630, 144.8980`)
+  - [ ] Doncaster / Westfield Doncaster (`-37.7850, 145.1255`)
+- **sydney**
+  - [ ] Parramatta CBD & Parramatta Park (`-33.8150, 151.0011`)
+  - [ ] Manly Beach & North Head (`-33.7969, 151.2877`)
+  - [ ] Chatswood High-Rise Hub (`-33.7961, 151.1830`)
+  - [ ] Cronulla Beach & Kurnell Peninsula (`-34.0545, 151.1520`)
+  - [ ] Sydney Olympic Park (`-33.8474, 151.0634`)
+
+---
+
+## East Asia
+
+- **tokyo**
+  - [ ] Yokohama Minato Mirai & Chinatown (`35.4550, 139.6360`)
+  - [ ] Kichijoji & Inokashira Park (`35.7023, 139.5796`)
+  - [ ] Odaiba & Toyosu Waterfront (`35.6272, 139.7760`)
+  - [ ] Kamakura & Enoshima Coast (`35.3192, 139.5467`)
+  - [ ] Tokyo Disney Resort / Urayasu (`35.6329, 139.8804`)
+  - [ ] Mount Takao (`35.6251, 139.2437`)
+- **osaka**
+  - [ ] Universal Studios Japan & Tempozan Bay (`34.6654, 135.4323`)
+  - [ ] Expo '70 Commemorative Park / Suita (`34.8095, 135.5324`)
+  - [ ] Kobe Harborland / Sannomiya (`34.6800, 135.1860`)
+  - [ ] Sakai Mozu Tombs (Daisen Kofun) (`34.5637, 135.4876`)
+- **nagoya**
+  - [ ] Legoland / Kinjofuto Port (`35.0505, 136.8435`)
+  - [ ] Inuyama Castle Town (`35.3883, 136.9392`)
+  - [ ] Higashiyama Zoo & Botanical Gardens (`35.1560, 136.9810`)
+- **seoul**
+  - [ ] Pangyo Techno Valley & Bundang (`37.3947, 127.1112`)
+  - [ ] Songdo International Business District / Incheon (`37.3860, 126.6420`)
+  - [ ] Bukhansan National Park Foothills (`37.6584, 126.9780`)
+  - [ ] Jamsil Lotte World & Olympic Park (`37.5125, 127.1025`)
+  - [ ] Suwon Hwaseong Fortress (`37.2871, 127.0119`)
+- **taipei**
+  - [ ] Tamsui Fisherman's Wharf & Old Street (`25.1720, 121.4400`)
+  - [ ] Beitou Hot Springs & Yangmingshan (`25.1370, 121.5060`)
+  - [ ] Maokong Tea Hills & Taipei Zoo (`24.9685, 121.5880`)
+  - [ ] Banqiao New Taipei Civic Center (`25.0125, 121.4635`)
+- **hongkong**
+  - [ ] Stanley Market & Repulse Bay (`22.2190, 114.2120`)
+  - [ ] Sha Tin / Tai Wai & Ten Thousand Buddhas (`22.3820, 114.1910`)
+  - [ ] Lantau / Tung Chung & Ngong Ping (`22.2560, 113.9030`)
+  - [ ] Sai Kung Waterfront (`22.3814, 114.2705`)
+  - [ ] Hong Kong Disneyland (`22.3130, 114.0413`)
+- **beijing**
+  - [ ] Summer Palace & Yuanmingyuan (`39.9999, 116.2755`)
+  - [ ] Zhongguancun / Tsinghua & Peking Univ (`39.9960, 116.3260`)
+  - [ ] Wangjing SOHO & 798 Art District (`39.9960, 116.4810`)
+  - [ ] Universal Beijing Resort / Tongzhou (`39.8540, 116.6820`)
+  - [ ] Fragrant Hills (Xiangshan) (`39.9910, 116.1880`)
+- **shanghai**
+  - [ ] Shanghai Disneyland Resort (`31.1434, 121.6580`)
+  - [ ] Zhangjiang Hi-Tech Park (`31.2040, 121.6020`)
+  - [ ] Qibao Ancient Town & Hongqiao Hub (`31.1550, 121.3510`)
+  - [ ] Zhujiajiao Water Town (`31.1110, 121.0530`)
+  - [ ] Thames Town / Songjiang (`31.0360, 121.1900`)
+- **shenzhen**
+  - [ ] Qianhai Bay & Shekou Sea World (`22.4820, 113.9160`)
+  - [ ] OCT / Window of the World & Shenzhen Bay (`22.5360, 113.9730`)
+  - [ ] Dameisha & Xiaomeisha Beach (`22.5960, 114.3070`)
+  - [ ] Longhua & Shenzhen North Hub (`22.6097, 114.0290`)
+- **guangzhou**
+  - [ ] Chimelong Paradise / Panyu (`23.0050, 113.3280`)
+  - [ ] Baiyun Mountain Scenic Area (`23.1850, 113.2980`)
+  - [ ] Guangzhou Science City / Huangpu (`23.1650, 113.4450`)
+  - [ ] Nansha Waterfront (`22.7900, 113.5350`)
+- **chengdu**
+  - [ ] Tianfu New Area & Xinglong Lake (`30.4020, 104.0780`)
+  - [ ] Giant Panda Breeding Research Base (`30.7330, 104.1450`)
+  - [ ] Dujiangyan & Qingcheng Mountain (`31.0010, 103.6100`)
+  - [ ] Sanxingdui / Guanghan (`30.9920, 104.2180`)
+- **chongqing**
+  - [ ] Ciqikou Ancient Town (`29.5780, 106.4500`)
+  - [ ] Nanshan Mountain & One Tree Lookout (`29.5450, 106.6050`)
+  - [ ] Liangjiang New Area / Yubei (`29.6600, 106.5500`)
+- **hangzhou**
+  - [ ] Xixi National Wetland Park (`30.2680, 120.0650`)
+  - [ ] Alibaba Xixi Campus / Future Sci-Tech City (`30.2780, 120.0250`)
+  - [ ] Qianjiang Century City / Olympic Sports Center (`30.2310, 120.2340`)
+- **suzhou**
+  - [ ] Suzhou Industrial Park (Jinji Lake East) (`31.3180, 120.7150`)
+  - [ ] Zhouzhuang & Tongli Water Towns (`31.1160, 120.8480`)
+  - [ ] Taihu Lake Scenic Resort (`31.1950, 120.4150`)
+- **wuhan**
+  - [ ] Optics Valley (Guanggu) Tech Hub (`30.5060, 114.4050`)
+  - [ ] East Lake Greenway & Moshan (`30.5530, 114.4150`)
+- **nanjing**
+  - [ ] Purple Mountain (Zijinshan) & Sun Yat-sen Mausoleum (`32.0650, 118.8480`)
+  - [ ] Hexi New Town & Youth Olympic Park (`31.9960, 118.7180`)
+  - [ ] Jiangbei New Area (`32.1400, 118.7200`)
+- **tianjin**
+  - [ ] Binhai New Area & Yujiapu Financial District (`39.0120, 117.6580`)
+  - [ ] Sino-Singapore Tianjin Eco-City (`39.1450, 117.7750`)
+- **ningbo**
+  - [ ] Dongqian Lake Scenic Area (`29.7820, 121.6650`)
+  - [ ] Beilun Port & Meishan Bay (`29.9050, 121.8450`)
+- **qingdao**
+  - [ ] Laoshan Mountain Coast (`36.1350, 120.6150`)
+  - [ ] Huangdao Golden Beach (`35.9620, 120.2450`)
+- **wuxi**
+  - [ ] Lingshan Grand Buddha & Nianhuawan (`31.4300, 120.0950`)
+  - [ ] Taihu Yuantouzhu (Turtle Head Isle) (`31.5220, 120.2280`)
+- **changsha**
+  - [ ] Meixi Lake Culture & Arts Center (`28.1960, 112.9050`)
+  - [ ] Yuelu Mountain & University Town (`28.1840, 112.9360`)
+- **zhengzhou**
+  - [ ] Zhengdong New District CBD (`34.7730, 113.7320`)
+  - [ ] Yellow River Scenic Area (`34.9580, 113.5050`)
+- **foshan**
+  - [ ] Shunde OCT Harbour Plus (`22.8090, 113.2850`)
+  - [ ] Xiqiao Mountain Scenic Area (`22.9280, 112.9720`)
+- **hefei**
+  - [ ] Binhu New District & Chaohu Lakeshore (`31.7250, 117.2950`)
+  - [ ] Dashu Mountain Forest Park (`31.8420, 117.1720`)
+- **jinan**
+  - [ ] Thousand Buddha Mountain & Olympic Sports Center (`36.6480, 117.1150`)
+  - [ ] Yellow River New Area (`36.7550, 117.0200`)
+- **xian**
+  - [ ] Terracotta Army / Lintong (`34.3841, 109.2785`)
+  - [ ] Qujiang New District & Tang Paradise (`34.2120, 108.9750`)
+  - [ ] Xi'an Hi-Tech Industries Zone (`34.2180, 108.8850`)
+- **dongguan**
+  - [ ] Songshan Lake & Huawei Ox Horn Campus (`22.9280, 113.8880`)
+  - [ ] Humen Pearl River Bridge & Seaport (`22.8150, 113.6700`)
+- **shijiazhuang**
+  - [ ] Zhengding Ancient City (`38.1410, 114.5700`)
+  - [ ] Baodu Zhai Mountain (`38.0800, 114.3100`)
+- **harbin**
+  - [ ] Sun Island & Harbin Ice-Snow World (`45.7860, 126.5780`)
+  - [ ] Volga Manor (`45.6920, 126.8650`)
+- **weifang**
+  - [ ] Binhai Kite Resort & Bailang River (`37.1300, 119.1600`)
+- **shenyang**
+  - [ ] Hunnan New District & Olympic Sports Center (`41.7450, 123.4550`)
+  - [ ] Qipanshan Scenic Area (`41.9300, 123.6800`)
+- **nanning**
+  - [ ] Qingxiu Mountain Scenic Area (`22.7900, 108.3950`)
+  - [ ] Wuxiang New Area (`22.7550, 108.3900`)
+- **kunming**
+  - [ ] Dianchi Lake & Western Hills (Xishan) (`24.9550, 102.6350`)
+  - [ ] Chenggong New City & Dounan Flower Market (`24.8920, 102.8050`)
+- **fuzhou**
+  - [ ] Gushan Mountain (Drum Mountain) (`26.0600, 119.3920`)
+  - [ ] Mawei Historic Shipyard & Strait Culture Center (`25.9950, 119.4450`)
+- **dalian**
+  - [ ] Xinghai Square & Tiger Beach (`38.8820, 121.5880`)
+  - [ ] Jinshitan Golden Pebble Beach (`39.0950, 122.0050`)
+- **yantai**
+  - [ ] Penglai Pavilion Coast (`37.8260, 120.7520`)
+  - [ ] Yangma Island (`37.4600, 121.6150`)
+- **luoyang**
+  - [ ] Longmen Grottoes (`34.5550, 112.4690`)
+  - [ ] White Horse Temple (`34.7230, 112.6000`)
+- **nanchang**
+  - [ ] Honggutan New District & Star of Nanchang (`28.6680, 115.8550`)
+  - [ ] Meiling Mountain Park (`28.7650, 115.7200`)
+- **huizhou**
+  - [ ] Daya Bay & Xunliao Bay Coast (`22.7350, 114.6600`)
+  - [ ] Luofu Mountain (`23.2650, 114.0150`)
+- **guiyang**
+  - [ ] Guanshanhu New District (`26.6450, 106.6250`)
+  - [ ] Qingyan Ancient Town (`26.3320, 106.6850`)
+- **anyang**
+  - [ ] Yinxu Archaeological Ruins (`36.1220, 114.3250`)
+- **taiyuan**
+  - [ ] Jinci Temple & Mengshan Giant Buddha (`37.7090, 112.4420`)
+- **zhaoqing**
+  - [ ] Seven Star Crags & Dinghu Mountain (`23.1680, 112.5400`)
+- **pyongyang**
+  - [ ] Mangyongdae & Rungna Island (`38.9950, 125.6550`)
+- **urumqi**
+  - [ ] Nanshan Pasture Foothills (`43.4700, 87.3800`)
+  - [ ] Shuimogou & Hongguangshan (`43.8600, 87.6450`)
+
+---
+
+## South & Southeast Asia
+
+- **singapore**
+  - [ ] Sentosa Island & Resorts World (`1.2494, 103.8303`)
+  - [ ] Changi Jewel & East Coast Park (`1.3602, 103.9898`)
+  - [ ] Jurong Lake Gardens (`1.3390, 103.7260`)
+  - [ ] Punggol Waterway & Coney Island (`1.4070, 103.9080`)
+- **delhi**
+  - [ ] Gurugram Cyber City (`28.4950, 77.0895`)
+  - [ ] Noida Sector 18 & Film City (`28.5700, 77.3210`)
+  - [ ] Qutub Minar & Mehrauli (`28.5244, 77.1855`)
+  - [ ] Akshardham & Yamuna Riverfront (`28.6127, 77.2773`)
+- **mumbai**
+  - [ ] Bandra-Kurla Complex (BKC) & Bandstand (`19.0650, 72.8680`)
+  - [ ] Juhu Beach & Andheri West (`19.0988, 72.8264`)
+  - [ ] Powai Lake & Hiranandani Gardens (`19.1200, 72.9050`)
+  - [ ] Navi Mumbai Vashi & Palm Beach Rd (`19.0745, 73.0000`)
+- **bangalore**
+  - [ ] Whitefield ITPL (`12.9850, 77.7360`)
+  - [ ] Electronic City (`12.8452, 77.6602`)
+  - [ ] Yelahanka & Hebbal Lake (`13.0500, 77.5900`)
+- **hyderabad**
+  - [ ] HITEC City & Gachibowli Financial District (`17.4435, 78.3772`)
+  - [ ] Golconda Fort (`17.3833, 78.4011`)
+- **chennai**
+  - [ ] OMR IT Corridor / Sholinganallur (`12.9010, 80.2279`)
+  - [ ] ECR Beachfront & Mahabalipuram Corridor (`12.8750, 80.2480`)
+- **kolkata**
+  - [ ] Salt Lake City (Bidhannagar) & New Town Eco Park (`22.6050, 88.4650`)
+  - [ ] Dakshineswar & Belur Math (`22.6550, 88.3575`)
+- **pune**
+  - [ ] Hinjewadi Rajiv Gandhi Infotech Park (`18.5913, 73.7389`)
+  - [ ] Kharadi & Viman Nagar (`18.5515, 73.9348`)
+- **ahmedabad**
+  - [ ] GIFT City Gandhinagar (`23.1630, 72.6830`)
+  - [ ] SG Highway & Science City (`23.0720, 72.5020`)
+- **surat**
+  - [ ] Dumas Beach & Magdalla Port (`21.0880, 72.7120`)
+  - [ ] Vesu & DREAM City (`21.1400, 72.7800`)
+- **karachi**
+  - [ ] Clifton Beach & DHA Phase 8 (`24.7950, 67.0550`)
+  - [ ] Bahria Town Karachi (`25.0050, 67.3250`)
+- **lahore**
+  - [ ] DHA Lahore & Gulberg (`31.4720, 74.3950`)
+  - [ ] Bahria Town Lahore (`31.3680, 74.1850`)
+- **dhaka**
+  - [ ] Uttara Model Town (`23.8759, 90.3795`)
+  - [ ] Purbachal New Town (`23.8450, 90.5050`)
+  - [ ] Bashundhara Residential Area (`23.8150, 90.4280`)
+- **jakarta**
+  - [ ] Pantai Indah Kapuk (PIK 1 & PIK 2) (`-6.1080, 106.7420`)
+  - [ ] BSD City / Serpong (`-6.3020, 106.6520`)
+  - [ ] Ancol Dreamland Waterfront (`-6.1250, 106.8430`)
+- **bangkok**
+  - [ ] Muang Thong Thani / Nonthaburi (`13.9120, 100.5480`)
+  - [ ] Suvarnabhumi / Bang Na Mega Hub (`13.6470, 100.6800`)
+  - [ ] Bang Krachao ("Green Lung") (`13.6880, 100.5620`)
+- **kualalumpur**
+  - [ ] Putrajaya Administrative Capital (`2.9264, 101.6964`)
+  - [ ] Batu Caves (`3.2379, 101.6840`)
+  - [ ] Petaling Jaya / Sunway Lagoon (`3.0720, 101.6070`)
+  - [ ] Genting Highlands Foothills (`3.4236, 101.7932`)
+- **hochiminh**
+  - [ ] Phu My Hung (District 7) (`10.7295, 106.7050`)
+  - [ ] Thu Duc City / Vinhomes Grand Park (`10.8420, 106.8380`)
+- **hanoi**
+  - [ ] West Lake North / Ciputra (`21.0780, 105.7980`)
+  - [ ] Ecopark Green Township (`20.9620, 105.9320`)
+  - [ ] Ocean Park / Gia Lam (`20.9920, 105.9450`)
+- **yangon**
+  - [ ] Thanlyin / StarCity Riverside (`16.7680, 96.2350`)
+  - [ ] Inya Lake North & Mingaladon (`16.8800, 96.1350`)
+- **kabul**
+  - [ ] Qargha Lake & Paghman Gardens (`34.5650, 69.0350`)
+
+---
+
+## Europe
+
+- **london**
+  - [ ] Greenwich Maritime & O2 Peninsula (`51.4826, 0.0077`)
+  - [ ] Kew Gardens & Richmond Park (`51.4787, -0.2956`)
+  - [ ] Wembley Stadium & Wembley Park (`51.5560, -0.2796`)
+  - [ ] Hampstead Heath (`51.5608, -0.1630`)
+  - [ ] Wimbledon Village & All England Club (`51.4343, -0.2145`)
+- **paris**
+  - [ ] Palace of Versailles (`48.8049, 2.1204`)
+  - [ ] La Défense Business District (`48.8918, 2.2380`)
+  - [ ] Disneyland Paris / Marne-la-Vallée (`48.8674, 2.7836`)
+  - [ ] Bois de Vincennes & Château (`48.8320, 2.4330`)
+- **berlin**
+  - [ ] Potsdam & Sanssouci Palace (`52.4042, 13.0385`)
+  - [ ] Wannsee Lake & Grunewald Forest (`52.4250, 13.1750`)
+  - [ ] Köpenick Old Town & Müggelsee (`52.4450, 13.5750`)
+- **amsterdam**
+  - [ ] Zaanse Schans Windmills (`52.4731, 4.8165`)
+  - [ ] Haarlem Historic Center (`52.3874, 4.6462`)
+  - [ ] Schiphol / Amstelveen (`52.3086, 4.7639`)
+- **madrid**
+  - [ ] Pozuelo / Casa de Campo West (`40.4250, -3.7750`)
+  - [ ] Alcalá de Henares & Barajas (`40.4820, -3.3640`)
+  - [ ] La Moraleja / Alcobendas (`40.5250, -3.6350`)
+- **barcelona**
+  - [ ] Tibidabo & Collserola Mountain (`41.4225, 2.1186`)
+  - [ ] Badalona Beachfront (`41.4500, 2.2474`)
+  - [ ] Castelldefels & Sitges Coast (`41.2680, 1.9760`)
+- **milan**
+  - [ ] Monza Park & Autodromo (`45.6156, 9.2811`)
+  - [ ] Rho Fiera / MIND Innovation District (`45.5200, 9.0880`)
+  - [ ] Segrate / Idroscalo Lake (`45.4750, 9.2850`)
+- **rome**
+  - [ ] Ostia Antica & Lido di Ostia Beach (`41.7558, 12.2900`)
+  - [ ] EUR Rationalist District (`41.8330, 12.4710`)
+  - [ ] Tivoli / Villa d'Este (`41.9630, 12.7960`)
+- **frankfurt**
+  - [ ] Taunus Mountain Foothills / Bad Homburg (`50.2268, 8.6180`)
+  - [ ] Frankfurt Airport Gateway Gardens (`50.0520, 8.5900`)
+  - [ ] Offenbach Harbor (`50.1050, 8.7520`)
+- **munich**
+  - [ ] Allianz Arena / Fröttmaning (`48.2188, 11.6247`)
+  - [ ] Nymphenburg Palace & Dachau (`48.1583, 11.5033`)
+  - [ ] Lake Starnberg (`47.9970, 11.3400`)
+- **zurich**
+  - [ ] Uetliberg Mountain Summit (`47.3496, 8.4920`)
+  - [ ] Küsnacht / Gold Coast Lakefront (`47.3180, 8.5830`)
+  - [ ] Winterthur (`47.5000, 8.7240`)
+- **dublin**
+  - [ ] Howth Peninsula & Cliff Walk (`53.3860, -6.0650`)
+  - [ ] Dún Laoghaire Harbour & Dalkey (`53.2940, -6.1350`)
+  - [ ] Phoenix Park West / Malahide Castle (`53.4450, -6.1640`)
+- **brussels**
+  - [ ] Atomium & Heysel / Laeken (`50.8949, 4.3415`)
+  - [ ] Waterloo & Sonian Forest (`50.7147, 4.3991`)
+- **vienna**
+  - [ ] Schönbrunn Palace & Gloriette (`48.1845, 16.3122`)
+  - [ ] Kahlenberg & Grinzing Wine Hills (`48.2760, 16.3330`)
+  - [ ] Seestadt Aspern (`48.2250, 16.5050`)
+- **stockholm**
+  - [ ] Drottningholm Palace (`59.3217, 17.8868`)
+  - [ ] Lidingö & Nacka Archipelago (`59.3650, 18.1450`)
+  - [ ] Kista Science City (`59.4030, 17.9440`)
+- **istanbul**
+  - [ ] Bebek, Rumeli Hisarı & Bosphorus North (`41.0848, 29.0566`)
+  - [ ] Princes' Islands (Büyükada) (`40.8690, 29.1280`)
+  - [ ] Kadıköy / Bağdat Avenue & Bostancı (`40.9630, 29.0850`)
+- **ankara**
+  - [ ] Eymir Lake & Gölbaşı (`39.8250, 32.8300`)
+  - [ ] Bilkent & Çayyolu (`39.8750, 32.7480`)
+- **moscow**
+  - [ ] Skolkovo Innovation Center (`55.6950, 37.3580`)
+  - [ ] Tsaritsyno Palace & Park (`55.6155, 37.6820`)
+  - [ ] Kolomenskoye & Krylatskoye Hills (`55.7620, 37.4150`)
+- **saintpetersburg**
+  - [ ] Peterhof Palace & Fountains (`59.8845, 29.9086`)
+  - [ ] Pushkin / Tsarskoye Selo (`59.7160, 30.3955`)
+  - [ ] Kronstadt Naval Island (`59.9910, 29.7760`)
+
+---
+
+## North America
+
+- **newyork**
+  - [ ] Flushing Meadows / Corona Park (`40.7498, -73.8408`)
+  - [ ] Coney Island & Brighton Beach (`40.5755, -73.9707`)
+  - [ ] Staten Island St. George Waterfront (`40.6437, -74.0736`)
+  - [ ] Hoboken & Jersey City Waterfront (`40.7178, -74.0350`)
+  - [ ] Bronx Zoo & Botanical Garden (`40.8506, -73.8770`)
+- **losangeles**
+  - [ ] Santa Monica Pier & Venice Beach (`34.0094, -118.4973`)
+  - [ ] Hollywood Sign & Griffith Observatory (`34.1184, -118.3004`)
+  - [ ] Beverly Hills & Century City (`34.0736, -118.4004`)
+  - [ ] Pasadena Old Town & Rose Bowl (`34.1478, -118.1445`)
+  - [ ] Long Beach Waterfront & Queen Mary (`33.7600, -118.1900`)
+  - [ ] Anaheim / Disneyland (`33.8121, -117.9190`)
+- **sanfrancisco**
+  - [ ] Sausalito & Marin Headlands (`37.8591, -122.4853`)
+  - [ ] Silicon Valley — Palo Alto / Stanford (`37.4275, -122.1697`)
+  - [ ] Apple Park Cupertino (`37.3346, -122.0090`)
+  - [ ] Oakland Lake Merritt & Berkeley (`37.8715, -122.2730`)
+- **chicago**
+  - [ ] Evanston / Northwestern Lakefront (`42.0451, -87.6877`)
+  - [ ] Oak Park Frank Lloyd Wright District (`41.8850, -87.7845`)
+  - [ ] Naperville Riverwalk (`41.7700, -88.1535`)
+- **washingtondc**
+  - [ ] Tysons Corner (`38.9187, -77.2311`)
+  - [ ] Old Town Alexandria (`38.8048, -77.0469`)
+  - [ ] Bethesda & National Harbor (`38.9847, -77.0947`)
+- **boston**
+  - [ ] Harvard Square / Cambridge (`42.3736, -71.1190`)
+  - [ ] Salem Historic Harbor (`42.5195, -70.8967`)
+  - [ ] Brookline & Chestnut Hill (`42.3318, -71.1212`)
+- **seattle**
+  - [ ] Bellevue Downtown & Meydenbauer Bay (`47.6101, -122.2015`)
+  - [ ] Redmond / Microsoft Campus (`47.6423, -122.1369`)
+  - [ ] Bainbridge Island Waterfront (`47.6262, -122.5212`)
+- **tacoma**
+  - [ ] Point Defiance Park & Ruston Way (`47.3055, -122.5210`)
+  - [ ] Gig Harbor Waterfront (`47.3293, -122.5801`)
+- **miami**
+  - [ ] Miami Beach / South Beach (`25.7826, -80.1304`)
+  - [ ] Coral Gables & Coconut Grove (`25.7215, -80.2684`)
+  - [ ] Key Biscayne (`25.6937, -80.1628`)
+  - [ ] Sunny Isles Beach (`25.9429, -80.1234`)
+- **fortlauderdale**
+  - [ ] Las Olas Isles & Fort Lauderdale Beach (`26.1190, -80.1050`)
+  - [ ] Hollywood Beach Boardwalk (`26.0112, -80.1155`)
+- **dallas**
+  - [ ] Plano Legacy West & Frisco (`33.0770, -96.8260`)
+  - [ ] Las Colinas / Irving (`32.8660, -96.9420`)
+  - [ ] Arlington Entertainment District (`32.7473, -97.0945`)
+- **houston**
+  - [ ] NASA Johnson Space Center / Clear Lake (`29.5593, -95.0900`)
+  - [ ] The Woodlands Town Center (`30.1658, -95.4613`)
+  - [ ] Sugar Land Town Square (`29.5970, -95.6225`)
+  - [ ] Uptown / Galleria (`29.7399, -95.4617`)
+- **atlanta**
+  - [ ] Buckhead High-Rise District (`33.8487, -84.3733`)
+  - [ ] Stone Mountain Park (`33.8053, -84.1456`)
+  - [ ] The Battery Atlanta / Cobb (`33.8907, -84.4677`)
+- **philadelphia**
+  - [ ] King of Prussia & Valley Forge (`40.0890, -75.3900`)
+  - [ ] Manayunk & Chestnut Hill (`40.0259, -75.2240`)
+- **phoenix**
+  - [ ] Old Town Scottsdale & Camelback Mountain (`33.4942, -111.9261`)
+  - [ ] Tempe Town Lake / ASU (`33.4310, -111.9400`)
+- **mesa**
+  - [ ] Red Mountain & Usery Mountain Foothills (`33.4750, -111.6250`)
+  - [ ] Superstition Springs (`33.3850, -111.6900`)
+- **detroit**
+  - [ ] Dearborn / The Henry Ford (`42.3037, -83.2340`)
+  - [ ] Royal Oak & Birmingham (`42.4895, -83.1446`)
+  - [ ] Grosse Pointe Lakefront (`42.3860, -82.9120`)
+- **minneapolis**
+  - [ ] Mall of America / Bloomington (`44.8549, -93.2422`)
+  - [ ] Minnehaha Falls & Lake Minnetonka (`44.9153, -93.2110`)
+- **sandiego**
+  - [ ] La Jolla Cove & Torrey Pines (`32.8505, -117.2727`)
+  - [ ] Coronado Island & Hotel del Coronado (`32.6810, -117.1783`)
+  - [ ] Mission Bay & Pacific Beach (`32.7850, -117.2350`)
+- **denver**
+  - [ ] Red Rocks Amphitheatre & Morrison Foothills (`39.6654, -105.2057`)
+  - [ ] Boulder Flatirons (`40.0000, -105.2900`)
+  - [ ] Cherry Creek & Denver Tech Center (`39.6150, -104.8900`)
+- **austin**
+  - [ ] The Domain North Austin (`30.4021, -97.7253`)
+  - [ ] Mount Bonnell & Lake Austin (`30.3208, -97.7734`)
+  - [ ] Circuit of the Americas (`30.1328, -97.6411`)
+- **riverside**
+  - [ ] Mount Rubidoux & Mission Inn Corridor (`33.9840, -117.3920`)
+  - [ ] Canyon Crest & UC Riverside (`33.9737, -117.3281`)
+- **sanbernardino**
+  - [ ] Arrowhead Foothills & Lake Arrowhead (`34.2483, -117.1890`)
+  - [ ] Redlands Historic District (`34.0556, -117.1825`)
+- **toronto**
+  - [ ] Mississauga City Centre / Square One (`43.5933, -79.6425`)
+  - [ ] Scarborough Bluffs (`43.7060, -79.2310`)
+  - [ ] Markham Downtown & Vaughan (`43.8561, -79.3370`)
+  - [ ] Toronto Islands (`43.6225, -79.3780`)
+- **mexicocity**
+  - [ ] Santa Fe Business District (`19.3590, -99.2600`)
+  - [ ] Xochimilco Floating Gardens (`19.2647, -99.1036`)
+  - [ ] Coyoacán & UNAM Ciudad Universitaria (`19.3467, -99.1617`)
+  - [ ] Teotihuacán Pyramids (`19.6925, -98.8438`)
+- **puebla**
+  - [ ] Cholula Great Pyramid (`19.0575, -98.3019`)
+  - [ ] Angelópolis Modern District (`19.0315, -98.2330`)
+
+---
+
+## South America
+
+- **saopaulo**
+  - [ ] Alphaville / Barueri (`-23.4950, -46.8480`)
+  - [ ] Guarapiranga & Interlagos Circuit (`-23.7036, -46.6997`)
+  - [ ] Serra da Cantareira Foothills (`-23.4350, -46.6350`)
+- **riodejaneiro**
+  - [ ] Barra da Tijuca Beachfront (`-23.0004, -43.3659`)
+  - [ ] Niterói MAC Museum (`-22.9079, -43.1259`)
+  - [ ] Tijuca National Park / Christ the Redeemer Ridge (`-22.9519, -43.2105`)
+- **belohorizonte**
+  - [ ] Pampulha Modern Ensemble & Lagoon (`-19.8580, -43.9790`)
+  - [ ] Nova Lima / Vila da Serra (`-19.9780, -43.9450`)
+- **buenosaires**
+  - [ ] Tigre Delta & Puerto de Frutos (`-34.4260, -58.5796`)
+  - [ ] Nordelta Lakefront Suburb (`-34.4020, -58.6450`)
+  - [ ] San Isidro Historic Coast (`-34.4708, -58.5280`)
+- **lima**
+  - [ ] Miraflores & Barranco Cliffs (`-12.1211, -77.0293`)
+  - [ ] La Molina & Pachacámac (`-12.0850, -76.9350`)
+  - [ ] Callao / La Punta Peninsula (`-12.0715, -77.1630`)
+- **bogota**
+  - [ ] Monserrate Mountain & Usaquén (`4.6950, -74.0310`)
+  - [ ] Chía & Sopó Sabana North (`4.8616, -74.0587`)
+- **santiago**
+  - [ ] Las Condes / Costanera & El Golf (`-33.4150, -70.5950`)
+  - [ ] Lo Barnechea & Andes Foothills (`-33.3520, -70.5150`)
+  - [ ] Maipú Temple & Cajón del Maipo (`-33.5110, -70.7580`)
+
+---
+
+## Sub-Saharan Africa
+
+- **lagos**
+  - [ ] Eko Atlantic City & Victoria Island East (`6.4150, 3.4100`)
+  - [ ] Lekki Phase 1 & Banana Island (`6.4474, 3.4723`)
+  - [ ] Ikeja GRA (`6.5833, 3.3500`)
+- **kinshasa**
+  - [ ] Cité du Fleuve & N'sele (`-4.3250, 15.3850`)
+  - [ ] Mont Ngafula Hills (`-4.4150, 15.2750`)
+- **johannesburg**
+  - [ ] Sandton Financial District (`-26.1076, 28.0567`)
+  - [ ] Soweto / Vilakazi Street (`-26.2380, 27.9080`)
+  - [ ] Midrand / Waterfall City (`-26.0120, 28.1080`)
+- **nairobi**
+  - [ ] Karen & Nairobi National Park Edge (`-1.3192, 36.7073`)
+  - [ ] Westlands & Gigiri UN Complex (`-1.2350, 36.8150`)
+- **addisababa**
+  - [ ] Entoto Mountain Park (`9.0850, 38.7650`)
+  - [ ] Bole / Ayat New Suburb (`9.0180, 38.8650`)
+- **abidjan**
+  - [ ] Cocody Riviera & Bingerville Lagoon (`5.3550, -3.9450`)
+  - [ ] Grand-Bassam Historic Coast (`5.2118, -3.7388`)
+- **daressalaam**
+  - [ ] Msasani Peninsula / Oyster Bay (`-6.7520, 39.2780`)
+  - [ ] Kigamboni Beachfront (`-6.8300, 39.3250`)
+- **khartoum**
+  - [ ] Omdurman Historic Market & Tuti Island (`15.6445, 32.4777`)
+- **bamako**
+  - [ ] Point G Hill & Siby Foothills (`12.6680, -7.9920`)

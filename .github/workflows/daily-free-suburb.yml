@@ -1,0 +1,43 @@
+name: Daily Free-Tier Suburb Render (1 Suburb x 5 Styles)
+
+on:
+  schedule:
+    # Runs once daily at 02:15 UTC (strictly 5 tiles/day = ~7,955 Neurons < 10,000 free daily allowance)
+    - cron: "15 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freetodoimage-daily
+  cancel-in-progress: false
+
+jobs:
+  render-daily-suburb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Render next suburb from freetodo/imgtodo.md across all 5 styles & patch R2 PMTiles
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          R2_DATALAKE_ACCESS_KEY_ID: ${{ secrets.R2_DATALAKE_ACCESS_KEY_ID }}
+          R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
+        run: node freetodo/scripts/run_daily_suburb.mjs
+      - name: Commit updated freetodo/imgtodo.md and rendered suburb JPGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add freetodo/imgtodo.md freetodo/renders/
+          if ! git diff --cached --quiet; then
+            DONE=$(grep -c -- "- \[x\]" freetodo/imgtodo.md || true)
+            git commit -m "chore(daily): render next suburb x 5 styles (${DONE} complete)"
+            git pull --rebase origin main
+            git push
+          fi
