@@ -178,10 +178,11 @@ async function main() {
     console.log(`  [OK ${style}] GitHub: freetodo/renders/${target.city}/${fileName} | R2: ${r2ImgKey} | PMTiles: ${patched ? `${patched.sizeMb}MB (${patched.numTiles} tiles)` : "skipped"}`);
   }
 
-  // 4. Mark suburb [x] in freetodo/imgtodo.md
+  // 4. Mark suburb [x] in freetodo/imgtodo.md with GitHub repo links
   const lines = mdText.split(/\r?\n/);
   const today = new Date().toISOString().slice(0, 10);
-  lines[target.lineIdx] = lines[target.lineIdx].replace("- [ ] ", "- [x] ") + ` *(z14/${x14}/${y14}, ${today})*`;
+  const ghLinks = STYLES.map((s) => `[${s}](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/${target.city}/${target.suburbSlug}-z14-${x14}-${y14}-${s}.jpg)`).join(" · ");
+  lines[target.lineIdx] = lines[target.lineIdx].replace("- [ ] ", "- [x] ") + ` *(z14/${x14}/${y14}, ${today})* — ${ghLinks}`;
   fs.writeFileSync(TODO_PATH, lines.join("\n"));
   console.log(`\n[DONE] Marked "${target.name}" (${target.city}) complete in freetodo/imgtodo.md!`);
 }
