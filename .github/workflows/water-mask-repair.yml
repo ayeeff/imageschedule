@@ -1,0 +1,49 @@
+name: Water Mask Repair (All PMTiles Styles)
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Theme to repair (all | isometric | sinosphere | rainforest | cyberpunk | studioghibli)"
+        required: false
+        default: "all"
+      cities:
+        description: "Optional comma-separated city slugs (empty = ALL 137 cities)"
+        required: false
+        default: ""
+      concurrency:
+        description: "Parallel cities per runner (1-3)"
+        required: false
+        default: "3"
+      tile_concurrency:
+        description: "Parallel z14 tiles per city (1-6)"
+        required: false
+        default: "6"
+
+jobs:
+  repair-water-masks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [isometric, sinosphere, rainforest, cyberpunk, studioghibli]
+    if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Apply ground-truth OSM water mask to ${{ matrix.theme }} PMTiles in R2
+        env:
+          THEME: ${{ matrix.theme }}
+          WATER_MASK_ONLY: "1"
+          WAVE_FORCE: "1"
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_DATALAKE_ACCESS_KEY_ID: ${{ secrets.R2_DATALAKE_ACCESS_KEY_ID }}
+          R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
+          WAVE_CONCURRENCY: ${{ github.event.inputs.concurrency || '3' }}
+          TILE_CONCURRENCY: ${{ github.event.inputs.tile_concurrency || '6' }}
+          WAVE_CITIES: ${{ github.event.inputs.cities || '' }}
+        run: node scripts/run_all_r2.mjs --water-mask-only

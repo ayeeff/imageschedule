@@ -25,6 +25,7 @@ import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3
 import { FileSource, PMTiles } from "pmtiles";
 import { verifyPmtilesV3, writePmtilesV3 } from "./lib/pmtiles_v3_writer.mjs";
 import { THEMES } from "./lib/themes.mjs";
+import { buildZ14WaterMask, applyWaterMaskToTile } from "./lib/water_mask.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGETS_PATH = path.join(ROOT, "targets.json");
@@ -33,6 +34,8 @@ const TMP_DIR = path.join(os.tmpdir(), "isometric-r2");
 const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b";
 const FALLBACK_MODEL = "@cf/black-forest-labs/flux-2-dev";
 const TILE_PX = 1024;
+const WATER_MASK_ONLY = process.argv.includes("--water-mask-only") || process.env.WATER_MASK_ONLY === "1";
+const WATER_PROMPT_SUFFIX = " CRITICAL: Preserve all open ocean, bay, harbor, lake, and river water areas strictly as calm empty stylized water matching the palette — NEVER draw buildings, skyscrapers, or city blocks on water.";
 
 function resolveTheme() {
   const arg = process.argv.find((a) => a.startsWith("--theme="));
@@ -90,8 +93,8 @@ async function callCfAiModel(accountId, token, model, prompt, refBuf, styleBuf, 
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function generateTileAi(theme, accountId, token, styleBuf, slug, tag, refBuf) {
-  const prompt = theme.prompt(slug, tag);
+async function generateTileAi(theme, accountId, token, styleBuf, slug, tag, refBuf, hasWater = false) {
+  const prompt = theme.prompt(slug, tag) + (hasWater ? WATER_PROMPT_SUFFIX : "");
   const maxAttempts = 6;
   let outBuf;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -222,8 +225,9 @@ async function buildZ14RefImage(satPm, fallbackTileMap, x14, y14, bg) {
 }
 
 function harmonizeGridColors(rawTiles) {
-  if (rawTiles.length < 2) return;
-  const stats = rawTiles.map(({ raw }) => {
+  const landTiles = rawTiles.filter((t) => !t.isPureWater);
+  if (landTiles.length < 2) return;
+  const stats = landTiles.map(({ raw }) => {
     const n = raw.length / 4;
     let sr = 0, sg = 0, sb = 0;
     for (let i = 0; i < raw.length; i += 4) { sr += raw[i]; sg += raw[i + 1]; sb += raw[i + 2]; }
@@ -245,8 +249,8 @@ function harmonizeGridColors(rawTiles) {
   const tdb = median(stats.map((s) => s.db));
 
   const alpha = 0.78;
-  for (let idx = 0; idx < rawTiles.length; idx++) {
-    const { raw } = rawTiles[idx];
+  for (let idx = 0; idx < landTiles.length; idx++) {
+    const { raw } = landTiles[idx];
     const s = stats[idx];
     const scaleR = 1 + alpha * (Math.min(1.35, Math.max(0.7, tdr / s.dr)) - 1);
     const scaleG = 1 + alpha * (Math.min(1.35, Math.max(0.7, tdg / s.dg)) - 1);
@@ -262,7 +266,7 @@ function harmonizeGridColors(rawTiles) {
   }
 }
 
-async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
+async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg, skipHarmonize = false) {
   const W = gridW * TILE_PX;
   const H = gridH * TILE_PX;
   const rawTiles = await Promise.all(
@@ -272,12 +276,12 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
         .ensureAlpha()
         .raw()
         .toBuffer({ resolveWithObject: true });
-      return { x: item.x, y: item.y, raw: data };
+      return { x: item.x, y: item.y, raw: data, isPureWater: Boolean(item.isPureWater) };
     }),
   );
 
   // Pull any warm/cool/reddish outlier tiles toward the city's global median palette
-  harmonizeGridColors(rawTiles);
+  if (!skipHarmonize) harmonizeGridColors(rawTiles);
 
   const composites = rawTiles.map((item) => ({
     input: item.raw,
@@ -292,11 +296,11 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const has = new Set(aiGrid.map((t) => `${t.x},${t.y}`));
-  const band = 48;
+  const has = new Set(aiGrid.filter((t) => !t.isPureWater).map((t) => `${t.x},${t.y}`));
+  const band = skipHarmonize ? 0 : 48;
 
   // Smooth cosine-weighted vertical seam blend across adjacent z14 tiles
-  for (let gy = 0; gy < gridH; gy++) {
+  if (band > 0) for (let gy = 0; gy < gridH; gy++) {
     for (let gx = 1; gx < gridW; gx++) {
       if (!has.has(`${minX + gx - 1},${minY + gy}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
       const sx = gx * TILE_PX;
@@ -318,7 +322,7 @@ async function stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, bg) {
   }
 
   // Smooth cosine-weighted horizontal seam blend across adjacent z14 tiles
-  for (let gy = 1; gy < gridH; gy++) {
+  if (band > 0) for (let gy = 1; gy < gridH; gy++) {
     for (let gx = 0; gx < gridW; gx++) {
       if (!has.has(`${minX + gx},${minY + gy - 1}`) || !has.has(`${minX + gx},${minY + gy}`)) continue;
       const sy = gy * TILE_PX;
@@ -372,8 +376,8 @@ async function downsampleZoomLevel(tileMap, childZ, parentZ, bg) {
 
 async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileConcurrency) {
   const t0 = Date.now();
-  const baseKey = `data/${slug}-2d/${slug}-${theme.baseSuffix || theme.suffix}.pmtiles`;
   const pmKey = `data/${slug}-2d/${slug}-${theme.suffix}.pmtiles`;
+  const baseKey = WATER_MASK_ONLY ? pmKey : `data/${slug}-2d/${slug}-${theme.baseSuffix || theme.suffix}.pmtiles`;
 
   const obj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: baseKey }));
   const pmBuf = await streamToBuffer(obj.Body);
@@ -382,16 +386,30 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
   const meta = (await pm.getMetadata()) || {};
   const tileMap = await enumerateAllTiles(pm, h);
 
-  // Load uniform real-world satellite basemap for O(1) direct getZxy lookups (never enumerate its world bounds!)
-  let satPm = null;
+  // Load ground-truth OSM/Protomaps vector basemap for exact water polygon masking
+  let vecPm = null;
   try {
-    const satKey = `data/${slug}-2d/${slug}-satellite.pmtiles`;
-    const satObj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: satKey }));
-    const satBuf = await streamToBuffer(satObj.Body);
-    satPm = new PMTiles(new FileSource(new Blob([satBuf])));
-    await satPm.getHeader();
+    const vecKey = `data/${slug}-2d/${slug}.pmtiles`;
+    const vecObj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: vecKey }));
+    const vecBuf = await streamToBuffer(vecObj.Body);
+    vecPm = new PMTiles(new FileSource(new Blob([vecBuf])));
+    await vecPm.getHeader();
   } catch (err) {
-    console.warn(`  [WARN] ${slug}: no satellite.pmtiles (${err.message?.slice(0, 80)}), falling back to ${baseKey}`);
+    console.warn(`  [WARN] ${slug}: no vector ${slug}.pmtiles for water mask (${err.message?.slice(0, 80)})`);
+  }
+
+  // Load uniform real-world satellite basemap for O(1) direct getZxy lookups (skip in water-mask-only mode)
+  let satPm = null;
+  if (!WATER_MASK_ONLY) {
+    try {
+      const satKey = `data/${slug}-2d/${slug}-satellite.pmtiles`;
+      const satObj = await s3.send(new GetObjectCommand({ Bucket: "globe", Key: satKey }));
+      const satBuf = await streamToBuffer(satObj.Body);
+      satPm = new PMTiles(new FileSource(new Blob([satBuf])));
+      await satPm.getHeader();
+    } catch (err) {
+      console.warn(`  [WARN] ${slug}: no satellite.pmtiles (${err.message?.slice(0, 80)}), falling back to ${baseKey}`);
+    }
   }
 
   const existingZ14 = [...tileMap.values()].filter((t) => t.z === 14);
@@ -412,22 +430,49 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
     }
   }
 
-  console.log(`  [START] ${slug} (${theme.suffix}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} full rect, ref=${satPm ? "satellite" : "base"})`);
+  console.log(`  [START] ${slug} (${theme.suffix}${WATER_MASK_ONLY ? " WATER-MASK-ONLY" : ""}): ${z14Tiles.length} z14 tiles (${gridW}x${gridH} full rect, ref=${WATER_MASK_ONLY ? "existing" : (satPm ? "satellite" : "base")}, waterMask=${vecPm ? "OSM" : "none"})`);
 
   const aiGrid = [];
+  let pureWaterCount = 0;
+  let maskedCoastCount = 0;
   const pending = [...z14Tiles];
   async function tileWorker() {
     while (pending.length > 0) {
       const t = pending.shift();
-      const refBuf = await buildZ14RefImage(satPm, tileMap, t.x, t.y, theme.bg);
-      const tag = `z14-${t.x}-${t.y}`;
-      const buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf);
-      aiGrid.push({ x: t.x, y: t.y, buf });
+      const waterInfo = await buildZ14WaterMask(vecPm, t.x, t.y, TILE_PX);
+      const wf = waterInfo ? waterInfo.waterFraction : 0;
+      const isPureWater = wf >= 0.96;
+
+      let buf;
+      if (isPureWater) {
+        pureWaterCount++;
+        buf = await applyWaterMaskToTile(null, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
+      } else if (WATER_MASK_ONLY) {
+        buf = await buildZ14RefImage(null, tileMap, t.x, t.y, theme.bg);
+        if (wf >= 0.005) {
+          maskedCoastCount++;
+          buf = await applyWaterMaskToTile(buf, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
+        }
+      } else {
+        const refBuf = await buildZ14RefImage(satPm, tileMap, t.x, t.y, theme.bg);
+        const tag = `z14-${t.x}-${t.y}`;
+        buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf, wf >= 0.02);
+        if (wf >= 0.005) {
+          maskedCoastCount++;
+          buf = await applyWaterMaskToTile(buf, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
+        }
+      }
+      aiGrid.push({ x: t.x, y: t.y, buf, isPureWater });
     }
   }
   await Promise.all(Array.from({ length: Math.min(tileConcurrency, pending.length) }, () => tileWorker()));
+  console.log(`  [WATER] ${slug} (${theme.suffix}): ${pureWaterCount} pure-water tiles skipped AI, ${maskedCoastCount} coastal/river tiles water-masked`);
+  if (WATER_MASK_ONLY && pureWaterCount === 0 && maskedCoastCount === 0) {
+    console.log(`  [SKIP WATER] ${slug} (${theme.suffix}): 0 water tiles, already clean`);
+    return;
+  }
 
-  const mosaic = await stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, theme.bg);
+  const mosaic = await stitchAndBlendFullGrid(aiGrid, minX, minY, gridW, gridH, theme.bg, WATER_MASK_ONLY);
   const maxOffset = Math.min(2, Math.max(0, h.maxZoom - 14));
 
   for (const t14 of z14Tiles) {
@@ -498,7 +543,7 @@ async function main() {
   const cfToken = process.env.CLOUDFLARE_API_TOKEN;
   const r2Key = process.env.R2_DATALAKE_ACCESS_KEY_ID;
   const r2Secret = process.env.R2_DATALAKE_SECRET_ACCESS_KEY;
-  if (!accountId || !cfToken || !r2Key || !r2Secret) {
+  if (!accountId || (!WATER_MASK_ONLY && !cfToken) || !r2Key || !r2Secret) {
     throw new Error("Missing Cloudflare / R2 secrets.");
   }
 
