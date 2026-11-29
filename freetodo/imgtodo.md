@@ -9,7 +9,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 ## Middle East & North Africa (incl. Doha)
 
 - **doha**
-  - [ ] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`)
+  - [x] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`) *(z14/10536/6995, 2026-11-29)*
   - [ ] The Pearl-Qatar (`25.3712, 51.5515`)
   - [ ] Katara Cultural Village & West Bay Lagoon (`25.3596, 51.5260`)
   - [ ] Education City / Al Rayyan (`25.3145, 51.4385`)
