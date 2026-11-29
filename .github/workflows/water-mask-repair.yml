@@ -28,14 +28,17 @@ jobs:
       fail-fast: false
       matrix:
         theme: [isometric, sinosphere, rainforest, cyberpunk, studioghibli]
-    if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
     steps:
       - uses: actions/checkout@v4
+        if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
       - uses: actions/setup-node@v4
+        if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
         with:
           node-version: "22"
       - run: npm install --no-audit --no-fund
+        if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
       - name: Apply ground-truth OSM water mask to ${{ matrix.theme }} PMTiles in R2
+        if: ${{ github.event.inputs.theme == 'all' || github.event.inputs.theme == '' || github.event.inputs.theme == matrix.theme }}
         env:
           THEME: ${{ matrix.theme }}
           WATER_MASK_ONLY: "1"
