@@ -4,565 +4,578 @@ High-popularity outer suburbs, satellite urban hubs, coastal/mountain destinatio
 
 These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transparent-parent) Gemini Nano / AI tile patching into `<slug>-isometric.pmtiles` (and sibling artstyles), following the Box Hill & Mount Dandenong prototype pattern.
 
+
+<!-- STATUS:START -->
+**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 2/386 suburbs complete
+
+| Layer | Done | Remaining |
+|---|---|---|
+| isometric | 7 | 379 |
+| studioghibli | 3 | 383 |
+| cyberpunk | 3 | 383 |
+| sinosphere | 3 | 383 |
+| rainforest | 2 | 384 |
+<!-- STATUS:END -->
+
 ---
 
 ## Middle East & North Africa (incl. Doha)
 
 - **doha**
-  - [x] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`) *(z14/10536/6995, 2026-11-29)* — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-isometric.jpg) · [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-studioghibli.jpg) · [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-cyberpunk.jpg) · [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-sinosphere.jpg) · [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-rainforest.jpg)
-  - [x] The Pearl-Qatar (`25.3712, 51.5515`) *(z14/10538/6997, 2026-11-30)* — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-isometric.jpg) · [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-studioghibli.jpg) · [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-cyberpunk.jpg) · [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-sinosphere.jpg) · [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-rainforest.jpg)
-  - [x] Katara Cultural Village & West Bay Lagoon (`25.3596, 51.5260`) *(z14/10537/6998, 2026-11-30, isometric only)* — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-isometric.jpg)
-  - [ ] Education City / Al Rayyan (`25.3145, 51.4385`)
-  - [ ] Al Wakrah Souq & Marina (`25.1715, 51.6067`)
+  - [x] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-rainforest.jpg)
+  - [x] The Pearl-Qatar (`25.3712, 51.5515`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-rainforest.jpg)
+  - [ ] Katara Cultural Village & West Bay Lagoon (`25.3596, 51.5260`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-studioghibli.jpg) · ⬜ cyberpunk · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-sinosphere.jpg) · ⬜ rainforest
+  - [ ] Education City / Al Rayyan (`25.3145, 51.4385`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Al Wakrah Souq & Marina (`25.1715, 51.6067`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dubai**
-  - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`)
-  - [ ] Dubai Marina & JBR (`25.0805, 55.1403`)
-  - [ ] Expo City Dubai (`24.9609, 55.1508`)
-  - [ ] Global Village & Arabian Ranches (`25.0694, 55.3053`)
+  - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dubai Marina & JBR (`25.0805, 55.1403`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Expo City Dubai (`24.9609, 55.1508`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Global Village & Arabian Ranches (`25.0694, 55.3053`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **riyadh**
-  - [ ] Diriyah / At-Turaif Historic District (`24.7341, 46.5750`)
-  - [ ] King Abdullah Financial District (KAFD) (`24.7647, 46.6400`)
-  - [ ] Diplomatic Quarter (`24.6775, 46.6258`)
+  - [ ] Diriyah / At-Turaif Historic District (`24.7341, 46.5750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] King Abdullah Financial District (KAFD) (`24.7647, 46.6400`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Diplomatic Quarter (`24.6775, 46.6258`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **jeddah**
-  - [ ] Obhur Corniche & Resort Strip (`21.7450, 39.0920`)
-  - [ ] King Abdulaziz International Airport / North Jeddah (`21.6796, 39.1565`)
+  - [ ] Obhur Corniche & Resort Strip (`21.7450, 39.0920`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] King Abdulaziz International Airport / North Jeddah (`21.6796, 39.1565`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **cairo**
-  - [ ] Giza Pyramids Plateau (`29.9792, 31.1342`)
-  - [ ] New Cairo / Fifth Settlement (`30.0074, 31.4913`)
-  - [ ] Sheikh Zayed City & 6th of October (`30.0365, 30.9850`)
-  - [ ] Maadi Leafy Suburb (`29.9602, 31.2569`)
+  - [ ] Giza Pyramids Plateau (`29.9792, 31.1342`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] New Cairo / Fifth Settlement (`30.0074, 31.4913`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sheikh Zayed City & 6th of October (`30.0365, 30.9850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Maadi Leafy Suburb (`29.9602, 31.2569`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **alexandria**
-  - [ ] Montaza Palace & Gardens (`31.2885, 30.0160`)
-  - [ ] Borg El Arab / Agami Coast (`31.0950, 29.7600`)
+  - [ ] Montaza Palace & Gardens (`31.2885, 30.0160`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Borg El Arab / Agami Coast (`31.0950, 29.7600`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **tehran**
-  - [ ] Darband & Tochal Mountain Foothills (`35.8180, 51.4250`)
-  - [ ] Chitgar Lake & West Tehran (`35.7448, 51.2130`)
-  - [ ] Lavasan Foothill Town (`35.8210, 51.6300`)
+  - [ ] Darband & Tochal Mountain Foothills (`35.8180, 51.4250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Chitgar Lake & West Tehran (`35.7448, 51.2130`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lavasan Foothill Town (`35.8210, 51.6300`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **baghdad**
-  - [ ] Kadhimiya Shrine District (`33.3799, 44.3378`)
-  - [ ] Mansour & Yarmouk (`33.3120, 44.3420`)
+  - [ ] Kadhimiya Shrine District (`33.3799, 44.3378`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mansour & Yarmouk (`33.3120, 44.3420`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **casablanca**
-  - [ ] Ain Diab Corniche & Morocco Mall (`33.5750, -7.7050`)
-  - [ ] Bouskoura Green Forest Suburb (`33.4489, -7.6486`)
-  - [ ] Mohammedia Coastal Hub (`33.6866, -7.3830`)
+  - [ ] Ain Diab Corniche & Morocco Mall (`33.5750, -7.7050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bouskoura Green Forest Suburb (`33.4489, -7.6486`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mohammedia Coastal Hub (`33.6866, -7.3830`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## Oceania
 
 - **melbourne** *(Prototype city — 3 tiles patched, 5 remaining in Box Hill / Mt Dandenong)*
-  - [x] Mont Albert / Box Hill West (`14/14795/10053`, `-37.8141, 145.0964`) — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-isometric.jpg)
-  - [x] Box Hill Central & Box Hill Gardens (`14/14796/10053`, `-37.8141, 145.1184`) — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-isometric.jpg)
-  - [x] Mount Dandenong West / Montrose Foothills (`14/14806/10054`, `-37.8315, 145.3381`) — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-isometric.jpg)
-  - [ ] Box Hill South / Surrey Hills East (`14/14795/10054`) & Blackburn South (`14/14796/10054`) *(14/14796/10054 done 2026-11-30, isometric only; 14/14795/10054 pending)* — [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-isometric.jpg)
-  - [ ] Mount Dandenong Summit / SkyHigh (`14/14807/10054`), Ferny Creek (`14/14806/10055`), Olinda & Sassafras (`14/14807/10055`)
-  - [ ] Glen Waverley & The Glen (`-37.8780, 145.1645`)
-  - [ ] Brighton Beach Bathing Boxes & Sandringham (`-37.9195, 144.9875`)
-  - [ ] Frankston Waterfront & Oliver's Hill (`-38.1414, 145.1225`)
-  - [ ] Williamstown Historic Seaport (`-37.8630, 144.8980`)
-  - [ ] Doncaster / Westfield Doncaster (`-37.7850, 145.1255`)
+  - [ ] Mont Albert / Box Hill West (`14/14795/10053`, `-37.8141, 145.0964`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Box Hill Central & Box Hill Gardens (`14/14796/10053`, `-37.8141, 145.1184`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mount Dandenong West / Montrose Foothills (`14/14806/10054`, `-37.8315, 145.3381`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Box Hill South / Surrey Hills East (`14/14795/10054`) & Blackburn South (`14/14796/10054`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-isometric.jpg) · ⬜ studioghibli · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-cyberpunk.jpg) · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mount Dandenong Summit / SkyHigh (`14/14807/10054`), Ferny Creek (`14/14806/10055`), Olinda & Sassafras (`14/14807/10055`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Glen Waverley & The Glen (`-37.8780, 145.1645`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Brighton Beach Bathing Boxes & Sandringham (`-37.9195, 144.9875`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Frankston Waterfront & Oliver's Hill (`-38.1414, 145.1225`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Williamstown Historic Seaport (`-37.8630, 144.8980`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Doncaster / Westfield Doncaster (`-37.7850, 145.1255`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **sydney**
-  - [ ] Parramatta CBD & Parramatta Park (`-33.8150, 151.0011`)
-  - [ ] Manly Beach & North Head (`-33.7969, 151.2877`)
-  - [ ] Chatswood High-Rise Hub (`-33.7961, 151.1830`)
-  - [ ] Cronulla Beach & Kurnell Peninsula (`-34.0545, 151.1520`)
-  - [ ] Sydney Olympic Park (`-33.8474, 151.0634`)
+  - [ ] Parramatta CBD & Parramatta Park (`-33.8150, 151.0011`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Manly Beach & North Head (`-33.7969, 151.2877`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Chatswood High-Rise Hub (`-33.7961, 151.1830`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Cronulla Beach & Kurnell Peninsula (`-34.0545, 151.1520`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sydney Olympic Park (`-33.8474, 151.0634`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## East Asia
 
 - **tokyo**
-  - [ ] Yokohama Minato Mirai & Chinatown (`35.4550, 139.6360`)
-  - [ ] Kichijoji & Inokashira Park (`35.7023, 139.5796`)
-  - [ ] Odaiba & Toyosu Waterfront (`35.6272, 139.7760`)
-  - [ ] Kamakura & Enoshima Coast (`35.3192, 139.5467`)
-  - [ ] Tokyo Disney Resort / Urayasu (`35.6329, 139.8804`)
-  - [ ] Mount Takao (`35.6251, 139.2437`)
+  - [ ] Yokohama Minato Mirai & Chinatown (`35.4550, 139.6360`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kichijoji & Inokashira Park (`35.7023, 139.5796`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Odaiba & Toyosu Waterfront (`35.6272, 139.7760`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kamakura & Enoshima Coast (`35.3192, 139.5467`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Tokyo Disney Resort / Urayasu (`35.6329, 139.8804`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mount Takao (`35.6251, 139.2437`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **osaka**
-  - [ ] Universal Studios Japan & Tempozan Bay (`34.6654, 135.4323`)
-  - [ ] Expo '70 Commemorative Park / Suita (`34.8095, 135.5324`)
-  - [ ] Kobe Harborland / Sannomiya (`34.6800, 135.1860`)
-  - [ ] Sakai Mozu Tombs (Daisen Kofun) (`34.5637, 135.4876`)
+  - [ ] Universal Studios Japan & Tempozan Bay (`34.6654, 135.4323`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Expo '70 Commemorative Park / Suita (`34.8095, 135.5324`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kobe Harborland / Sannomiya (`34.6800, 135.1860`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sakai Mozu Tombs (Daisen Kofun) (`34.5637, 135.4876`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **nagoya**
-  - [ ] Legoland / Kinjofuto Port (`35.0505, 136.8435`)
-  - [ ] Inuyama Castle Town (`35.3883, 136.9392`)
-  - [ ] Higashiyama Zoo & Botanical Gardens (`35.1560, 136.9810`)
+  - [ ] Legoland / Kinjofuto Port (`35.0505, 136.8435`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Inuyama Castle Town (`35.3883, 136.9392`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Higashiyama Zoo & Botanical Gardens (`35.1560, 136.9810`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **seoul**
-  - [ ] Pangyo Techno Valley & Bundang (`37.3947, 127.1112`)
-  - [ ] Songdo International Business District / Incheon (`37.3860, 126.6420`)
-  - [ ] Bukhansan National Park Foothills (`37.6584, 126.9780`)
-  - [ ] Jamsil Lotte World & Olympic Park (`37.5125, 127.1025`)
-  - [ ] Suwon Hwaseong Fortress (`37.2871, 127.0119`)
+  - [ ] Pangyo Techno Valley & Bundang (`37.3947, 127.1112`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Songdo International Business District / Incheon (`37.3860, 126.6420`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bukhansan National Park Foothills (`37.6584, 126.9780`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Jamsil Lotte World & Olympic Park (`37.5125, 127.1025`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Suwon Hwaseong Fortress (`37.2871, 127.0119`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **taipei**
-  - [ ] Tamsui Fisherman's Wharf & Old Street (`25.1720, 121.4400`)
-  - [ ] Beitou Hot Springs & Yangmingshan (`25.1370, 121.5060`)
-  - [ ] Maokong Tea Hills & Taipei Zoo (`24.9685, 121.5880`)
-  - [ ] Banqiao New Taipei Civic Center (`25.0125, 121.4635`)
+  - [ ] Tamsui Fisherman's Wharf & Old Street (`25.1720, 121.4400`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Beitou Hot Springs & Yangmingshan (`25.1370, 121.5060`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Maokong Tea Hills & Taipei Zoo (`24.9685, 121.5880`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Banqiao New Taipei Civic Center (`25.0125, 121.4635`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hongkong**
-  - [ ] Stanley Market & Repulse Bay (`22.2190, 114.2120`)
-  - [ ] Sha Tin / Tai Wai & Ten Thousand Buddhas (`22.3820, 114.1910`)
-  - [ ] Lantau / Tung Chung & Ngong Ping (`22.2560, 113.9030`)
-  - [ ] Sai Kung Waterfront (`22.3814, 114.2705`)
-  - [ ] Hong Kong Disneyland (`22.3130, 114.0413`)
+  - [ ] Stanley Market & Repulse Bay (`22.2190, 114.2120`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sha Tin / Tai Wai & Ten Thousand Buddhas (`22.3820, 114.1910`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lantau / Tung Chung & Ngong Ping (`22.2560, 113.9030`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sai Kung Waterfront (`22.3814, 114.2705`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hong Kong Disneyland (`22.3130, 114.0413`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **beijing**
-  - [ ] Summer Palace & Yuanmingyuan (`39.9999, 116.2755`)
-  - [ ] Zhongguancun / Tsinghua & Peking Univ (`39.9960, 116.3260`)
-  - [ ] Wangjing SOHO & 798 Art District (`39.9960, 116.4810`)
-  - [ ] Universal Beijing Resort / Tongzhou (`39.8540, 116.6820`)
-  - [ ] Fragrant Hills (Xiangshan) (`39.9910, 116.1880`)
+  - [ ] Summer Palace & Yuanmingyuan (`39.9999, 116.2755`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Zhongguancun / Tsinghua & Peking Univ (`39.9960, 116.3260`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Wangjing SOHO & 798 Art District (`39.9960, 116.4810`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Universal Beijing Resort / Tongzhou (`39.8540, 116.6820`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Fragrant Hills (Xiangshan) (`39.9910, 116.1880`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **shanghai**
-  - [ ] Shanghai Disneyland Resort (`31.1434, 121.6580`)
-  - [ ] Zhangjiang Hi-Tech Park (`31.2040, 121.6020`)
-  - [ ] Qibao Ancient Town & Hongqiao Hub (`31.1550, 121.3510`)
-  - [ ] Zhujiajiao Water Town (`31.1110, 121.0530`)
-  - [ ] Thames Town / Songjiang (`31.0360, 121.1900`)
+  - [ ] Shanghai Disneyland Resort (`31.1434, 121.6580`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Zhangjiang Hi-Tech Park (`31.2040, 121.6020`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qibao Ancient Town & Hongqiao Hub (`31.1550, 121.3510`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Zhujiajiao Water Town (`31.1110, 121.0530`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Thames Town / Songjiang (`31.0360, 121.1900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **shenzhen**
-  - [ ] Qianhai Bay & Shekou Sea World (`22.4820, 113.9160`)
-  - [ ] OCT / Window of the World & Shenzhen Bay (`22.5360, 113.9730`)
-  - [ ] Dameisha & Xiaomeisha Beach (`22.5960, 114.3070`)
-  - [ ] Longhua & Shenzhen North Hub (`22.6097, 114.0290`)
+  - [ ] Qianhai Bay & Shekou Sea World (`22.4820, 113.9160`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] OCT / Window of the World & Shenzhen Bay (`22.5360, 113.9730`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dameisha & Xiaomeisha Beach (`22.5960, 114.3070`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Longhua & Shenzhen North Hub (`22.6097, 114.0290`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **guangzhou**
-  - [ ] Chimelong Paradise / Panyu (`23.0050, 113.3280`)
-  - [ ] Baiyun Mountain Scenic Area (`23.1850, 113.2980`)
-  - [ ] Guangzhou Science City / Huangpu (`23.1650, 113.4450`)
-  - [ ] Nansha Waterfront (`22.7900, 113.5350`)
+  - [ ] Chimelong Paradise / Panyu (`23.0050, 113.3280`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Baiyun Mountain Scenic Area (`23.1850, 113.2980`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Guangzhou Science City / Huangpu (`23.1650, 113.4450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Nansha Waterfront (`22.7900, 113.5350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **chengdu**
-  - [ ] Tianfu New Area & Xinglong Lake (`30.4020, 104.0780`)
-  - [ ] Giant Panda Breeding Research Base (`30.7330, 104.1450`)
-  - [ ] Dujiangyan & Qingcheng Mountain (`31.0010, 103.6100`)
-  - [ ] Sanxingdui / Guanghan (`30.9920, 104.2180`)
+  - [ ] Tianfu New Area & Xinglong Lake (`30.4020, 104.0780`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Giant Panda Breeding Research Base (`30.7330, 104.1450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dujiangyan & Qingcheng Mountain (`31.0010, 103.6100`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sanxingdui / Guanghan (`30.9920, 104.2180`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **chongqing**
-  - [ ] Ciqikou Ancient Town (`29.5780, 106.4500`)
-  - [ ] Nanshan Mountain & One Tree Lookout (`29.5450, 106.6050`)
-  - [ ] Liangjiang New Area / Yubei (`29.6600, 106.5500`)
+  - [ ] Ciqikou Ancient Town (`29.5780, 106.4500`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Nanshan Mountain & One Tree Lookout (`29.5450, 106.6050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Liangjiang New Area / Yubei (`29.6600, 106.5500`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hangzhou**
-  - [ ] Xixi National Wetland Park (`30.2680, 120.0650`)
-  - [ ] Alibaba Xixi Campus / Future Sci-Tech City (`30.2780, 120.0250`)
-  - [ ] Qianjiang Century City / Olympic Sports Center (`30.2310, 120.2340`)
+  - [ ] Xixi National Wetland Park (`30.2680, 120.0650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Alibaba Xixi Campus / Future Sci-Tech City (`30.2780, 120.0250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qianjiang Century City / Olympic Sports Center (`30.2310, 120.2340`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **suzhou**
-  - [ ] Suzhou Industrial Park (Jinji Lake East) (`31.3180, 120.7150`)
-  - [ ] Zhouzhuang & Tongli Water Towns (`31.1160, 120.8480`)
-  - [ ] Taihu Lake Scenic Resort (`31.1950, 120.4150`)
+  - [ ] Suzhou Industrial Park (Jinji Lake East) (`31.3180, 120.7150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Zhouzhuang & Tongli Water Towns (`31.1160, 120.8480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Taihu Lake Scenic Resort (`31.1950, 120.4150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **wuhan**
-  - [ ] Optics Valley (Guanggu) Tech Hub (`30.5060, 114.4050`)
-  - [ ] East Lake Greenway & Moshan (`30.5530, 114.4150`)
+  - [ ] Optics Valley (Guanggu) Tech Hub (`30.5060, 114.4050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] East Lake Greenway & Moshan (`30.5530, 114.4150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **nanjing**
-  - [ ] Purple Mountain (Zijinshan) & Sun Yat-sen Mausoleum (`32.0650, 118.8480`)
-  - [ ] Hexi New Town & Youth Olympic Park (`31.9960, 118.7180`)
-  - [ ] Jiangbei New Area (`32.1400, 118.7200`)
+  - [ ] Purple Mountain (Zijinshan) & Sun Yat-sen Mausoleum (`32.0650, 118.8480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hexi New Town & Youth Olympic Park (`31.9960, 118.7180`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Jiangbei New Area (`32.1400, 118.7200`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **tianjin**
-  - [ ] Binhai New Area & Yujiapu Financial District (`39.0120, 117.6580`)
-  - [ ] Sino-Singapore Tianjin Eco-City (`39.1450, 117.7750`)
+  - [ ] Binhai New Area & Yujiapu Financial District (`39.0120, 117.6580`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sino-Singapore Tianjin Eco-City (`39.1450, 117.7750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **ningbo**
-  - [ ] Dongqian Lake Scenic Area (`29.7820, 121.6650`)
-  - [ ] Beilun Port & Meishan Bay (`29.9050, 121.8450`)
+  - [ ] Dongqian Lake Scenic Area (`29.7820, 121.6650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Beilun Port & Meishan Bay (`29.9050, 121.8450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **qingdao**
-  - [ ] Laoshan Mountain Coast (`36.1350, 120.6150`)
-  - [ ] Huangdao Golden Beach (`35.9620, 120.2450`)
+  - [ ] Laoshan Mountain Coast (`36.1350, 120.6150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Huangdao Golden Beach (`35.9620, 120.2450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **wuxi**
-  - [ ] Lingshan Grand Buddha & Nianhuawan (`31.4300, 120.0950`)
-  - [ ] Taihu Yuantouzhu (Turtle Head Isle) (`31.5220, 120.2280`)
+  - [ ] Lingshan Grand Buddha & Nianhuawan (`31.4300, 120.0950`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Taihu Yuantouzhu (Turtle Head Isle) (`31.5220, 120.2280`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **changsha**
-  - [ ] Meixi Lake Culture & Arts Center (`28.1960, 112.9050`)
-  - [ ] Yuelu Mountain & University Town (`28.1840, 112.9360`)
+  - [ ] Meixi Lake Culture & Arts Center (`28.1960, 112.9050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Yuelu Mountain & University Town (`28.1840, 112.9360`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **zhengzhou**
-  - [ ] Zhengdong New District CBD (`34.7730, 113.7320`)
-  - [ ] Yellow River Scenic Area (`34.9580, 113.5050`)
+  - [ ] Zhengdong New District CBD (`34.7730, 113.7320`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Yellow River Scenic Area (`34.9580, 113.5050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **foshan**
-  - [ ] Shunde OCT Harbour Plus (`22.8090, 113.2850`)
-  - [ ] Xiqiao Mountain Scenic Area (`22.9280, 112.9720`)
+  - [ ] Shunde OCT Harbour Plus (`22.8090, 113.2850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Xiqiao Mountain Scenic Area (`22.9280, 112.9720`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hefei**
-  - [ ] Binhu New District & Chaohu Lakeshore (`31.7250, 117.2950`)
-  - [ ] Dashu Mountain Forest Park (`31.8420, 117.1720`)
+  - [ ] Binhu New District & Chaohu Lakeshore (`31.7250, 117.2950`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dashu Mountain Forest Park (`31.8420, 117.1720`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **jinan**
-  - [ ] Thousand Buddha Mountain & Olympic Sports Center (`36.6480, 117.1150`)
-  - [ ] Yellow River New Area (`36.7550, 117.0200`)
+  - [ ] Thousand Buddha Mountain & Olympic Sports Center (`36.6480, 117.1150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Yellow River New Area (`36.7550, 117.0200`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **xian**
-  - [ ] Terracotta Army / Lintong (`34.3841, 109.2785`)
-  - [ ] Qujiang New District & Tang Paradise (`34.2120, 108.9750`)
-  - [ ] Xi'an Hi-Tech Industries Zone (`34.2180, 108.8850`)
+  - [ ] Terracotta Army / Lintong (`34.3841, 109.2785`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qujiang New District & Tang Paradise (`34.2120, 108.9750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Xi'an Hi-Tech Industries Zone (`34.2180, 108.8850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dongguan**
-  - [ ] Songshan Lake & Huawei Ox Horn Campus (`22.9280, 113.8880`)
-  - [ ] Humen Pearl River Bridge & Seaport (`22.8150, 113.6700`)
+  - [ ] Songshan Lake & Huawei Ox Horn Campus (`22.9280, 113.8880`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Humen Pearl River Bridge & Seaport (`22.8150, 113.6700`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **shijiazhuang**
-  - [ ] Zhengding Ancient City (`38.1410, 114.5700`)
-  - [ ] Baodu Zhai Mountain (`38.0800, 114.3100`)
+  - [ ] Zhengding Ancient City (`38.1410, 114.5700`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Baodu Zhai Mountain (`38.0800, 114.3100`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **harbin**
-  - [ ] Sun Island & Harbin Ice-Snow World (`45.7860, 126.5780`)
-  - [ ] Volga Manor (`45.6920, 126.8650`)
+  - [ ] Sun Island & Harbin Ice-Snow World (`45.7860, 126.5780`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Volga Manor (`45.6920, 126.8650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **weifang**
-  - [ ] Binhai Kite Resort & Bailang River (`37.1300, 119.1600`)
+  - [ ] Binhai Kite Resort & Bailang River (`37.1300, 119.1600`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **shenyang**
-  - [ ] Hunnan New District & Olympic Sports Center (`41.7450, 123.4550`)
-  - [ ] Qipanshan Scenic Area (`41.9300, 123.6800`)
+  - [ ] Hunnan New District & Olympic Sports Center (`41.7450, 123.4550`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qipanshan Scenic Area (`41.9300, 123.6800`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **nanning**
-  - [ ] Qingxiu Mountain Scenic Area (`22.7900, 108.3950`)
-  - [ ] Wuxiang New Area (`22.7550, 108.3900`)
+  - [ ] Qingxiu Mountain Scenic Area (`22.7900, 108.3950`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Wuxiang New Area (`22.7550, 108.3900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **kunming**
-  - [ ] Dianchi Lake & Western Hills (Xishan) (`24.9550, 102.6350`)
-  - [ ] Chenggong New City & Dounan Flower Market (`24.8920, 102.8050`)
+  - [ ] Dianchi Lake & Western Hills (Xishan) (`24.9550, 102.6350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Chenggong New City & Dounan Flower Market (`24.8920, 102.8050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **fuzhou**
-  - [ ] Gushan Mountain (Drum Mountain) (`26.0600, 119.3920`)
-  - [ ] Mawei Historic Shipyard & Strait Culture Center (`25.9950, 119.4450`)
+  - [ ] Gushan Mountain (Drum Mountain) (`26.0600, 119.3920`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mawei Historic Shipyard & Strait Culture Center (`25.9950, 119.4450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dalian**
-  - [ ] Xinghai Square & Tiger Beach (`38.8820, 121.5880`)
-  - [ ] Jinshitan Golden Pebble Beach (`39.0950, 122.0050`)
+  - [ ] Xinghai Square & Tiger Beach (`38.8820, 121.5880`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Jinshitan Golden Pebble Beach (`39.0950, 122.0050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **yantai**
-  - [ ] Penglai Pavilion Coast (`37.8260, 120.7520`)
-  - [ ] Yangma Island (`37.4600, 121.6150`)
+  - [ ] Penglai Pavilion Coast (`37.8260, 120.7520`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Yangma Island (`37.4600, 121.6150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **luoyang**
-  - [ ] Longmen Grottoes (`34.5550, 112.4690`)
-  - [ ] White Horse Temple (`34.7230, 112.6000`)
+  - [ ] Longmen Grottoes (`34.5550, 112.4690`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] White Horse Temple (`34.7230, 112.6000`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **nanchang**
-  - [ ] Honggutan New District & Star of Nanchang (`28.6680, 115.8550`)
-  - [ ] Meiling Mountain Park (`28.7650, 115.7200`)
+  - [ ] Honggutan New District & Star of Nanchang (`28.6680, 115.8550`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Meiling Mountain Park (`28.7650, 115.7200`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **huizhou**
-  - [ ] Daya Bay & Xunliao Bay Coast (`22.7350, 114.6600`)
-  - [ ] Luofu Mountain (`23.2650, 114.0150`)
+  - [ ] Daya Bay & Xunliao Bay Coast (`22.7350, 114.6600`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Luofu Mountain (`23.2650, 114.0150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **guiyang**
-  - [ ] Guanshanhu New District (`26.6450, 106.6250`)
-  - [ ] Qingyan Ancient Town (`26.3320, 106.6850`)
+  - [ ] Guanshanhu New District (`26.6450, 106.6250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qingyan Ancient Town (`26.3320, 106.6850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **anyang**
-  - [ ] Yinxu Archaeological Ruins (`36.1220, 114.3250`)
+  - [ ] Yinxu Archaeological Ruins (`36.1220, 114.3250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **taiyuan**
-  - [ ] Jinci Temple & Mengshan Giant Buddha (`37.7090, 112.4420`)
+  - [ ] Jinci Temple & Mengshan Giant Buddha (`37.7090, 112.4420`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **zhaoqing**
-  - [ ] Seven Star Crags & Dinghu Mountain (`23.1680, 112.5400`)
+  - [ ] Seven Star Crags & Dinghu Mountain (`23.1680, 112.5400`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **pyongyang**
-  - [ ] Mangyongdae & Rungna Island (`38.9950, 125.6550`)
+  - [ ] Mangyongdae & Rungna Island (`38.9950, 125.6550`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **urumqi**
-  - [ ] Nanshan Pasture Foothills (`43.4700, 87.3800`)
-  - [ ] Shuimogou & Hongguangshan (`43.8600, 87.6450`)
+  - [ ] Nanshan Pasture Foothills (`43.4700, 87.3800`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Shuimogou & Hongguangshan (`43.8600, 87.6450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## South & Southeast Asia
 
 - **singapore**
-  - [ ] Sentosa Island & Resorts World (`1.2494, 103.8303`)
-  - [ ] Changi Jewel & East Coast Park (`1.3602, 103.9898`)
-  - [ ] Jurong Lake Gardens (`1.3390, 103.7260`)
-  - [ ] Punggol Waterway & Coney Island (`1.4070, 103.9080`)
+  - [ ] Sentosa Island & Resorts World (`1.2494, 103.8303`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Changi Jewel & East Coast Park (`1.3602, 103.9898`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Jurong Lake Gardens (`1.3390, 103.7260`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Punggol Waterway & Coney Island (`1.4070, 103.9080`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **delhi**
-  - [ ] Gurugram Cyber City (`28.4950, 77.0895`)
-  - [ ] Noida Sector 18 & Film City (`28.5700, 77.3210`)
-  - [ ] Qutub Minar & Mehrauli (`28.5244, 77.1855`)
-  - [ ] Akshardham & Yamuna Riverfront (`28.6127, 77.2773`)
+  - [ ] Gurugram Cyber City (`28.4950, 77.0895`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Noida Sector 18 & Film City (`28.5700, 77.3210`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Qutub Minar & Mehrauli (`28.5244, 77.1855`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Akshardham & Yamuna Riverfront (`28.6127, 77.2773`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **mumbai**
-  - [ ] Bandra-Kurla Complex (BKC) & Bandstand (`19.0650, 72.8680`)
-  - [ ] Juhu Beach & Andheri West (`19.0988, 72.8264`)
-  - [ ] Powai Lake & Hiranandani Gardens (`19.1200, 72.9050`)
-  - [ ] Navi Mumbai Vashi & Palm Beach Rd (`19.0745, 73.0000`)
+  - [ ] Bandra-Kurla Complex (BKC) & Bandstand (`19.0650, 72.8680`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Juhu Beach & Andheri West (`19.0988, 72.8264`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Powai Lake & Hiranandani Gardens (`19.1200, 72.9050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Navi Mumbai Vashi & Palm Beach Rd (`19.0745, 73.0000`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **bangalore**
-  - [ ] Whitefield ITPL (`12.9850, 77.7360`)
-  - [ ] Electronic City (`12.8452, 77.6602`)
-  - [ ] Yelahanka & Hebbal Lake (`13.0500, 77.5900`)
+  - [ ] Whitefield ITPL (`12.9850, 77.7360`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Electronic City (`12.8452, 77.6602`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Yelahanka & Hebbal Lake (`13.0500, 77.5900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hyderabad**
-  - [ ] HITEC City & Gachibowli Financial District (`17.4435, 78.3772`)
-  - [ ] Golconda Fort (`17.3833, 78.4011`)
+  - [ ] HITEC City & Gachibowli Financial District (`17.4435, 78.3772`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Golconda Fort (`17.3833, 78.4011`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **chennai**
-  - [ ] OMR IT Corridor / Sholinganallur (`12.9010, 80.2279`)
-  - [ ] ECR Beachfront & Mahabalipuram Corridor (`12.8750, 80.2480`)
+  - [ ] OMR IT Corridor / Sholinganallur (`12.9010, 80.2279`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] ECR Beachfront & Mahabalipuram Corridor (`12.8750, 80.2480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **kolkata**
-  - [ ] Salt Lake City (Bidhannagar) & New Town Eco Park (`22.6050, 88.4650`)
-  - [ ] Dakshineswar & Belur Math (`22.6550, 88.3575`)
+  - [ ] Salt Lake City (Bidhannagar) & New Town Eco Park (`22.6050, 88.4650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dakshineswar & Belur Math (`22.6550, 88.3575`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **pune**
-  - [ ] Hinjewadi Rajiv Gandhi Infotech Park (`18.5913, 73.7389`)
-  - [ ] Kharadi & Viman Nagar (`18.5515, 73.9348`)
+  - [ ] Hinjewadi Rajiv Gandhi Infotech Park (`18.5913, 73.7389`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kharadi & Viman Nagar (`18.5515, 73.9348`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **ahmedabad**
-  - [ ] GIFT City Gandhinagar (`23.1630, 72.6830`)
-  - [ ] SG Highway & Science City (`23.0720, 72.5020`)
+  - [ ] GIFT City Gandhinagar (`23.1630, 72.6830`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] SG Highway & Science City (`23.0720, 72.5020`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **surat**
-  - [ ] Dumas Beach & Magdalla Port (`21.0880, 72.7120`)
-  - [ ] Vesu & DREAM City (`21.1400, 72.7800`)
+  - [ ] Dumas Beach & Magdalla Port (`21.0880, 72.7120`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Vesu & DREAM City (`21.1400, 72.7800`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **karachi**
-  - [ ] Clifton Beach & DHA Phase 8 (`24.7950, 67.0550`)
-  - [ ] Bahria Town Karachi (`25.0050, 67.3250`)
+  - [ ] Clifton Beach & DHA Phase 8 (`24.7950, 67.0550`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bahria Town Karachi (`25.0050, 67.3250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **lahore**
-  - [ ] DHA Lahore & Gulberg (`31.4720, 74.3950`)
-  - [ ] Bahria Town Lahore (`31.3680, 74.1850`)
+  - [ ] DHA Lahore & Gulberg (`31.4720, 74.3950`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bahria Town Lahore (`31.3680, 74.1850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dhaka**
-  - [ ] Uttara Model Town (`23.8759, 90.3795`)
-  - [ ] Purbachal New Town (`23.8450, 90.5050`)
-  - [ ] Bashundhara Residential Area (`23.8150, 90.4280`)
+  - [ ] Uttara Model Town (`23.8759, 90.3795`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Purbachal New Town (`23.8450, 90.5050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bashundhara Residential Area (`23.8150, 90.4280`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **jakarta**
-  - [ ] Pantai Indah Kapuk (PIK 1 & PIK 2) (`-6.1080, 106.7420`)
-  - [ ] BSD City / Serpong (`-6.3020, 106.6520`)
-  - [ ] Ancol Dreamland Waterfront (`-6.1250, 106.8430`)
+  - [ ] Pantai Indah Kapuk (PIK 1 & PIK 2) (`-6.1080, 106.7420`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] BSD City / Serpong (`-6.3020, 106.6520`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Ancol Dreamland Waterfront (`-6.1250, 106.8430`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **bangkok**
-  - [ ] Muang Thong Thani / Nonthaburi (`13.9120, 100.5480`)
-  - [ ] Suvarnabhumi / Bang Na Mega Hub (`13.6470, 100.6800`)
-  - [ ] Bang Krachao ("Green Lung") (`13.6880, 100.5620`)
+  - [ ] Muang Thong Thani / Nonthaburi (`13.9120, 100.5480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Suvarnabhumi / Bang Na Mega Hub (`13.6470, 100.6800`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bang Krachao ("Green Lung") (`13.6880, 100.5620`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **kualalumpur**
-  - [ ] Putrajaya Administrative Capital (`2.9264, 101.6964`)
-  - [ ] Batu Caves (`3.2379, 101.6840`)
-  - [ ] Petaling Jaya / Sunway Lagoon (`3.0720, 101.6070`)
-  - [ ] Genting Highlands Foothills (`3.4236, 101.7932`)
+  - [ ] Putrajaya Administrative Capital (`2.9264, 101.6964`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Batu Caves (`3.2379, 101.6840`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Petaling Jaya / Sunway Lagoon (`3.0720, 101.6070`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Genting Highlands Foothills (`3.4236, 101.7932`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hochiminh**
-  - [ ] Phu My Hung (District 7) (`10.7295, 106.7050`)
-  - [ ] Thu Duc City / Vinhomes Grand Park (`10.8420, 106.8380`)
+  - [ ] Phu My Hung (District 7) (`10.7295, 106.7050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Thu Duc City / Vinhomes Grand Park (`10.8420, 106.8380`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **hanoi**
-  - [ ] West Lake North / Ciputra (`21.0780, 105.7980`)
-  - [ ] Ecopark Green Township (`20.9620, 105.9320`)
-  - [ ] Ocean Park / Gia Lam (`20.9920, 105.9450`)
+  - [ ] West Lake North / Ciputra (`21.0780, 105.7980`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Ecopark Green Township (`20.9620, 105.9320`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Ocean Park / Gia Lam (`20.9920, 105.9450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **yangon**
-  - [ ] Thanlyin / StarCity Riverside (`16.7680, 96.2350`)
-  - [ ] Inya Lake North & Mingaladon (`16.8800, 96.1350`)
+  - [ ] Thanlyin / StarCity Riverside (`16.7680, 96.2350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Inya Lake North & Mingaladon (`16.8800, 96.1350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **kabul**
-  - [ ] Qargha Lake & Paghman Gardens (`34.5650, 69.0350`)
+  - [ ] Qargha Lake & Paghman Gardens (`34.5650, 69.0350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## Europe
 
 - **london**
-  - [ ] Greenwich Maritime & O2 Peninsula (`51.4826, 0.0077`)
-  - [ ] Kew Gardens & Richmond Park (`51.4787, -0.2956`)
-  - [ ] Wembley Stadium & Wembley Park (`51.5560, -0.2796`)
-  - [ ] Hampstead Heath (`51.5608, -0.1630`)
-  - [ ] Wimbledon Village & All England Club (`51.4343, -0.2145`)
+  - [ ] Greenwich Maritime & O2 Peninsula (`51.4826, 0.0077`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kew Gardens & Richmond Park (`51.4787, -0.2956`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Wembley Stadium & Wembley Park (`51.5560, -0.2796`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hampstead Heath (`51.5608, -0.1630`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Wimbledon Village & All England Club (`51.4343, -0.2145`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **paris**
-  - [ ] Palace of Versailles (`48.8049, 2.1204`)
-  - [ ] La Défense Business District (`48.8918, 2.2380`)
-  - [ ] Disneyland Paris / Marne-la-Vallée (`48.8674, 2.7836`)
-  - [ ] Bois de Vincennes & Château (`48.8320, 2.4330`)
+  - [ ] Palace of Versailles (`48.8049, 2.1204`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] La Défense Business District (`48.8918, 2.2380`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Disneyland Paris / Marne-la-Vallée (`48.8674, 2.7836`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bois de Vincennes & Château (`48.8320, 2.4330`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **berlin**
-  - [ ] Potsdam & Sanssouci Palace (`52.4042, 13.0385`)
-  - [ ] Wannsee Lake & Grunewald Forest (`52.4250, 13.1750`)
-  - [ ] Köpenick Old Town & Müggelsee (`52.4450, 13.5750`)
+  - [ ] Potsdam & Sanssouci Palace (`52.4042, 13.0385`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Wannsee Lake & Grunewald Forest (`52.4250, 13.1750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Köpenick Old Town & Müggelsee (`52.4450, 13.5750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **amsterdam**
-  - [ ] Zaanse Schans Windmills (`52.4731, 4.8165`)
-  - [ ] Haarlem Historic Center (`52.3874, 4.6462`)
-  - [ ] Schiphol / Amstelveen (`52.3086, 4.7639`)
+  - [ ] Zaanse Schans Windmills (`52.4731, 4.8165`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Haarlem Historic Center (`52.3874, 4.6462`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Schiphol / Amstelveen (`52.3086, 4.7639`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **madrid**
-  - [ ] Pozuelo / Casa de Campo West (`40.4250, -3.7750`)
-  - [ ] Alcalá de Henares & Barajas (`40.4820, -3.3640`)
-  - [ ] La Moraleja / Alcobendas (`40.5250, -3.6350`)
+  - [ ] Pozuelo / Casa de Campo West (`40.4250, -3.7750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Alcalá de Henares & Barajas (`40.4820, -3.3640`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] La Moraleja / Alcobendas (`40.5250, -3.6350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **barcelona**
-  - [ ] Tibidabo & Collserola Mountain (`41.4225, 2.1186`)
-  - [ ] Badalona Beachfront (`41.4500, 2.2474`)
-  - [ ] Castelldefels & Sitges Coast (`41.2680, 1.9760`)
+  - [ ] Tibidabo & Collserola Mountain (`41.4225, 2.1186`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Badalona Beachfront (`41.4500, 2.2474`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Castelldefels & Sitges Coast (`41.2680, 1.9760`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **milan**
-  - [ ] Monza Park & Autodromo (`45.6156, 9.2811`)
-  - [ ] Rho Fiera / MIND Innovation District (`45.5200, 9.0880`)
-  - [ ] Segrate / Idroscalo Lake (`45.4750, 9.2850`)
+  - [ ] Monza Park & Autodromo (`45.6156, 9.2811`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Rho Fiera / MIND Innovation District (`45.5200, 9.0880`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Segrate / Idroscalo Lake (`45.4750, 9.2850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **rome**
-  - [ ] Ostia Antica & Lido di Ostia Beach (`41.7558, 12.2900`)
-  - [ ] EUR Rationalist District (`41.8330, 12.4710`)
-  - [ ] Tivoli / Villa d'Este (`41.9630, 12.7960`)
+  - [ ] Ostia Antica & Lido di Ostia Beach (`41.7558, 12.2900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] EUR Rationalist District (`41.8330, 12.4710`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Tivoli / Villa d'Este (`41.9630, 12.7960`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **frankfurt**
-  - [ ] Taunus Mountain Foothills / Bad Homburg (`50.2268, 8.6180`)
-  - [ ] Frankfurt Airport Gateway Gardens (`50.0520, 8.5900`)
-  - [ ] Offenbach Harbor (`50.1050, 8.7520`)
+  - [ ] Taunus Mountain Foothills / Bad Homburg (`50.2268, 8.6180`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Frankfurt Airport Gateway Gardens (`50.0520, 8.5900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Offenbach Harbor (`50.1050, 8.7520`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **munich**
-  - [ ] Allianz Arena / Fröttmaning (`48.2188, 11.6247`)
-  - [ ] Nymphenburg Palace & Dachau (`48.1583, 11.5033`)
-  - [ ] Lake Starnberg (`47.9970, 11.3400`)
+  - [ ] Allianz Arena / Fröttmaning (`48.2188, 11.6247`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Nymphenburg Palace & Dachau (`48.1583, 11.5033`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lake Starnberg (`47.9970, 11.3400`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **zurich**
-  - [ ] Uetliberg Mountain Summit (`47.3496, 8.4920`)
-  - [ ] Küsnacht / Gold Coast Lakefront (`47.3180, 8.5830`)
-  - [ ] Winterthur (`47.5000, 8.7240`)
+  - [ ] Uetliberg Mountain Summit (`47.3496, 8.4920`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Küsnacht / Gold Coast Lakefront (`47.3180, 8.5830`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Winterthur (`47.5000, 8.7240`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dublin**
-  - [ ] Howth Peninsula & Cliff Walk (`53.3860, -6.0650`)
-  - [ ] Dún Laoghaire Harbour & Dalkey (`53.2940, -6.1350`)
-  - [ ] Phoenix Park West / Malahide Castle (`53.4450, -6.1640`)
+  - [ ] Howth Peninsula & Cliff Walk (`53.3860, -6.0650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Dún Laoghaire Harbour & Dalkey (`53.2940, -6.1350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Phoenix Park West / Malahide Castle (`53.4450, -6.1640`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **brussels**
-  - [ ] Atomium & Heysel / Laeken (`50.8949, 4.3415`)
-  - [ ] Waterloo & Sonian Forest (`50.7147, 4.3991`)
+  - [ ] Atomium & Heysel / Laeken (`50.8949, 4.3415`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Waterloo & Sonian Forest (`50.7147, 4.3991`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **vienna**
-  - [ ] Schönbrunn Palace & Gloriette (`48.1845, 16.3122`)
-  - [ ] Kahlenberg & Grinzing Wine Hills (`48.2760, 16.3330`)
-  - [ ] Seestadt Aspern (`48.2250, 16.5050`)
+  - [ ] Schönbrunn Palace & Gloriette (`48.1845, 16.3122`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kahlenberg & Grinzing Wine Hills (`48.2760, 16.3330`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Seestadt Aspern (`48.2250, 16.5050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **stockholm**
-  - [ ] Drottningholm Palace (`59.3217, 17.8868`)
-  - [ ] Lidingö & Nacka Archipelago (`59.3650, 18.1450`)
-  - [ ] Kista Science City (`59.4030, 17.9440`)
+  - [ ] Drottningholm Palace (`59.3217, 17.8868`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lidingö & Nacka Archipelago (`59.3650, 18.1450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kista Science City (`59.4030, 17.9440`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **istanbul**
-  - [ ] Bebek, Rumeli Hisarı & Bosphorus North (`41.0848, 29.0566`)
-  - [ ] Princes' Islands (Büyükada) (`40.8690, 29.1280`)
-  - [ ] Kadıköy / Bağdat Avenue & Bostancı (`40.9630, 29.0850`)
+  - [ ] Bebek, Rumeli Hisarı & Bosphorus North (`41.0848, 29.0566`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Princes' Islands (Büyükada) (`40.8690, 29.1280`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kadıköy / Bağdat Avenue & Bostancı (`40.9630, 29.0850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **ankara**
-  - [ ] Eymir Lake & Gölbaşı (`39.8250, 32.8300`)
-  - [ ] Bilkent & Çayyolu (`39.8750, 32.7480`)
+  - [ ] Eymir Lake & Gölbaşı (`39.8250, 32.8300`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bilkent & Çayyolu (`39.8750, 32.7480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **moscow**
-  - [ ] Skolkovo Innovation Center (`55.6950, 37.3580`)
-  - [ ] Tsaritsyno Palace & Park (`55.6155, 37.6820`)
-  - [ ] Kolomenskoye & Krylatskoye Hills (`55.7620, 37.4150`)
+  - [ ] Skolkovo Innovation Center (`55.6950, 37.3580`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Tsaritsyno Palace & Park (`55.6155, 37.6820`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kolomenskoye & Krylatskoye Hills (`55.7620, 37.4150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **saintpetersburg**
-  - [ ] Peterhof Palace & Fountains (`59.8845, 29.9086`)
-  - [ ] Pushkin / Tsarskoye Selo (`59.7160, 30.3955`)
-  - [ ] Kronstadt Naval Island (`59.9910, 29.7760`)
+  - [ ] Peterhof Palace & Fountains (`59.8845, 29.9086`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Pushkin / Tsarskoye Selo (`59.7160, 30.3955`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kronstadt Naval Island (`59.9910, 29.7760`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## North America
 
 - **newyork**
-  - [ ] Flushing Meadows / Corona Park (`40.7498, -73.8408`)
-  - [ ] Coney Island & Brighton Beach (`40.5755, -73.9707`)
-  - [ ] Staten Island St. George Waterfront (`40.6437, -74.0736`)
-  - [ ] Hoboken & Jersey City Waterfront (`40.7178, -74.0350`)
-  - [ ] Bronx Zoo & Botanical Garden (`40.8506, -73.8770`)
+  - [ ] Flushing Meadows / Corona Park (`40.7498, -73.8408`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Coney Island & Brighton Beach (`40.5755, -73.9707`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Staten Island St. George Waterfront (`40.6437, -74.0736`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hoboken & Jersey City Waterfront (`40.7178, -74.0350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bronx Zoo & Botanical Garden (`40.8506, -73.8770`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **losangeles**
-  - [ ] Santa Monica Pier & Venice Beach (`34.0094, -118.4973`)
-  - [ ] Hollywood Sign & Griffith Observatory (`34.1184, -118.3004`)
-  - [ ] Beverly Hills & Century City (`34.0736, -118.4004`)
-  - [ ] Pasadena Old Town & Rose Bowl (`34.1478, -118.1445`)
-  - [ ] Long Beach Waterfront & Queen Mary (`33.7600, -118.1900`)
-  - [ ] Anaheim / Disneyland (`33.8121, -117.9190`)
+  - [ ] Santa Monica Pier & Venice Beach (`34.0094, -118.4973`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hollywood Sign & Griffith Observatory (`34.1184, -118.3004`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Beverly Hills & Century City (`34.0736, -118.4004`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Pasadena Old Town & Rose Bowl (`34.1478, -118.1445`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Long Beach Waterfront & Queen Mary (`33.7600, -118.1900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Anaheim / Disneyland (`33.8121, -117.9190`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **sanfrancisco**
-  - [ ] Sausalito & Marin Headlands (`37.8591, -122.4853`)
-  - [ ] Silicon Valley — Palo Alto / Stanford (`37.4275, -122.1697`)
-  - [ ] Apple Park Cupertino (`37.3346, -122.0090`)
-  - [ ] Oakland Lake Merritt & Berkeley (`37.8715, -122.2730`)
+  - [ ] Sausalito & Marin Headlands (`37.8591, -122.4853`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Silicon Valley — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Apple Park Cupertino (`37.3346, -122.0090`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Oakland Lake Merritt & Berkeley (`37.8715, -122.2730`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **chicago**
-  - [ ] Evanston / Northwestern Lakefront (`42.0451, -87.6877`)
-  - [ ] Oak Park Frank Lloyd Wright District (`41.8850, -87.7845`)
-  - [ ] Naperville Riverwalk (`41.7700, -88.1535`)
+  - [ ] Evanston / Northwestern Lakefront (`42.0451, -87.6877`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Oak Park Frank Lloyd Wright District (`41.8850, -87.7845`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Naperville Riverwalk (`41.7700, -88.1535`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **washingtondc**
-  - [ ] Tysons Corner (`38.9187, -77.2311`)
-  - [ ] Old Town Alexandria (`38.8048, -77.0469`)
-  - [ ] Bethesda & National Harbor (`38.9847, -77.0947`)
+  - [ ] Tysons Corner (`38.9187, -77.2311`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Old Town Alexandria (`38.8048, -77.0469`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bethesda & National Harbor (`38.9847, -77.0947`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **boston**
-  - [ ] Harvard Square / Cambridge (`42.3736, -71.1190`)
-  - [ ] Salem Historic Harbor (`42.5195, -70.8967`)
-  - [ ] Brookline & Chestnut Hill (`42.3318, -71.1212`)
+  - [ ] Harvard Square / Cambridge (`42.3736, -71.1190`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Salem Historic Harbor (`42.5195, -70.8967`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Brookline & Chestnut Hill (`42.3318, -71.1212`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **seattle**
-  - [ ] Bellevue Downtown & Meydenbauer Bay (`47.6101, -122.2015`)
-  - [ ] Redmond / Microsoft Campus (`47.6423, -122.1369`)
-  - [ ] Bainbridge Island Waterfront (`47.6262, -122.5212`)
+  - [ ] Bellevue Downtown & Meydenbauer Bay (`47.6101, -122.2015`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Redmond / Microsoft Campus (`47.6423, -122.1369`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bainbridge Island Waterfront (`47.6262, -122.5212`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **tacoma**
-  - [ ] Point Defiance Park & Ruston Way (`47.3055, -122.5210`)
-  - [ ] Gig Harbor Waterfront (`47.3293, -122.5801`)
+  - [ ] Point Defiance Park & Ruston Way (`47.3055, -122.5210`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Gig Harbor Waterfront (`47.3293, -122.5801`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **miami**
-  - [ ] Miami Beach / South Beach (`25.7826, -80.1304`)
-  - [ ] Coral Gables & Coconut Grove (`25.7215, -80.2684`)
-  - [ ] Key Biscayne (`25.6937, -80.1628`)
-  - [ ] Sunny Isles Beach (`25.9429, -80.1234`)
+  - [ ] Miami Beach / South Beach (`25.7826, -80.1304`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Coral Gables & Coconut Grove (`25.7215, -80.2684`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Key Biscayne (`25.6937, -80.1628`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sunny Isles Beach (`25.9429, -80.1234`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **fortlauderdale**
-  - [ ] Las Olas Isles & Fort Lauderdale Beach (`26.1190, -80.1050`)
-  - [ ] Hollywood Beach Boardwalk (`26.0112, -80.1155`)
+  - [ ] Las Olas Isles & Fort Lauderdale Beach (`26.1190, -80.1050`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Hollywood Beach Boardwalk (`26.0112, -80.1155`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dallas**
-  - [ ] Plano Legacy West & Frisco (`33.0770, -96.8260`)
-  - [ ] Las Colinas / Irving (`32.8660, -96.9420`)
-  - [ ] Arlington Entertainment District (`32.7473, -97.0945`)
+  - [ ] Plano Legacy West & Frisco (`33.0770, -96.8260`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Las Colinas / Irving (`32.8660, -96.9420`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Arlington Entertainment District (`32.7473, -97.0945`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **houston**
-  - [ ] NASA Johnson Space Center / Clear Lake (`29.5593, -95.0900`)
-  - [ ] The Woodlands Town Center (`30.1658, -95.4613`)
-  - [ ] Sugar Land Town Square (`29.5970, -95.6225`)
-  - [ ] Uptown / Galleria (`29.7399, -95.4617`)
+  - [ ] NASA Johnson Space Center / Clear Lake (`29.5593, -95.0900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] The Woodlands Town Center (`30.1658, -95.4613`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Sugar Land Town Square (`29.5970, -95.6225`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Uptown / Galleria (`29.7399, -95.4617`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **atlanta**
-  - [ ] Buckhead High-Rise District (`33.8487, -84.3733`)
-  - [ ] Stone Mountain Park (`33.8053, -84.1456`)
-  - [ ] The Battery Atlanta / Cobb (`33.8907, -84.4677`)
+  - [ ] Buckhead High-Rise District (`33.8487, -84.3733`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Stone Mountain Park (`33.8053, -84.1456`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] The Battery Atlanta / Cobb (`33.8907, -84.4677`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **philadelphia**
-  - [ ] King of Prussia & Valley Forge (`40.0890, -75.3900`)
-  - [ ] Manayunk & Chestnut Hill (`40.0259, -75.2240`)
+  - [ ] King of Prussia & Valley Forge (`40.0890, -75.3900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Manayunk & Chestnut Hill (`40.0259, -75.2240`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **phoenix**
-  - [ ] Old Town Scottsdale & Camelback Mountain (`33.4942, -111.9261`)
-  - [ ] Tempe Town Lake / ASU (`33.4310, -111.9400`)
+  - [ ] Old Town Scottsdale & Camelback Mountain (`33.4942, -111.9261`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Tempe Town Lake / ASU (`33.4310, -111.9400`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **mesa**
-  - [ ] Red Mountain & Usery Mountain Foothills (`33.4750, -111.6250`)
-  - [ ] Superstition Springs (`33.3850, -111.6900`)
+  - [ ] Red Mountain & Usery Mountain Foothills (`33.4750, -111.6250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Superstition Springs (`33.3850, -111.6900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **detroit**
-  - [ ] Dearborn / The Henry Ford (`42.3037, -83.2340`)
-  - [ ] Royal Oak & Birmingham (`42.4895, -83.1446`)
-  - [ ] Grosse Pointe Lakefront (`42.3860, -82.9120`)
+  - [ ] Dearborn / The Henry Ford (`42.3037, -83.2340`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Royal Oak & Birmingham (`42.4895, -83.1446`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Grosse Pointe Lakefront (`42.3860, -82.9120`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **minneapolis**
-  - [ ] Mall of America / Bloomington (`44.8549, -93.2422`)
-  - [ ] Minnehaha Falls & Lake Minnetonka (`44.9153, -93.2110`)
+  - [ ] Mall of America / Bloomington (`44.8549, -93.2422`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Minnehaha Falls & Lake Minnetonka (`44.9153, -93.2110`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **sandiego**
-  - [ ] La Jolla Cove & Torrey Pines (`32.8505, -117.2727`)
-  - [ ] Coronado Island & Hotel del Coronado (`32.6810, -117.1783`)
-  - [ ] Mission Bay & Pacific Beach (`32.7850, -117.2350`)
+  - [ ] La Jolla Cove & Torrey Pines (`32.8505, -117.2727`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Coronado Island & Hotel del Coronado (`32.6810, -117.1783`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mission Bay & Pacific Beach (`32.7850, -117.2350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **denver**
-  - [ ] Red Rocks Amphitheatre & Morrison Foothills (`39.6654, -105.2057`)
-  - [ ] Boulder Flatirons (`40.0000, -105.2900`)
-  - [ ] Cherry Creek & Denver Tech Center (`39.6150, -104.8900`)
+  - [ ] Red Rocks Amphitheatre & Morrison Foothills (`39.6654, -105.2057`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Boulder Flatirons (`40.0000, -105.2900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Cherry Creek & Denver Tech Center (`39.6150, -104.8900`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **austin**
-  - [ ] The Domain North Austin (`30.4021, -97.7253`)
-  - [ ] Mount Bonnell & Lake Austin (`30.3208, -97.7734`)
-  - [ ] Circuit of the Americas (`30.1328, -97.6411`)
+  - [ ] The Domain North Austin (`30.4021, -97.7253`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mount Bonnell & Lake Austin (`30.3208, -97.7734`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Circuit of the Americas (`30.1328, -97.6411`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **riverside**
-  - [ ] Mount Rubidoux & Mission Inn Corridor (`33.9840, -117.3920`)
-  - [ ] Canyon Crest & UC Riverside (`33.9737, -117.3281`)
+  - [ ] Mount Rubidoux & Mission Inn Corridor (`33.9840, -117.3920`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Canyon Crest & UC Riverside (`33.9737, -117.3281`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **sanbernardino**
-  - [ ] Arrowhead Foothills & Lake Arrowhead (`34.2483, -117.1890`)
-  - [ ] Redlands Historic District (`34.0556, -117.1825`)
+  - [ ] Arrowhead Foothills & Lake Arrowhead (`34.2483, -117.1890`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Redlands Historic District (`34.0556, -117.1825`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **toronto**
-  - [ ] Mississauga City Centre / Square One (`43.5933, -79.6425`)
-  - [ ] Scarborough Bluffs (`43.7060, -79.2310`)
-  - [ ] Markham Downtown & Vaughan (`43.8561, -79.3370`)
-  - [ ] Toronto Islands (`43.6225, -79.3780`)
+  - [ ] Mississauga City Centre / Square One (`43.5933, -79.6425`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Scarborough Bluffs (`43.7060, -79.2310`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Markham Downtown & Vaughan (`43.8561, -79.3370`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Toronto Islands (`43.6225, -79.3780`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **mexicocity**
-  - [ ] Santa Fe Business District (`19.3590, -99.2600`)
-  - [ ] Xochimilco Floating Gardens (`19.2647, -99.1036`)
-  - [ ] Coyoacán & UNAM Ciudad Universitaria (`19.3467, -99.1617`)
-  - [ ] Teotihuacán Pyramids (`19.6925, -98.8438`)
+  - [ ] Santa Fe Business District (`19.3590, -99.2600`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Xochimilco Floating Gardens (`19.2647, -99.1036`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Coyoacán & UNAM Ciudad Universitaria (`19.3467, -99.1617`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Teotihuacán Pyramids (`19.6925, -98.8438`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **puebla**
-  - [ ] Cholula Great Pyramid (`19.0575, -98.3019`)
-  - [ ] Angelópolis Modern District (`19.0315, -98.2330`)
+  - [ ] Cholula Great Pyramid (`19.0575, -98.3019`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Angelópolis Modern District (`19.0315, -98.2330`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## South America
 
 - **saopaulo**
-  - [ ] Alphaville / Barueri (`-23.4950, -46.8480`)
-  - [ ] Guarapiranga & Interlagos Circuit (`-23.7036, -46.6997`)
-  - [ ] Serra da Cantareira Foothills (`-23.4350, -46.6350`)
+  - [ ] Alphaville / Barueri (`-23.4950, -46.8480`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Guarapiranga & Interlagos Circuit (`-23.7036, -46.6997`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Serra da Cantareira Foothills (`-23.4350, -46.6350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **riodejaneiro**
-  - [ ] Barra da Tijuca Beachfront (`-23.0004, -43.3659`)
-  - [ ] Niterói MAC Museum (`-22.9079, -43.1259`)
-  - [ ] Tijuca National Park / Christ the Redeemer Ridge (`-22.9519, -43.2105`)
+  - [ ] Barra da Tijuca Beachfront (`-23.0004, -43.3659`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Niterói MAC Museum (`-22.9079, -43.1259`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Tijuca National Park / Christ the Redeemer Ridge (`-22.9519, -43.2105`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **belohorizonte**
-  - [ ] Pampulha Modern Ensemble & Lagoon (`-19.8580, -43.9790`)
-  - [ ] Nova Lima / Vila da Serra (`-19.9780, -43.9450`)
+  - [ ] Pampulha Modern Ensemble & Lagoon (`-19.8580, -43.9790`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Nova Lima / Vila da Serra (`-19.9780, -43.9450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **buenosaires**
-  - [ ] Tigre Delta & Puerto de Frutos (`-34.4260, -58.5796`)
-  - [ ] Nordelta Lakefront Suburb (`-34.4020, -58.6450`)
-  - [ ] San Isidro Historic Coast (`-34.4708, -58.5280`)
+  - [ ] Tigre Delta & Puerto de Frutos (`-34.4260, -58.5796`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Nordelta Lakefront Suburb (`-34.4020, -58.6450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] San Isidro Historic Coast (`-34.4708, -58.5280`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **lima**
-  - [ ] Miraflores & Barranco Cliffs (`-12.1211, -77.0293`)
-  - [ ] La Molina & Pachacámac (`-12.0850, -76.9350`)
-  - [ ] Callao / La Punta Peninsula (`-12.0715, -77.1630`)
+  - [ ] Miraflores & Barranco Cliffs (`-12.1211, -77.0293`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] La Molina & Pachacámac (`-12.0850, -76.9350`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Callao / La Punta Peninsula (`-12.0715, -77.1630`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **bogota**
-  - [ ] Monserrate Mountain & Usaquén (`4.6950, -74.0310`)
-  - [ ] Chía & Sopó Sabana North (`4.8616, -74.0587`)
+  - [ ] Monserrate Mountain & Usaquén (`4.6950, -74.0310`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Chía & Sopó Sabana North (`4.8616, -74.0587`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **santiago**
-  - [ ] Las Condes / Costanera & El Golf (`-33.4150, -70.5950`)
-  - [ ] Lo Barnechea & Andes Foothills (`-33.3520, -70.5150`)
-  - [ ] Maipú Temple & Cajón del Maipo (`-33.5110, -70.7580`)
+  - [ ] Las Condes / Costanera & El Golf (`-33.4150, -70.5950`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lo Barnechea & Andes Foothills (`-33.3520, -70.5150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Maipú Temple & Cajón del Maipo (`-33.5110, -70.7580`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 
 ---
 
 ## Sub-Saharan Africa
 
 - **lagos**
-  - [ ] Eko Atlantic City & Victoria Island East (`6.4150, 3.4100`)
-  - [ ] Lekki Phase 1 & Banana Island (`6.4474, 3.4723`)
-  - [ ] Ikeja GRA (`6.5833, 3.3500`)
+  - [ ] Eko Atlantic City & Victoria Island East (`6.4150, 3.4100`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lekki Phase 1 & Banana Island (`6.4474, 3.4723`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Ikeja GRA (`6.5833, 3.3500`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **kinshasa**
-  - [ ] Cité du Fleuve & N'sele (`-4.3250, 15.3850`)
-  - [ ] Mont Ngafula Hills (`-4.4150, 15.2750`)
+  - [ ] Cité du Fleuve & N'sele (`-4.3250, 15.3850`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Mont Ngafula Hills (`-4.4150, 15.2750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **johannesburg**
-  - [ ] Sandton Financial District (`-26.1076, 28.0567`)
-  - [ ] Soweto / Vilakazi Street (`-26.2380, 27.9080`)
-  - [ ] Midrand / Waterfall City (`-26.0120, 28.1080`)
+  - [ ] Sandton Financial District (`-26.1076, 28.0567`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Soweto / Vilakazi Street (`-26.2380, 27.9080`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Midrand / Waterfall City (`-26.0120, 28.1080`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **nairobi**
-  - [ ] Karen & Nairobi National Park Edge (`-1.3192, 36.7073`)
-  - [ ] Westlands & Gigiri UN Complex (`-1.2350, 36.8150`)
+  - [ ] Karen & Nairobi National Park Edge (`-1.3192, 36.7073`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Westlands & Gigiri UN Complex (`-1.2350, 36.8150`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **addisababa**
-  - [ ] Entoto Mountain Park (`9.0850, 38.7650`)
-  - [ ] Bole / Ayat New Suburb (`9.0180, 38.8650`)
+  - [ ] Entoto Mountain Park (`9.0850, 38.7650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Bole / Ayat New Suburb (`9.0180, 38.8650`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **abidjan**
-  - [ ] Cocody Riviera & Bingerville Lagoon (`5.3550, -3.9450`)
-  - [ ] Grand-Bassam Historic Coast (`5.2118, -3.7388`)
+  - [ ] Cocody Riviera & Bingerville Lagoon (`5.3550, -3.9450`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Grand-Bassam Historic Coast (`5.2118, -3.7388`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **daressalaam**
-  - [ ] Msasani Peninsula / Oyster Bay (`-6.7520, 39.2780`)
-  - [ ] Kigamboni Beachfront (`-6.8300, 39.3250`)
+  - [ ] Msasani Peninsula / Oyster Bay (`-6.7520, 39.2780`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Kigamboni Beachfront (`-6.8300, 39.3250`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **khartoum**
-  - [ ] Omdurman Historic Market & Tuti Island (`15.6445, 32.4777`)
+  - [ ] Omdurman Historic Market & Tuti Island (`15.6445, 32.4777`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **bamako**
-  - [ ] Point G Hill & Siby Foothills (`12.6680, -7.9920`)
+  - [ ] Point G Hill & Siby Foothills (`12.6680, -7.9920`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest

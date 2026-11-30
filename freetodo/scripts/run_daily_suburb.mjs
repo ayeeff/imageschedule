@@ -18,6 +18,7 @@ import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { THEMES } from "../../scripts/lib/themes.mjs";
 import { buildZ14WaterMask, applyWaterMaskToTile } from "../../scripts/lib/water_mask.mjs";
 import { lngLatToTile, loadR2Pmtiles, buildSatRefTile, patchTileIntoPmtiles } from "./lib/pmtiles_patch.mjs";
+import { regenerateFile } from "./imgtodo_status.mjs";
 
 const FREETODO_DIR = path.resolve(import.meta.dirname, "..");
 const REPO_ROOT = path.resolve(FREETODO_DIR, "..");
@@ -42,6 +43,7 @@ export function parseNextSuburb(mdText) {
       continue;
     }
     if (!currentCity) continue;
+    if (line.includes("✅")) continue; // any layer already rendered (e.g. hand-made Nano tiles): never overwrite
     const itemMatch = line.match(/^(\s*-\s+)\[ \]\s+(.+?)\s+\(`(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)`\)(.*)$/);
     if (itemMatch) {
       const name = itemMatch[2].trim();
@@ -178,14 +180,10 @@ async function main() {
     console.log(`  [OK ${style}] GitHub: freetodo/renders/${target.city}/${fileName} | R2: ${r2ImgKey} | PMTiles: ${patched ? `${patched.sizeMb}MB (${patched.numTiles} tiles)` : "skipped"}`);
   }
 
-  // 4. Mark suburb [x] in freetodo/imgtodo.md with GitHub repo links
-  const lines = mdText.split(/\r?\n/);
-  const today = new Date().toISOString().slice(0, 10);
+  // 4. Rebuild per-layer status for every suburb from the JPGs in freetodo/renders/
   const ghRepo = process.env.GITHUB_REPOSITORY || "ayeeff/imageschedule";
-  const ghLinks = STYLES.map((s) => `[${s}](https://github.com/${ghRepo}/blob/main/freetodo/renders/${target.city}/${target.suburbSlug}-z14-${x14}-${y14}-${s}.jpg)`).join(" · ");
-  lines[target.lineIdx] = lines[target.lineIdx].replace("- [ ] ", "- [x] ") + ` *(z14/${x14}/${y14}, ${today})* — ${ghLinks}`;
-  fs.writeFileSync(TODO_PATH, lines.join("\n"));
-  console.log(`\n[DONE] Marked "${target.name}" (${target.city}) complete in freetodo/imgtodo.md!`);
+  const res = regenerateFile(TODO_PATH, path.join(FREETODO_DIR, "renders"), `https://github.com/${ghRepo}/blob/main/freetodo/renders`);
+  console.log(`\n[DONE] "${target.name}" (${target.city}) rendered; imgtodo.md status: ${res.complete}/${res.suburbs} suburbs complete`);
 }
 
 main().catch((err) => {
