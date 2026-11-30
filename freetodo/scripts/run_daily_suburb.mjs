@@ -181,7 +181,8 @@ async function main() {
   // 4. Mark suburb [x] in freetodo/imgtodo.md with GitHub repo links
   const lines = mdText.split(/\r?\n/);
   const today = new Date().toISOString().slice(0, 10);
-  const ghLinks = STYLES.map((s) => `[${s}](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/${target.city}/${target.suburbSlug}-z14-${x14}-${y14}-${s}.jpg)`).join(" · ");
+  const ghRepo = process.env.GITHUB_REPOSITORY || "ayeeff/imageschedule";
+  const ghLinks = STYLES.map((s) => `[${s}](https://github.com/${ghRepo}/blob/main/freetodo/renders/${target.city}/${target.suburbSlug}-z14-${x14}-${y14}-${s}.jpg)`).join(" · ");
   lines[target.lineIdx] = lines[target.lineIdx].replace("- [ ] ", "- [x] ") + ` *(z14/${x14}/${y14}, ${today})* — ${ghLinks}`;
   fs.writeFileSync(TODO_PATH, lines.join("\n"));
   console.log(`\n[DONE] Marked "${target.name}" (${target.city}) complete in freetodo/imgtodo.md!`);
