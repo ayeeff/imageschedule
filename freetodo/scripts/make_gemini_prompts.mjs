@@ -2,8 +2,10 @@
 /**
  * freetodo/scripts/make_gemini_prompts.mjs
  *
- * Writes todo/imgtodo/<slug>/prompt.md for every in-progress suburb: all five style prompts for
- * gemini.google.com, the status of each layer (from renders/), and the filenames to save results as.
+ * Writes todo/imgtodo/<slug>/prompt.md for every in-progress suburb:
+ * - Clear instructions to create all five images requested and loop over until all are created.
+ * - All five style prompts for gemini.google.com with uniform file naming.
+ * - All-in-one multi-style master prompt.
  *
  * Usage: bun freetodo/scripts/make_gemini_prompts.mjs
  */
@@ -14,6 +16,9 @@ const OUT = "D:/github/geo/site/todo/imgtodo";
 const RENDERS = "D:/github/imageschedule/freetodo/renders";
 
 const SUBURBS = [
+  { slug: "the-pearl-qatar", rslug: "the-pearl-qatar", city: "doha", cityName: "Doha", name: "The Pearl-Qatar", tile: "z14/10538/6997", coords: "25.3712, 51.5515",
+    land: "The Pearl-Qatar artificial island, marina crescent, luxury high-rises, and Arabian Gulf coastline",
+    water: "Strictly preserve the entire Persian Gulf ocean, lagoon, and marina water body as calm, empty blue-teal stylized water matching the palette; NEVER draw buildings, skyscrapers, or city blocks on open water or canals." },
   { slug: "katara-cultural-village", rslug: "katara-cultural-village-west-bay-lagoon", city: "doha", cityName: "Doha", name: "Katara Cultural Village & West Bay Lagoon", tile: "z14/10537/6998", coords: "25.3596, 51.5260",
     land: "Katara amphitheatre, curved sandy Katara Beach crescent, traditional cultural pavilions and wind towers, the seaside promenade and jetty, and the West Bay Lagoon resort coast",
     water: "Keep the Persian Gulf and lagoon strictly as calm, empty stylized water matching the palette; NEVER draw buildings or city blocks on open water." },
@@ -50,9 +55,47 @@ function prompt(s, st) {
   return `Transform Image 1 (the aerial satellite map tile of ${s.name}, ${s.cityName}) into the exact ${st.look}, matching the style and palette of Image 2.
 
 CRITICAL MAP TILE CONSTRAINTS:
-1. Spatial alignment: keep every road, intersection, coastline, river, railway, park and building footprint in the EXACT same position and orientation as Image 1 so adjacent map tiles stitch seamlessly. Landmarks to preserve: ${s.land}.
-2. Water: ${s.water}
-3. ${FORMAT}`;
+1. CRITICAL: Create all five images requested in the prompt. Loop over until all are created without stopping early.
+2. Spatial alignment: keep every road, intersection, coastline, river, railway, park and building footprint in the EXACT same position and orientation as Image 1 so adjacent map tiles stitch seamlessly. Landmarks to preserve: ${s.land}.
+3. Water: ${s.water}
+4. ${FORMAT}`;
+}
+
+function masterAllInOnePrompt(s) {
+  const prefix = `${s.rslug}-${s.tile.replace("z14/", "z14-").replace("/", "-")}`;
+  return `You are generating 3D isometric pixel-art map tiles for ${s.name}, ${s.cityName} (Web Mercator tile ${s.tile}, centre ${s.coords}).
+
+Image 1 is the ground-truth aerial satellite map tile (satellite-ref-1024x1024.jpg).
+Images 2 through 6 are the five style references (isometric_ref.jpg, ghibli_ref.jpg, cyber_ref.jpg, sinosphere_ref.jpg, rainforest_ref.jpg).
+
+CRITICAL REQUIREMENT:
+Create ALL FIVE images requested in the prompt. Loop over sequentially until all 5 styles are created without stopping:
+
+1. LAYER 1 — ISOMETRIC / SIMCITY:
+   Transform Image 1 into classic SimCity 2000-3000 / Isometric.nyc daylight 3D pixel-art style matching isometric_ref.jpg. Crisp 1px dark outlines, concrete/brick/glass facades, sunlit roads with lane markings, lush green trees.
+   Save as: ${prefix}-isometric.jpg
+
+2. LAYER 2 — STUDIO GHIBLI:
+   Transform Image 1 into hand-drawn Studio Ghibli cel-shaded watercolor style matching ghibli_ref.jpg. Cream stucco walls (#f5f2e1), dark slate-teal outlines (#1e313d), mossy green rooftops, terracotta roofs (#cc6b47), sandy roads, mint-teal water (#4db3a2).
+   Save as: ${prefix}-studioghibli.jpg
+
+3. LAYER 3 — CYBERPUNK NIGHT CITY:
+   Transform Image 1 into Cyberpunk Night City style matching cyber_ref.jpg under even overcast twilight. Slate-blue megabuildings (#3b4c5e), dark outlines, neon cyan (#00e5ff), hot magenta (#ff3385) and amber (#ffaa2b) signs, dark asphalt roads (#2f3844), deep steel-teal water. No glare, no bloom.
+   Save as: ${prefix}-cyberpunk.jpg
+
+4. LAYER 4 — SINOSPHERE:
+   Transform Image 1 into East Asian Sinosphere style matching sinosphere_ref.jpg in bright golden-hour light. Upturned tiled eaves, lapis and gold pagoda roofs, timber shopfronts, vermilion columns, glowing paper lanterns, jade-teal water, sakura and pine trees.
+   Save as: ${prefix}-sinosphere.jpg
+
+5. LAYER 5 — RAINFOREST SOLARPUNK:
+   Transform Image 1 into overgrown rainforest solarpunk anime style matching rainforest_ref.jpg. Cedar/teak timber structures, terracotta gabled roofs, skybridges, cascading emerald vines, dense tropical canopy with coral-red flowers, warm stone alleys, turquoise-jade water.
+   Save as: ${prefix}-rainforest.jpg
+
+SHARED CRITICAL CONSTRAINTS FOR ALL 5 IMAGES:
+- Exact spatial alignment: keep every road, intersection, coastline, river, park and building footprint in the EXACT same position and orientation as Image 1 so adjacent tiles stitch seamlessly. Preserve: ${s.land}.
+- Water invariant: ${s.water}
+- Output format: Strictly 1:1 square ratio (1024x1024 pixels), full-bleed edge-to-edge. Zero outer borders, zero white margins, zero text labels, no sky or horizon.
+- CRITICAL: Create all five images requested in the prompt. Loop over until all are created.`;
 }
 
 for (const s of SUBURBS) {
@@ -68,10 +111,13 @@ ${prompt(s, st)}
 \`\`\``);
   const md = `# Gemini prompts: ${s.name} (${s.cityName})
 
+> [!IMPORTANT]
+> **CRITICAL:** Create all five images requested in the prompt. Loop over until all 5 layers are created and saved using the uniform file naming structure below.
+
 - **Tile:** \`${s.tile}\` — centre \`${s.coords}\`
 - **Image 1 (always):** \`satellite-ref-1024x1024.jpg\` in this folder
 - **Size / ratio:** 1:1 square, 1024x1024 px (2048x2048 is fine, it is downscaled on upload)
-- Open gemini.google.com, attach the two images, paste the prompt, then save the result into this folder using the exact filename shown.
+- Open gemini.google.com, attach the reference images, paste the prompt, then save the results into this folder using the exact filenames shown.
 - **File naming (uniform):** \`<suburb-slug>-z14-<x>-<y>-<style>.jpg\` — for this suburb \`${s.rslug}-${s.tile.replace("z14/", "z14-").replace("/", "-")}-<style>.jpg\`, where \`<style>\` is one of \`isometric | studioghibli | cyberpunk | sinosphere | rainforest\`. Same names as the GitHub repo and R2, so files upload with no renaming.
 
 ## Layer status
@@ -82,10 +128,21 @@ ${rows.join("\n")}
 
 ---
 
+## 🔄 All-In-One Multi-Style Prompt (Create All 5 Layers in One Loop)
+
+Attach \`satellite-ref-1024x1024.jpg\` along with the style reference images (\`isometric_ref.jpg\`, \`ghibli_ref.jpg\`, \`cyber_ref.jpg\`, \`sinosphere_ref.jpg\`, \`rainforest_ref.jpg\`), then paste:
+
+\`\`\`text
+${masterAllInOnePrompt(s)}
+\`\`\`
+
+---
+
+## 🎨 Individual Per-Style Prompts
+
 ${blocks.join("\n\n")}
 `;
   fs.mkdirSync(path.join(OUT, s.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, s.slug, "prompt.md"), md);
   console.log(`${s.slug}: ${STYLES.filter((st) => !have(st.key)).map((st) => st.key).join(", ") || "all done"} needed`);
 }
-
