@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
  * freetodo/scripts/make_gemini_prompts.mjs
  *
@@ -57,10 +57,11 @@ CRITICAL MAP TILE CONSTRAINTS:
 
 for (const s of SUBURBS) {
   const have = (k) => fs.existsSync(path.join(RENDERS, s.city, `${s.rslug}-${s.tile.replace("z14/", "z14-").replace("/", "-")}-${k}.jpg`));
-  const rows = STYLES.map((st) => `| ${st.label} | ${have(st.key) ? "✅ done" : "⬜ needed"} | \`${st.ref}\` | \`${st.file}\` |`);
+  const fname = (st) => `${s.rslug}-${s.tile.replace("z14/", "z14-").replace("/", "-")}-${st.key}.jpg`;
+  const rows = STYLES.map((st) => `| ${st.label} | ${have(st.key) ? "✅ done" : "⬜ needed"} | \`${st.ref}\` | \`${fname(st)}\` |`);
   const blocks = STYLES.map((st) => `### ${st.label} — ${have(st.key) ? "✅ already done (optional redo)" : "⬜ NEEDED"}
 
-Attach: \`satellite-ref-1024x1024.jpg\` (Image 1) + \`${st.ref}\` (Image 2). Save the result as \`${st.file}\`.
+Attach: \`satellite-ref-1024x1024.jpg\` (Image 1) + \`${st.ref}\` (Image 2). Save the result as \`${fname(st)}\`.
 
 \`\`\`text
 ${prompt(s, st)}
@@ -70,7 +71,8 @@ ${prompt(s, st)}
 - **Tile:** \`${s.tile}\` — centre \`${s.coords}\`
 - **Image 1 (always):** \`satellite-ref-1024x1024.jpg\` in this folder
 - **Size / ratio:** 1:1 square, 1024x1024 px (2048x2048 is fine, it is downscaled on upload)
-- Open gemini.google.com, attach the two images, paste the prompt, then save the result into this folder using the filename shown.
+- Open gemini.google.com, attach the two images, paste the prompt, then save the result into this folder using the exact filename shown.
+- **File naming (uniform):** \`<suburb-slug>-z14-<x>-<y>-<style>.jpg\` — for this suburb \`${s.rslug}-${s.tile.replace("z14/", "z14-").replace("/", "-")}-<style>.jpg\`, where \`<style>\` is one of \`isometric | studioghibli | cyberpunk | sinosphere | rainforest\`. Same names as the GitHub repo and R2, so files upload with no renaming.
 
 ## Layer status
 
@@ -86,3 +88,4 @@ ${blocks.join("\n\n")}
   fs.writeFileSync(path.join(OUT, s.slug, "prompt.md"), md);
   console.log(`${s.slug}: ${STYLES.filter((st) => !have(st.key)).map((st) => st.key).join(", ") || "all done"} needed`);
 }
+
