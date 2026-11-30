@@ -6,15 +6,15 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 
 <!-- STATUS:START -->
-**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 3/386 suburbs complete
+**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 4/386 suburbs complete
 
 | Layer | Done | Remaining |
 |---|---|---|
-| isometric | 7 | 379 |
-| studioghibli | 4 | 382 |
-| cyberpunk | 4 | 382 |
-| sinosphere | 3 | 383 |
-| rainforest | 3 | 383 |
+| isometric | 8 | 378 |
+| studioghibli | 5 | 381 |
+| cyberpunk | 5 | 381 |
+| sinosphere | 4 | 382 |
+| rainforest | 4 | 382 |
 <!-- STATUS:END -->
 
 ---
@@ -25,7 +25,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
   - [x] Lusail Marina & Lusail Stadium (`25.4195, 51.5180`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/lusail-marina-lusail-stadium-z14-10536-6995-rainforest.jpg)
   - [x] The Pearl-Qatar (`25.3712, 51.5515`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/the-pearl-qatar-z14-10538-6997-rainforest.jpg)
   - [x] Katara Cultural Village & West Bay Lagoon (`25.3596, 51.5260`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/katara-cultural-village-west-bay-lagoon-z14-10537-6998-rainforest.jpg)
-  - [ ] Education City / Al Rayyan (`25.3145, 51.4385`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [x] Education City / Al Rayyan (`25.3145, 51.4385`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-rainforest.jpg)
   - [ ] Al Wakrah Souq & Marina (`25.1715, 51.6067`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **dubai**
   - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
