@@ -6,15 +6,15 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 
 <!-- STATUS:START -->
-**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 4/386 suburbs complete
+**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 8/386 suburbs complete
 
 | Layer | Done | Remaining |
 |---|---|---|
 | isometric | 8 | 378 |
-| studioghibli | 5 | 381 |
-| cyberpunk | 5 | 381 |
-| sinosphere | 4 | 382 |
-| rainforest | 4 | 382 |
+| studioghibli | 8 | 378 |
+| cyberpunk | 8 | 378 |
+| sinosphere | 8 | 378 |
+| rainforest | 8 | 378 |
 <!-- STATUS:END -->
 
 ---
@@ -63,11 +63,11 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 ## Oceania
 
-- **melbourne** *(Prototype city — 3 tiles patched, 5 remaining in Box Hill / Mt Dandenong)*
-  - [ ] Mont Albert / Box Hill West (`14/14795/10053`, `-37.8141, 145.0964`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
-  - [ ] Box Hill Central & Box Hill Gardens (`14/14796/10053`, `-37.8141, 145.1184`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
-  - [ ] Mount Dandenong West / Montrose Foothills (`14/14806/10054`, `-37.8315, 145.3381`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
-  - [ ] Box Hill South / Surrey Hills East (`14/14795/10054`) & Blackburn South (`14/14796/10054`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-cyberpunk.jpg) · ⬜ sinosphere · ⬜ rainforest
+- **melbourne** *(Prototype city — 4 of 5 Box Hill / Mt Dandenong tiles rendered; Mount Dandenong Summit still open)*
+  - [x] Mont Albert / Box Hill West (`14/14795/10053`, `-37.8141, 145.0964`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mont-albert-box-hill-west-z14-14795-10053-rainforest.jpg)
+  - [x] Box Hill Central & Box Hill Gardens (`14/14796/10053`, `-37.8141, 145.1184`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-central-box-hill-gardens-z14-14796-10053-rainforest.jpg)
+  - [x] Mount Dandenong West / Montrose Foothills (`14/14806/10054`, `-37.8315, 145.3381`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/mount-dandenong-west-montrose-foothills-z14-14806-10054-rainforest.jpg)
+  - [x] Box Hill South / Surrey Hills East (`14/14795/10054`) & Blackburn South (`14/14796/10054`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/melbourne/box-hill-south-surrey-hills-east-z14-14796-10054-rainforest.jpg)
   - [ ] Mount Dandenong Summit / SkyHigh (`14/14807/10054`), Ferny Creek (`14/14806/10055`), Olinda & Sassafras (`14/14807/10055`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
   - [ ] Glen Waverley & The Glen (`-37.8780, 145.1645`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
   - [ ] Brighton Beach Bathing Boxes & Sandringham (`-37.9195, 144.9875`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
