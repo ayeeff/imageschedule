@@ -1,19 +1,24 @@
 #!/usr/bin/env node
 /**
- * Upload one hand-rendered tile: GitHub renders dirs + R2 suburb-ai/ + patch into one style's PMTiles.
+ * Upload one hand-rendered tile: GitHub renders dirs + R2 suburb-ai/, then
+ * dispatch the regional metro_* GitHub Action to patch <city>-<style>.pmtiles.
  *
- * Usage: bun freetodo/scripts/upload_tile.mjs <city> <suburbSlug> <x14> <y14> <style> <imagePath>
- * R2 credentials are read from D:/github/geo/site/.env (R2_DATALAKE_*), never hardcoded.
+ * Usage: bun freetodo/scripts/upload_tile.mjs <city> <suburbSlug> <x14> <y14> <style> <imagePath> [--local]
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { cityToMetroRepo } from "./lib/metro_region.mjs";
 import { patchTileIntoPmtiles } from "./lib/pmtiles_patch.mjs";
 
-const [city, slug, x14s, y14s, style, imagePath] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const LOCAL_PATCH = args.includes("--local");
+const pos = args.filter((a) => !a.startsWith("--"));
+const [city, slug, x14s, y14s, style, imagePath] = pos;
 if (!imagePath) {
-  console.error("Usage: upload_tile.mjs <city> <suburbSlug> <x14> <y14> <style> <imagePath>");
+  console.error("Usage: upload_tile.mjs <city> <suburbSlug> <x14> <y14> <style> <imagePath> [--local]");
   process.exit(1);
 }
 const x14 = Number(x14s), y14 = Number(y14s);
@@ -42,5 +47,12 @@ await s3.send(new PutObjectCommand({
   CacheControl: "public, max-age=604800, stale-while-revalidate=86400",
 }));
 console.log(`Uploaded R2 ${key}`);
-const patched = await patchTileIntoPmtiles(s3, city, style, x14, y14, buf);
-console.log(patched ? `[OK PMTILES] ${patched.key} ${patched.sizeMb} MB (${patched.numTiles} tiles)` : "[WARN] PMTiles patch skipped");
+
+const repo = !LOCAL_PATCH ? cityToMetroRepo(city) : null;
+if (repo) {
+  execFileSync("gh", ["workflow", "run", "patch-ai-pmtiles.yml", "--repo", repo, "-f", `cities=${city}`, "-f", `styles=${style}`, "-f", "force=true"], { stdio: "inherit" });
+  console.log(`[OK GH ACTION] Dispatched ${repo} patch-ai-pmtiles.yml for ${city}/${style}`);
+} else {
+  const patched = await patchTileIntoPmtiles(s3, city, style, x14, y14, buf);
+  console.log(patched ? `[OK PMTILES] ${patched.key} ${patched.sizeMb} MB (${patched.numTiles} tiles)` : "[WARN] PMTiles patch skipped");
+}
