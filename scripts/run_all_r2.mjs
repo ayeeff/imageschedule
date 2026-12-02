@@ -448,19 +448,13 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
         pureWaterCount++;
         buf = await applyWaterMaskToTile(null, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
       } else if (WATER_MASK_ONLY) {
+        // Never paste a flat 2D water cutout over existing coastal buildings or bridges
         buf = await buildZ14RefImage(null, tileMap, t.x, t.y, theme.bg);
-        if (wf >= 0.005) {
-          maskedCoastCount++;
-          buf = await applyWaterMaskToTile(buf, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
-        }
       } else {
         const refBuf = await buildZ14RefImage(satPm, tileMap, t.x, t.y, theme.bg);
         const tag = `z14-${t.x}-${t.y}`;
+        // Guide FLUX.2 via prompt on coastal tiles instead of cutting over rendered buildings
         buf = await generateTileAi(theme, accountId, cfToken, styleBuf, slug, tag, refBuf, wf >= 0.02);
-        if (wf >= 0.005) {
-          maskedCoastCount++;
-          buf = await applyWaterMaskToTile(buf, waterInfo.mask, t.x, t.y, theme.suffix, TILE_PX);
-        }
       }
       aiGrid.push({ x: t.x, y: t.y, buf, isPureWater });
     }

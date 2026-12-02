@@ -150,14 +150,11 @@ async function main() {
     const styleBuf = fs.readFileSync(path.join(REPO_ROOT, theme.styleRef));
     let outBuf;
     if (wf >= 0.96 && !waterInfo?.hasBridgesOverWater) {
-      console.log(`  [${style}] Pure water (>=96%), skipping AI and generating stylized water`);
+      console.log(`  [${style}] Pure open sea (>=96%, no bridges), skipping AI and generating stylized water`);
       outBuf = await applyWaterMaskToTile(null, waterInfo.mask, x14, y14, style, 1024);
     } else {
       console.log(`  [${style}] Generating 1024x1024 via ${MODEL} using ${theme.styleRef}...`);
       outBuf = await callFluxAi(accountId, cfToken, theme, target.city, target.name, satRefBuf, styleBuf, wf >= 0.02);
-      if (wf >= 0.005) {
-        outBuf = await applyWaterMaskToTile(outBuf, waterInfo.mask, x14, y14, style, 1024);
-      }
     }
 
     // 1. Save finished JPG to GitHub repo freetodo/renders/<slug>/

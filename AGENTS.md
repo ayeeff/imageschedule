@@ -10,9 +10,8 @@ Before running ANY `.pmtiles` patch, in-place rewrite, water-mask compositing (`
 
 ## Water Mask Invariant
 
-- `scripts/lib/water_mask.mjs` + `scripts/lib/water_mvt_filter.mjs` must ONLY mask large, unimpeded open water passages (seas, oceans, wide open bays, massive open lakes).
-- Urban rivers, canals, streams, basins, ponds, reservoirs, docks, fountains, and swimming pools must remain untouched so original AI-rendered waterways and bridges stay intact.
-- OSM `roads` with `is_bridge` must always be subtracted from the water mask.
+- `scripts/lib/water_mask.mjs` + `scripts/lib/water_mvt_filter.mjs` must ONLY apply synthetic water fill on **pure unimpeded open-water tiles** (`waterFraction >= 0.96 && !hasBridgesOverWater`, i.e. pure sea/ocean/wide-bay/Great-Lake tiles with zero land, zero buildings, and zero bridges).
+- **NEVER paste a flat 2D water cutout over existing AI-rendered coastal buildings, piers, bridges, urban rivers, canals, ponds, or pools.** On mixed coastal tiles (`wf < 0.96`), guide FLUX.2 via `WATER_PROMPT_SUFFIX` during generation instead of post-compositing flat water over buildings.
 
 ## Paid API Approval Gate
 
