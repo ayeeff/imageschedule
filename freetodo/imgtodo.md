@@ -11,9 +11,9 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 | Layer | Done | Remaining |
 |---|---|---|
 | isometric | 11 | 375 |
-| studioghibli | 10 | 376 |
-| cyberpunk | 10 | 376 |
-| sinosphere | 10 | 376 |
+| studioghibli | 11 | 375 |
+| cyberpunk | 11 | 375 |
+| sinosphere | 11 | 375 |
 | rainforest | 10 | 376 |
 <!-- STATUS:END -->
 
@@ -28,7 +28,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
   - [x] Education City / Al Rayyan (`25.3145, 51.4385`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/education-city-al-rayyan-z14-10533-7000-rainforest.jpg)
   - [x] Al Wakrah Souq & Marina (`25.1715, 51.6067`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/al-wakrah-souq-marina-z14-10540-7007-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/al-wakrah-souq-marina-z14-10540-7007-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/al-wakrah-souq-marina-z14-10540-7007-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/al-wakrah-souq-marina-z14-10540-7007-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/doha/al-wakrah-souq-marina-z14-10540-7007-rainforest.jpg)
 - **dubai**
-  - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-isometric.jpg) · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-sinosphere.jpg) · ⬜ rainforest
   - [x] Dubai Marina & JBR (`25.0805, 55.1403`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-rainforest.jpg)
   - [ ] Expo City Dubai (`24.9609, 55.1508`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
   - [ ] Global Village & Arabian Ranches (`25.0694, 55.3053`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
