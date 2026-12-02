@@ -149,7 +149,7 @@ async function main() {
     const theme = THEMES[style];
     const styleBuf = fs.readFileSync(path.join(REPO_ROOT, theme.styleRef));
     let outBuf;
-    if (wf >= 0.96) {
+    if (wf >= 0.96 && !waterInfo?.hasBridgesOverWater) {
       console.log(`  [${style}] Pure water (>=96%), skipping AI and generating stylized water`);
       outBuf = await applyWaterMaskToTile(null, waterInfo.mask, x14, y14, style, 1024);
     } else {

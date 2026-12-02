@@ -1,14 +1,18 @@
 /**
  * scripts/lib/water_mask.mjs
  *
- * Ground-truth OSM/Protomaps vector water mask + seamless theme-matched
+ * Ground-truth OSM/Protomaps open-water mask + seamless theme-matched
  * isometric pixel-art water renderer for FLUX.2 AI city tiles.
+ *
+ * Masks ONLY large, unimpeded open water passages (seas, oceans, wide bays,
+ * and massive open lakes) while preserving urban rivers, canals, ponds, and
+ * all AI-rendered bridges (`is_bridge`) intact.
  *
  * Zero external dependencies beyond Node built-ins + sharp (already in package.json).
  */
 
-import zlib from "node:zlib";
 import sharp from "sharp";
+import { decodeWaterAndBridgesFromMvt, filterWideOpenWaterMask } from "./water_mvt_filter.mjs";
 
 // Theme-matched water palettes (deep, mid, shallow shoreline, wave highlight)
 export const WATER_PALETTES = {
@@ -49,170 +53,69 @@ export const WATER_PALETTES = {
   },
 };
 
-function readVarint(buf, pos) {
-  let val = 0;
-  let shift = 0;
-  while (pos < buf.length) {
-    const b = buf[pos++];
-    val += (b & 0x7f) * (2 ** shift);
-    if ((b & 0x80) === 0) break;
-    shift += 7;
-  }
-  return { val, pos };
-}
-
-function skipField(buf, pos, wireType) {
-  if (wireType === 0) return readVarint(buf, pos).pos;
-  if (wireType === 1) return pos + 8;
-  if (wireType === 2) {
-    const { val, pos: p2 } = readVarint(buf, pos);
-    return p2 + val;
-  }
-  if (wireType === 5) return pos + 4;
-  return buf.length;
-}
-
-function zigzag(n) {
-  return (n >>> 1) ^ -(n & 1);
-}
-
 /**
- * Decode polygon paths from the `water` layer of a raw (or gzipped) MVT tile.
- * Returns { extent, paths: string[] } where each path is an SVG `d` string.
+ * Backwards-compatible helper returning open-water SVG polygon paths from an MVT tile.
  */
 export function decodeWaterPathsFromMvt(rawBuf) {
-  if (!rawBuf || rawBuf.length < 2) return { extent: 4096, paths: [] };
-  const buf = rawBuf[0] === 0x1f && rawBuf[1] === 0x8b ? zlib.gunzipSync(rawBuf) : rawBuf;
-
-  let pos = 0;
-  const paths = [];
-  let extent = 4096;
-
-  while (pos < buf.length) {
-    const tag = readVarint(buf, pos);
-    pos = tag.pos;
-    const fieldNum = tag.val >>> 3;
-    const wireType = tag.val & 7;
-    if (fieldNum === 3 && wireType === 2) {
-      const len = readVarint(buf, pos);
-      const layerEnd = len.pos + len.val;
-      const layer = parseLayer(buf, len.pos, layerEnd);
-      if (layer.name === "water") {
-        extent = layer.extent;
-        for (const p of layer.paths) paths.push(p);
-      }
-      pos = layerEnd;
-    } else {
-      pos = skipField(buf, pos, wireType);
-    }
-  }
-  return { extent, paths };
+  const { extent, oceanPaths, largeWaterPaths, bridges } = decodeWaterAndBridgesFromMvt(rawBuf);
+  return {
+    extent,
+    paths: [...oceanPaths, ...largeWaterPaths],
+    oceanPaths,
+    largeWaterPaths,
+    bridges,
+  };
 }
 
-function parseLayer(buf, start, end) {
-  let pos = start;
-  let name = "";
-  let extent = 4096;
-  const featureSlices = [];
+async function rasterizePolygons(paths, vbX, vbY, vbSize, size) {
+  if (!paths || paths.length === 0) return null;
+  const pathEls = paths.map((d) => `<path fill="#ffffff" fill-rule="evenodd" d="${d}"/>`).join("");
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${vbX} ${vbY} ${vbSize} ${vbSize}">` +
+    `<rect x="${vbX}" y="${vbY}" width="${vbSize}" height="${vbSize}" fill="#000000"/>` +
+    pathEls +
+    `</svg>`;
 
-  while (pos < end) {
-    const tag = readVarint(buf, pos);
-    pos = tag.pos;
-    const fieldNum = tag.val >>> 3;
-    const wireType = tag.val & 7;
-    if (fieldNum === 1 && wireType === 2) {
-      const len = readVarint(buf, pos);
-      name = buf.subarray(len.pos, len.pos + len.val).toString("utf8");
-      pos = len.pos + len.val;
-    } else if (fieldNum === 5 && wireType === 0) {
-      const v = readVarint(buf, pos);
-      extent = v.val || 4096;
-      pos = v.pos;
-    } else if (fieldNum === 2 && wireType === 2) {
-      const len = readVarint(buf, pos);
-      featureSlices.push([len.pos, len.pos + len.val]);
-      pos = len.pos + len.val;
-    } else {
-      pos = skipField(buf, pos, wireType);
-    }
-  }
-
-  const paths = [];
-  if (name === "water") {
-    for (const [fStart, fEnd] of featureSlices) {
-      const d = parsePolygonFeature(buf, fStart, fEnd);
-      if (d) paths.push(d);
-    }
-  }
-  return { name, extent, paths };
+  const { data } = await sharp(Buffer.from(svg))
+    .resize(size, size, { fit: "fill" })
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return data;
 }
 
-function parsePolygonFeature(buf, start, end) {
-  let pos = start;
-  let geomType = 0;
-  let geomStart = -1;
-  let geomEnd = -1;
+async function rasterizeBridges(bridges, extent, crop, size) {
+  if (!bridges || bridges.length === 0) return null;
+  const vbSize = crop ? extent / crop.div : extent;
+  const vbX = crop ? crop.qx * vbSize : 0;
+  const vbY = crop ? crop.qy * vbSize : 0;
+  const pxToMvt = vbSize / size;
 
-  while (pos < end) {
-    const tag = readVarint(buf, pos);
-    pos = tag.pos;
-    const fieldNum = tag.val >>> 3;
-    const wireType = tag.val & 7;
-    if (fieldNum === 3 && wireType === 0) {
-      const v = readVarint(buf, pos);
-      geomType = v.val;
-      pos = v.pos;
-    } else if (fieldNum === 4 && wireType === 2) {
-      const len = readVarint(buf, pos);
-      geomStart = len.pos;
-      geomEnd = len.pos + len.val;
-      pos = geomEnd;
-    } else {
-      pos = skipField(buf, pos, wireType);
-    }
-  }
+  const els = bridges
+    .map((b) => {
+      const sw = (b.width * pxToMvt).toFixed(2);
+      return `<path fill="none" stroke="#ffffff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" d="${b.d}"/>`;
+    })
+    .join("");
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${vbX} ${vbY} ${vbSize} ${vbSize}">` +
+    `<rect x="${vbX}" y="${vbY}" width="${vbSize}" height="${vbSize}" fill="#000000"/>` +
+    els +
+    `</svg>`;
 
-  // MVT GeomType 3 = POLYGON
-  if (geomType !== 3 || geomStart < 0) return "";
-
-  const cmds = [];
-  let p = geomStart;
-  while (p < geomEnd) {
-    const v = readVarint(buf, p);
-    cmds.push(v.val >>> 0);
-    p = v.pos;
-  }
-
-  let cx = 0;
-  let cy = 0;
-  let i = 0;
-  let d = "";
-  while (i < cmds.length) {
-    const cmdInt = cmds[i++];
-    const cmdId = cmdInt & 0x7;
-    const count = cmdInt >>> 3;
-    if (cmdId === 1) {
-      for (let k = 0; k < count && i + 1 < cmds.length; k++) {
-        cx += zigzag(cmds[i++]);
-        cy += zigzag(cmds[i++]);
-        d += `M${cx} ${cy}`;
-      }
-    } else if (cmdId === 2) {
-      for (let k = 0; k < count && i + 1 < cmds.length; k++) {
-        cx += zigzag(cmds[i++]);
-        cy += zigzag(cmds[i++]);
-        d += `L${cx} ${cy}`;
-      }
-    } else if (cmdId === 7) {
-      d += "Z";
-    }
-  }
-  return d;
+  const { data } = await sharp(Buffer.from(svg))
+    .resize(size, size, { fit: "fill" })
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return data;
 }
 
 /**
- * Fetch and rasterize a 1024x1024 water mask for z14 tile (x14, y14) from vector PMTiles.
- * Returns { mask: Uint8Array (size*size, 0=land..255=water), waterFraction: number } or null.
+ * Fetch and rasterize a 1024x1024 open-water mask for z14 tile (x14, y14) from vector PMTiles.
+ * Masks ONLY large unimpeded passages of water (seas, oceans, wide open bays/lakes),
+ * never urban rivers/canals, and subtracts OSM road/rail bridge corridors (`is_bridge`).
+ * Returns { mask: Uint8Array (size*size, 0=land..255=water), waterFraction: number, hasBridgesOverWater: boolean } or null.
  */
 export async function buildZ14WaterMask(vecPm, x14, y14, size = 1024) {
   if (!vecPm) return null;
@@ -237,32 +140,60 @@ export async function buildZ14WaterMask(vecPm, x14, y14, size = 1024) {
     }
   }
 
-  if (!mvtBuf) return { mask: new Uint8Array(size * size), waterFraction: 0 };
-  const { extent, paths } = decodeWaterPathsFromMvt(mvtBuf);
-  if (paths.length === 0) return { mask: new Uint8Array(size * size), waterFraction: 0 };
+  if (!mvtBuf) return { mask: new Uint8Array(size * size), waterFraction: 0, hasBridgesOverWater: false };
+  const { extent, oceanPaths, largeWaterPaths, bridges } = decodeWaterAndBridgesFromMvt(mvtBuf);
+  if (oceanPaths.length === 0 && largeWaterPaths.length === 0) {
+    return { mask: new Uint8Array(size * size), waterFraction: 0, hasBridgesOverWater: false };
+  }
 
   const vbSize = crop ? extent / crop.div : extent;
   const vbX = crop ? crop.qx * vbSize : 0;
   const vbY = crop ? crop.qy * vbSize : 0;
 
-  const pathEls = paths.map((d) => `<path fill="#ffffff" fill-rule="evenodd" d="${d}"/>`).join("");
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${vbX} ${vbY} ${vbSize} ${vbSize}">` +
-    `<rect x="${vbX}" y="${vbY}" width="${vbSize}" height="${vbSize}" fill="#000000"/>` +
-    pathEls +
-    `</svg>`;
+  const [oceanRaw, largeRaw, bridgeRaw] = await Promise.all([
+    rasterizePolygons(oceanPaths, vbX, vbY, vbSize, size),
+    rasterizePolygons(largeWaterPaths, vbX, vbY, vbSize, size),
+    rasterizeBridges(bridges, extent, crop, size),
+  ]);
 
-  const { data } = await sharp(Buffer.from(svg))
-    .resize(size, size, { fit: "fill" })
-    .extractChannel(0)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  const [oceanFiltered, largeFiltered] = await Promise.all([
+    oceanRaw ? filterWideOpenWaterMask(oceanRaw, bridgeRaw, size, "ocean") : null,
+    largeRaw ? filterWideOpenWaterMask(largeRaw, bridgeRaw, size, "largeWater") : null,
+  ]);
+
+  const combined = new Uint8Array(size * size);
+  for (let i = 0; i < combined.length; i++) {
+    const a = oceanFiltered ? oceanFiltered[i] : 0;
+    const b = largeFiltered ? largeFiltered[i] : 0;
+    combined[i] = a > b ? a : b;
+  }
+
+  // Subtract bridge corridors cleanly so AI-rendered bridges over seas/bays are never overwritten
+  let hasBridgesOverWater = false;
+  if (bridgeRaw) {
+    const { data: softBridge } = await sharp(Buffer.from(bridgeRaw), {
+      raw: { width: size, height: size, channels: 1 },
+    })
+      .blur(2.5)
+      .extractChannel(0)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    for (let i = 0; i < combined.length; i++) {
+      if (combined[i] >= 64 && softBridge[i] >= 64) {
+        hasBridgesOverWater = true;
+      }
+      if (softBridge[i] > 0 && combined[i] > 0) {
+        combined[i] = Math.round(combined[i] * (1 - softBridge[i] / 255));
+      }
+    }
+  }
 
   let waterCount = 0;
-  for (let i = 0; i < data.length; i++) {
-    if (data[i] >= 128) waterCount++;
+  for (let i = 0; i < combined.length; i++) {
+    if (combined[i] >= 128) waterCount++;
   }
-  return { mask: data, waterFraction: waterCount / data.length };
+  return { mask: combined, waterFraction: waterCount / combined.length, hasBridgesOverWater };
 }
 
 /**
@@ -304,15 +235,12 @@ export async function applyWaterMaskToTile(aiBuf, mask, x14, y14, themeKey, size
 
   for (let py = 0; py < size; py++) {
     const gy = gy0 + py;
-    // Pixel-art stepped 4px isometric water cells for crisp SimCity / pixel-art feel
-    const cellY = Math.floor(gy / 4);
     for (let px = 0; px < size; px++) {
       const mIdx = py * size + px;
       const alpha = aiBuf ? softMask[mIdx] / 255 : 1.0;
       if (alpha <= 0.01) continue;
 
       const gx = gx0 + px;
-      const cellX = Math.floor(gx / 4);
 
       // Depth factor: 0 = near shore (shallow), 1 = open deep water
       const depth = Math.min(1, Math.max(0, (shoreDist[mIdx] - 115) / 140));

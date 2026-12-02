@@ -35,7 +35,7 @@ const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b"
 const FALLBACK_MODEL = "@cf/black-forest-labs/flux-2-dev";
 const TILE_PX = 1024;
 const WATER_MASK_ONLY = process.argv.includes("--water-mask-only") || process.env.WATER_MASK_ONLY === "1";
-const WATER_PROMPT_SUFFIX = " CRITICAL: Preserve all open ocean, bay, harbor, lake, and river water areas strictly as calm empty stylized water matching the palette — NEVER draw buildings, skyscrapers, or city blocks on water.";
+const WATER_PROMPT_SUFFIX = " CRITICAL: Preserve all open ocean, sea, and wide bay water areas strictly as calm empty stylized water matching the palette — keep any real bridges intact and NEVER draw buildings, skyscrapers, or city blocks on open water.";
 
 function resolveTheme() {
   const arg = process.argv.find((a) => a.startsWith("--theme="));
@@ -441,7 +441,7 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
       const t = pending.shift();
       const waterInfo = await buildZ14WaterMask(vecPm, t.x, t.y, TILE_PX);
       const wf = waterInfo ? waterInfo.waterFraction : 0;
-      const isPureWater = wf >= 0.96;
+      const isPureWater = wf >= 0.96 && !waterInfo?.hasBridgesOverWater;
 
       let buf;
       if (isPureWater) {
