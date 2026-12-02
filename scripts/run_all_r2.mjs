@@ -21,7 +21,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, GetObjectCommand, PutObjectCommand, CopyObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { FileSource, PMTiles } from "pmtiles";
 import { verifyPmtilesV3, writePmtilesV3 } from "./lib/pmtiles_v3_writer.mjs";
 import { THEMES } from "./lib/themes.mjs";
@@ -521,6 +521,30 @@ async function processCity(theme, s3, accountId, cfToken, styleBuf, slug, tileCo
 
   const sampleTile = z14Tiles[Math.floor(z14Tiles.length / 2)];
   const ver = await verifyPmtilesV3(tmpOut, { z: 14, x: sampleTile.x, y: sampleTile.y });
+
+  // CRITICAL: Snapshot existing live R2 PMTiles before any destructive in-place overwrite
+  const backupDay = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const backupKey = `backups/pmtiles/${backupDay}/${slug}-${theme.suffix}.pmtiles`;
+  let backupExists = false;
+  try {
+    await s3.send(new HeadObjectCommand({ Bucket: "globe", Key: backupKey }));
+    backupExists = true;
+  } catch {}
+  if (!backupExists) {
+    try {
+      await s3.send(new CopyObjectCommand({
+        Bucket: "globe",
+        CopySource: `globe/${pmKey}`,
+        Key: backupKey,
+      }));
+      console.log(`  [BACKUP OK] ${pmKey} -> globe/${backupKey}`);
+    } catch (bErr) {
+      if (bErr?.$metadata?.httpStatusCode !== 404 && bErr?.name !== "NoSuchKey") {
+        throw new Error(`Pre-patch backup failed for ${pmKey} (${bErr.message}) — aborting destructive upload`);
+      }
+    }
+  }
+
   const outBody = fs.readFileSync(tmpOut);
   await s3.send(
     new PutObjectCommand({
