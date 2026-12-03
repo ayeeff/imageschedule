@@ -2,7 +2,7 @@
  * freetodo/scripts/run_daily_suburb.mjs
  *
  * Free-tier daily Workers AI (@cf/black-forest-labs/flux-2-klein-4b) runner.
- * Capped at SUBURBS_PER_RUN suburbs x 5 styles using the lower-tier Klein 4B model (default 1, set 10 for 50 tiles/day):
+ * Capped at SUBURBS_PER_RUN suburbs x 5 styles using the lower-tier Klein 4B model (default 1, set 13 for 65 tiles/day):
  *   1. Picks the next unchecked `- [ ] Suburb (lat, lon)` from freetodo/imgtodo.md.
  *   2. Fetches 1024x1024 satellite reference + ground-truth OSM water mask from R2.
  *   3. Renders all 5 styles (isometric, studioghibli, cyberpunk, sinosphere, rainforest).
