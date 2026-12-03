@@ -1,8 +1,8 @@
-name: Daily Free-Tier Suburb Render (1 Suburb x 5 Styles)
+name: Daily Free-Tier Suburb Render (10 Suburb x 5 Styles)
 
 on:
   schedule:
-    # Runs once daily at 02:15 UTC (strictly 5 tiles/day = ~7,955 Neurons < 10,000 free daily allowance)
+    # Runs once daily at 02:15 UTC (10 suburbs x 5 styles = 50 tiles/day; FLUX.2 Klein 4B lower-tier model)
     - cron: "15 2 * * *"
   workflow_dispatch: {}
 
@@ -31,6 +31,7 @@ jobs:
           R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           CF_AI_MODEL: "@cf/black-forest-labs/flux-2-klein-4b"
+          SUBURBS_PER_RUN: "10"
         run: node freetodo/scripts/run_daily_suburb.mjs
       - name: Commit updated freetodo/imgtodo.md with repo storage links and rendered suburb JPGs
         run: |

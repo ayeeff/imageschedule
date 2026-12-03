@@ -2,7 +2,7 @@
  * freetodo/scripts/run_daily_suburb.mjs
  *
  * Free-tier daily Workers AI (@cf/black-forest-labs/flux-2-klein-4b) runner.
- * Strictly capped at 1 suburb x 5 styles = 5 tiles/day using the lower-tier Klein 4B model:
+ * Capped at SUBURBS_PER_RUN suburbs x 5 styles using the lower-tier Klein 4B model (default 1, set 10 for 50 tiles/day):
  *   1. Picks the next unchecked `- [ ] Suburb (lat, lon)` from freetodo/imgtodo.md.
  *   2. Fetches 1024x1024 satellite reference + ground-truth OSM water mask from R2.
  *   3. Renders all 5 styles (isometric, studioghibli, cyberpunk, sinosphere, rainforest).
@@ -26,6 +26,7 @@ const TODO_PATH = path.join(FREETODO_DIR, "imgtodo.md");
 const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-4b";
 const STYLES = ["isometric", "studioghibli", "cyberpunk", "sinosphere", "rainforest"];
 const DRY_RUN = process.argv.includes("--dry-run");
+const SUBURBS_PER_RUN = Math.max(1, parseInt(process.env.SUBURBS_PER_RUN || "1", 10) || 1);
 const WATER_PROMPT_SUFFIX = " CRITICAL: Preserve all open ocean, bay, harbor, lake, and river water areas strictly as calm empty stylized water matching the palette — NEVER draw buildings, skyscrapers, or city blocks on water.";
 
 function slugify(s) {
@@ -100,7 +101,7 @@ async function callFluxAi(accountId, token, theme, citySlug, suburbName, refBuf,
   }
 }
 
-async function main() {
+async function renderOneSuburb() {
   const mdText = fs.readFileSync(TODO_PATH, "utf8");
   const target = parseNextSuburb(mdText);
   if (!target) {
@@ -109,7 +110,7 @@ async function main() {
   }
 
   const { x: x14, y: y14 } = lngLatToTile(target.lon, target.lat, 14);
-  console.log(`=== Free-Tier Daily Suburb Runner (1 suburb x 5 styles = 5 tiles <= 7,955 Neurons) ===`);
+  console.log(`=== Free-Tier Daily Suburb Runner (${SUBURBS_PER_RUN} suburb(s) x 5 styles = ${SUBURBS_PER_RUN * 5} tiles) ===`);
   console.log(`Next target: [${target.city}] ${target.name} (${target.lat}, ${target.lon}) -> z14/${x14}/${y14}`);
   if (DRY_RUN) {
     console.log("[DRY RUN] Stopping before API/R2 calls.");
@@ -181,6 +182,12 @@ async function main() {
   const ghRepo = process.env.GITHUB_REPOSITORY || "ayeeff/imageschedule";
   const res = regenerateFile(TODO_PATH, path.join(FREETODO_DIR, "renders"), `https://github.com/${ghRepo}/blob/main/freetodo/renders`);
   console.log(`\n[DONE] "${target.name}" (${target.city}) rendered; imgtodo.md status: ${res.complete}/${res.suburbs} suburbs complete`);
+}
+
+async function main() {
+  for (let i = 0; i < SUBURBS_PER_RUN; i++) {
+    await renderOneSuburb();
+  }
 }
 
 main().catch((err) => {
