@@ -6,15 +6,15 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 
 <!-- STATUS:START -->
-**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 10/386 suburbs complete
+**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 11/386 suburbs complete
 
 | Layer | Done | Remaining |
 |---|---|---|
-| isometric | 11 | 375 |
-| studioghibli | 11 | 375 |
-| cyberpunk | 11 | 375 |
-| sinosphere | 11 | 375 |
-| rainforest | 10 | 376 |
+| isometric | 12 | 374 |
+| studioghibli | 12 | 374 |
+| cyberpunk | 12 | 374 |
+| sinosphere | 12 | 374 |
+| rainforest | 11 | 375 |
 <!-- STATUS:END -->
 
 ---
@@ -30,7 +30,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 - **dubai**
   - [ ] Palm Jumeirah & Atlantis (`25.1124, 55.1390`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/palm-jumeirah-atlantis-z14-10701-7010-sinosphere.jpg) · ⬜ rainforest
   - [x] Dubai Marina & JBR (`25.0805, 55.1403`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/dubai-marina-jbr-z14-10701-7012-rainforest.jpg)
-  - [ ] Expo City Dubai (`24.9609, 55.1508`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [x] Expo City Dubai (`24.9609, 55.1508`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/expo-city-dubai-z14-10701-7018-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/expo-city-dubai-z14-10701-7018-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/expo-city-dubai-z14-10701-7018-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/expo-city-dubai-z14-10701-7018-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/dubai/expo-city-dubai-z14-10701-7018-rainforest.jpg)
   - [ ] Global Village & Arabian Ranches (`25.0694, 55.3053`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **riyadh**
   - [ ] Diriyah / At-Turaif Historic District (`24.7341, 46.5750`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
