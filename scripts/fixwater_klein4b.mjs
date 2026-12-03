@@ -8,10 +8,12 @@ if (!ACCOUNT_ID || !API_TOKEN) {
 }
 
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
-const JOBS_PATH = path.resolve("fixwater_hk/jobs.json");
-const OUT_ROOT = path.resolve("fixwater_hk/out");
+const JOBS_PATH = path.resolve(process.env.JOBS_PATH || "fixwater_hk/jobs.json");
+const OUT_ROOT = path.resolve(process.env.OUT_ROOT || "fixwater_hk/out");
 
 const STYLE_PROMPTS = {
+  isometric:
+    "Transform input_image_0 (aerial satellite map tile) into the exact Isometric / SimCity 3D pixel-art style of input_image_1: crisp dark outlines, sunlit pixel-art building blocks, clean street grids, compact towers and houses matching the satellite layout, calm sandy-beige roads, green parks, and calm uniform teal-blue open water. Strictly 1:1 square full-bleed map tile, no sky, no horizon, no text.",
   studioghibli:
     "Transform input_image_0 (aerial satellite map tile) into the exact hand-drawn Studio Ghibli pixel-art and cel-shaded architectural style of input_image_1: dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), mossy meadow-green and mint-teal rooftops, occasional terracotta roofs (#cc6b47), calm sandy-beige roads (#d6b68b), and calm uniform mint-teal water (#4db3a2).",
   cyberpunk:
