@@ -30,6 +30,7 @@ jobs:
           R2_DATALAKE_ACCESS_KEY_ID: ${{ secrets.R2_DATALAKE_ACCESS_KEY_ID }}
           R2_DATALAKE_SECRET_ACCESS_KEY: ${{ secrets.R2_DATALAKE_SECRET_ACCESS_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          CF_AI_MODEL: "@cf/black-forest-labs/flux-2-klein-4b"
         run: node freetodo/scripts/run_daily_suburb.mjs
       - name: Commit updated freetodo/imgtodo.md with repo storage links and rendered suburb JPGs
         run: |

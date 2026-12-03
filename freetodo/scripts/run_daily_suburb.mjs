@@ -1,8 +1,8 @@
 /**
  * freetodo/scripts/run_daily_suburb.mjs
  *
- * Free-tier daily Workers AI (@cf/black-forest-labs/flux-2-klein-9b) runner.
- * Strictly capped at 1 suburb x 5 styles = 5 tiles/day (~7,955 Neurons < 10,000 free cap):
+ * Free-tier daily Workers AI (@cf/black-forest-labs/flux-2-klein-4b) runner.
+ * Strictly capped at 1 suburb x 5 styles = 5 tiles/day using the lower-tier Klein 4B model:
  *   1. Picks the next unchecked `- [ ] Suburb (lat, lon)` from freetodo/imgtodo.md.
  *   2. Fetches 1024x1024 satellite reference + ground-truth OSM water mask from R2.
  *   3. Renders all 5 styles (isometric, studioghibli, cyberpunk, sinosphere, rainforest).
@@ -23,7 +23,7 @@ import { regenerateFile } from "./imgtodo_status.mjs";
 const FREETODO_DIR = path.resolve(import.meta.dirname, "..");
 const REPO_ROOT = path.resolve(FREETODO_DIR, "..");
 const TODO_PATH = path.join(FREETODO_DIR, "imgtodo.md");
-const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-9b";
+const MODEL = process.env.CF_AI_MODEL || "@cf/black-forest-labs/flux-2-klein-4b";
 const STYLES = ["isometric", "studioghibli", "cyberpunk", "sinosphere", "rainforest"];
 const DRY_RUN = process.argv.includes("--dry-run");
 const WATER_PROMPT_SUFFIX = " CRITICAL: Preserve all open ocean, bay, harbor, lake, and river water areas strictly as calm empty stylized water matching the palette — NEVER draw buildings, skyscrapers, or city blocks on water.";
