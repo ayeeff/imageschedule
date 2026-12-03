@@ -1,0 +1,104 @@
+import fs from "fs";
+import path from "path";
+
+const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+if (!ACCOUNT_ID || !API_TOKEN) {
+  throw new Error("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN");
+}
+
+const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
+const JOBS_PATH = path.resolve("fixwater_hk/jobs.json");
+const OUT_ROOT = path.resolve("fixwater_hk/out");
+
+const STYLE_PROMPTS = {
+  studioghibli:
+    "Transform input_image_0 (aerial satellite map tile) into the exact hand-drawn Studio Ghibli pixel-art and cel-shaded architectural style of input_image_1: dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), mossy meadow-green and mint-teal rooftops, occasional terracotta roofs (#cc6b47), calm sandy-beige roads (#d6b68b), and calm uniform mint-teal water (#4db3a2).",
+  cyberpunk:
+    "Transform input_image_0 (aerial satellite map tile) into the exact Cyberpunk Night City 3D pixel-art style of input_image_1 under even, glare-free overcast twilight: slate-blue and gunmetal megabuildings (#3b4c5e, #54687a), crisp dark outlines (#18212b), vibrant neon cyan (#00e5ff), hot magenta (#ff3385) and warm amber (#ffaa2b) signs and lit windows, dark asphalt roads (#2f3844), and calm deep steel-teal open water (#2b5769). NO sun glare, NO bloom.",
+  sinosphere:
+    "Transform input_image_0 (aerial satellite map tile) into the exact East Asian Sinosphere 3D pixel-art style of input_image_1 in bright warm golden-hour sunlight: sweeping upturned dark-slate tiled eaves, lapis-teal and imperial-gold glazed pagoda roofs, sunlit cedar timber shopfronts, vermilion columns, warm amber and crimson lanterns, coastal pines, pink sakura trees, and clear jade-teal open water (#327e7c).",
+  rainforest:
+    "Transform input_image_0 (aerial satellite map tile) into the exact overgrown rainforest solarpunk anime 3D pixel-art style of input_image_1: warm cedar and teak timber buildings, terracotta gabled roofs, lush cascading emerald vines, dense tropical canopy with coral-red blossoms, warm stone alleys, and calm uniform turquoise-jade open water.",
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function callFlux4b(prompt, satBuf, satName, styleBuf, styleName) {
+  const form = new FormData();
+  form.append("prompt", prompt);
+  form.append("input_image_0", new Blob([satBuf], { type: "image/jpeg" }), satName);
+  form.append("input_image_1", new Blob([styleBuf], { type: "image/jpeg" }), styleName);
+  form.append("width", "1024");
+  form.append("height", "1024");
+
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const res = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/run/${MODEL}`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${API_TOKEN}` },
+        body: form,
+      }
+    );
+    if (res.ok) {
+      const ct = res.headers.get("content-type") || "";
+      if (ct.includes("application/json")) {
+        const j = await res.json();
+        if (!j?.result?.image) throw new Error("No image in CF AI JSON");
+        return Buffer.from(j.result.image, "base64");
+      }
+      return Buffer.from(await res.arrayBuffer());
+    }
+    const text = await res.text();
+    const isTransient = res.status === 429 || res.status === 408 || text.includes("3040") || text.includes("3046");
+    if (isTransient && attempt < 6) {
+      await sleep(2500 * attempt);
+      continue;
+    }
+    throw new Error(`CF AI HTTP ${res.status}: ${text.slice(0, 250)}`);
+  }
+}
+
+const jobs = JSON.parse(fs.readFileSync(JOBS_PATH, "utf8"));
+const refCache = new Map();
+
+let done = 0;
+let failed = 0;
+let idx = 0;
+const CONCURRENCY = 4;
+
+async function worker() {
+  while (idx < jobs.length) {
+    const job = jobs[idx++];
+    const outDir = path.join(OUT_ROOT, `hongkong-${job.style}`);
+    fs.mkdirSync(outDir, { recursive: true });
+    const outPath = path.join(outDir, job.saveAs);
+
+    if (!refCache.has(job.ref)) {
+      refCache.set(job.ref, fs.readFileSync(path.resolve(job.ref)));
+    }
+    const styleBuf = refCache.get(job.ref);
+    const satBuf = fs.readFileSync(path.resolve("fixwater_hk", job.satFile));
+
+    const bridgeRule =
+      job.bridges === "yes"
+        ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
+        : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
+    const prompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+
+    try {
+      const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
+      fs.writeFileSync(outPath, outBuf);
+      done++;
+      console.log(`[${done}/${jobs.length}] ${job.saveAs} (${outBuf.length} bytes)`);
+    } catch (err) {
+      failed++;
+      console.error(`[FAIL] ${job.saveAs}: ${err.message}`);
+    }
+  }
+}
+
+await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+console.log(JSON.stringify({ model: MODEL, total: jobs.length, done, failed }, null, 2));
+if (failed > 0) process.exit(1);

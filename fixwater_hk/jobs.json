@@ -1,0 +1,281 @@
+[
+  {
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "hongkong-z14-13381-7148-satellite-ref.jpg",
+    "tileId": "z14/13381/7148",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7148-studioghibli.jpg"
+  },
+  {
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "hongkong-z14-13382-7150-satellite-ref.jpg",
+    "tileId": "z14/13382/7150",
+    "waterPct": "~88.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13382-7150-studioghibli.jpg"
+  },
+  {
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "hongkong-z14-13383-7148-satellite-ref.jpg",
+    "tileId": "z14/13383/7148",
+    "waterPct": "~84.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7148-studioghibli.jpg"
+  },
+  {
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "hongkong-z14-13384-7149-satellite-ref.jpg",
+    "tileId": "z14/13384/7149",
+    "waterPct": "~92.6%",
+    "bridges": "no",
+    "saveAs": "hongkong-z14-13384-7149-studioghibli.jpg"
+  },
+  {
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "hongkong-z14-13385-7149-satellite-ref.jpg",
+    "tileId": "z14/13385/7149",
+    "waterPct": "~73.6%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13385-7149-studioghibli.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13381-7148-satellite-ref.jpg",
+    "tileId": "z14/13381/7148",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7148-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13381-7150-satellite-ref.jpg",
+    "tileId": "z14/13381/7150",
+    "waterPct": "~78.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7150-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13382-7150-satellite-ref.jpg",
+    "tileId": "z14/13382/7150",
+    "waterPct": "~88.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13382-7150-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13383-7147-satellite-ref.jpg",
+    "tileId": "z14/13383/7147",
+    "waterPct": "~40.7%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7147-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13383-7148-satellite-ref.jpg",
+    "tileId": "z14/13383/7148",
+    "waterPct": "~84.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7148-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13384-7147-satellite-ref.jpg",
+    "tileId": "z14/13384/7147",
+    "waterPct": "~16.1%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13384-7147-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13384-7149-satellite-ref.jpg",
+    "tileId": "z14/13384/7149",
+    "waterPct": "~92.6%",
+    "bridges": "no",
+    "saveAs": "hongkong-z14-13384-7149-cyberpunk.jpg"
+  },
+  {
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hongkong-z14-13385-7149-satellite-ref.jpg",
+    "tileId": "z14/13385/7149",
+    "waterPct": "~73.6%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13385-7149-cyberpunk.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13381-7148-satellite-ref.jpg",
+    "tileId": "z14/13381/7148",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7148-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13381-7150-satellite-ref.jpg",
+    "tileId": "z14/13381/7150",
+    "waterPct": "~78.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7150-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13382-7150-satellite-ref.jpg",
+    "tileId": "z14/13382/7150",
+    "waterPct": "~88.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13382-7150-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13383-7147-satellite-ref.jpg",
+    "tileId": "z14/13383/7147",
+    "waterPct": "~40.7%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7147-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13383-7148-satellite-ref.jpg",
+    "tileId": "z14/13383/7148",
+    "waterPct": "~84.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7148-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13384-7148-satellite-ref.jpg",
+    "tileId": "z14/13384/7148",
+    "waterPct": "~28.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13384-7148-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13384-7149-satellite-ref.jpg",
+    "tileId": "z14/13384/7149",
+    "waterPct": "~92.6%",
+    "bridges": "no",
+    "saveAs": "hongkong-z14-13384-7149-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13385-7149-satellite-ref.jpg",
+    "tileId": "z14/13385/7149",
+    "waterPct": "~73.6%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13385-7149-sinosphere.jpg"
+  },
+  {
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hongkong-z14-13386-7149-satellite-ref.jpg",
+    "tileId": "z14/13386/7149",
+    "waterPct": "~52%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7149-sinosphere.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13381-7148-satellite-ref.jpg",
+    "tileId": "z14/13381/7148",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7148-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13381-7150-satellite-ref.jpg",
+    "tileId": "z14/13381/7150",
+    "waterPct": "~78.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13381-7150-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13382-7150-satellite-ref.jpg",
+    "tileId": "z14/13382/7150",
+    "waterPct": "~88.4%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13382-7150-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13383-7147-satellite-ref.jpg",
+    "tileId": "z14/13383/7147",
+    "waterPct": "~40.7%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7147-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13383-7148-satellite-ref.jpg",
+    "tileId": "z14/13383/7148",
+    "waterPct": "~84.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13383-7148-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13384-7149-satellite-ref.jpg",
+    "tileId": "z14/13384/7149",
+    "waterPct": "~92.6%",
+    "bridges": "no",
+    "saveAs": "hongkong-z14-13384-7149-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13385-7148-satellite-ref.jpg",
+    "tileId": "z14/13385/7148",
+    "waterPct": "~31.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13385-7148-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13385-7149-satellite-ref.jpg",
+    "tileId": "z14/13385/7149",
+    "waterPct": "~73.6%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13385-7149-rainforest.jpg"
+  },
+  {
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hongkong-z14-13386-7149-satellite-ref.jpg",
+    "tileId": "z14/13386/7149",
+    "waterPct": "~52%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7149-rainforest.jpg"
+  }
+]
