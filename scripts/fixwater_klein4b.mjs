@@ -10,6 +10,7 @@ if (!ACCOUNT_ID || !API_TOKEN) {
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const JOBS_PATH = path.resolve(process.env.JOBS_PATH || "fixwater_hk/jobs.json");
 const OUT_ROOT = path.resolve(process.env.OUT_ROOT || "fixwater_hk/out");
+const SAT_ROOT = process.env.SAT_ROOT || "fixwater_hk";
 
 const STYLE_PROMPTS = {
   isometric:
@@ -73,7 +74,7 @@ const CONCURRENCY = 4;
 async function worker() {
   while (idx < jobs.length) {
     const job = jobs[idx++];
-    const outDir = path.join(OUT_ROOT, `hongkong-${job.style}`);
+    const outDir = path.join(OUT_ROOT, `${job.city || "hongkong"}-${job.style}`);
     fs.mkdirSync(outDir, { recursive: true });
     const outPath = path.join(outDir, job.saveAs);
 
@@ -81,7 +82,7 @@ async function worker() {
       refCache.set(job.ref, fs.readFileSync(path.resolve(job.ref)));
     }
     const styleBuf = refCache.get(job.ref);
-    const satBuf = fs.readFileSync(path.resolve("fixwater_hk", job.satFile));
+    const satBuf = fs.readFileSync(path.resolve(SAT_ROOT, job.satFile));
 
     const bridgeRule =
       job.bridges === "yes"

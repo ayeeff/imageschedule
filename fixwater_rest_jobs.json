@@ -1,0 +1,4583 @@
+[
+  {
+    "city": "abidjan",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "abidjan-z14-8008-7950-satellite-ref.jpg",
+    "waterPct": "~77.6%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7950-isometric.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "abidjan-z14-8008-7951-satellite-ref.jpg",
+    "waterPct": "~78.9%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7951-isometric.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "abidjan-z14-8010-7949-satellite-ref.jpg",
+    "waterPct": "~36.9%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8010-7949-isometric.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "abidjan-z14-8011-7949-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8011-7949-isometric.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "abidjan-z14-8008-7950-satellite-ref.jpg",
+    "waterPct": "~77.6%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7950-studioghibli.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "abidjan-z14-8008-7951-satellite-ref.jpg",
+    "waterPct": "~78.9%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7951-studioghibli.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "abidjan-z14-8010-7949-satellite-ref.jpg",
+    "waterPct": "~36.9%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8010-7949-studioghibli.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "abidjan-z14-8011-7949-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8011-7949-studioghibli.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "abidjan-z14-8008-7950-satellite-ref.jpg",
+    "waterPct": "~77.6%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7950-cyberpunk.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "abidjan-z14-8008-7951-satellite-ref.jpg",
+    "waterPct": "~78.9%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7951-cyberpunk.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "abidjan-z14-8010-7949-satellite-ref.jpg",
+    "waterPct": "~36.9%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8010-7949-cyberpunk.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "abidjan-z14-8011-7949-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8011-7949-cyberpunk.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "abidjan-z14-8008-7950-satellite-ref.jpg",
+    "waterPct": "~77.6%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7950-sinosphere.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "abidjan-z14-8008-7951-satellite-ref.jpg",
+    "waterPct": "~78.9%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7951-sinosphere.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "abidjan-z14-8010-7949-satellite-ref.jpg",
+    "waterPct": "~36.9%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8010-7949-sinosphere.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "abidjan-z14-8011-7949-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8011-7949-sinosphere.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "abidjan-z14-8008-7950-satellite-ref.jpg",
+    "waterPct": "~77.6%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7950-rainforest.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "abidjan-z14-8008-7951-satellite-ref.jpg",
+    "waterPct": "~78.9%",
+    "bridges": "no",
+    "saveAs": "abidjan-z14-8008-7951-rainforest.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "abidjan-z14-8010-7949-satellite-ref.jpg",
+    "waterPct": "~36.9%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8010-7949-rainforest.jpg"
+  },
+  {
+    "city": "abidjan",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "abidjan-z14-8011-7949-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "abidjan-z14-8011-7949-rainforest.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "alexandria-z14-9552-6698-satellite-ref.jpg",
+    "waterPct": "~25.6%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6698-isometric.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "alexandria-z14-9552-6699-satellite-ref.jpg",
+    "waterPct": "~83.3%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6699-isometric.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "alexandria-z14-9553-6698-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9553-6698-isometric.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "alexandria-z14-9555-6696-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9555-6696-isometric.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "alexandria-z14-9552-6699-satellite-ref.jpg",
+    "waterPct": "~83.3%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6699-studioghibli.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "alexandria-z14-9553-6698-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9553-6698-studioghibli.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "alexandria-z14-9552-6699-satellite-ref.jpg",
+    "waterPct": "~83.3%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6699-cyberpunk.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "alexandria-z14-9553-6698-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9553-6698-cyberpunk.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "alexandria-z14-9552-6699-satellite-ref.jpg",
+    "waterPct": "~83.3%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6699-sinosphere.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "alexandria-z14-9553-6698-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9553-6698-sinosphere.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "alexandria-z14-9555-6696-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9555-6696-sinosphere.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "alexandria-z14-9552-6698-satellite-ref.jpg",
+    "waterPct": "~25.6%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6698-rainforest.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "alexandria-z14-9552-6699-satellite-ref.jpg",
+    "waterPct": "~83.3%",
+    "bridges": "no",
+    "saveAs": "alexandria-z14-9552-6699-rainforest.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "alexandria-z14-9553-6698-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9553-6698-rainforest.jpg"
+  },
+  {
+    "city": "alexandria",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "alexandria-z14-9555-6696-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "alexandria-z14-9555-6696-rainforest.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "barcelona-z14-8290-6121-satellite-ref.jpg",
+    "waterPct": "~28.1%",
+    "bridges": "no",
+    "saveAs": "barcelona-z14-8290-6121-isometric.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "barcelona-z14-8291-6120-satellite-ref.jpg",
+    "waterPct": "~53.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6120-isometric.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "barcelona-z14-8291-6121-satellite-ref.jpg",
+    "waterPct": "~94.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6121-isometric.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "barcelona-z14-8292-6119-satellite-ref.jpg",
+    "waterPct": "~82%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8292-6119-isometric.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "barcelona-z14-8291-6121-satellite-ref.jpg",
+    "waterPct": "~94.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6121-studioghibli.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "barcelona-z14-8292-6119-satellite-ref.jpg",
+    "waterPct": "~82%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8292-6119-studioghibli.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "barcelona-z14-8291-6121-satellite-ref.jpg",
+    "waterPct": "~94.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6121-cyberpunk.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "barcelona-z14-8292-6119-satellite-ref.jpg",
+    "waterPct": "~82%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8292-6119-cyberpunk.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "barcelona-z14-8291-6121-satellite-ref.jpg",
+    "waterPct": "~94.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6121-sinosphere.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "barcelona-z14-8292-6119-satellite-ref.jpg",
+    "waterPct": "~82%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8292-6119-sinosphere.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "barcelona-z14-8291-6121-satellite-ref.jpg",
+    "waterPct": "~94.7%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8291-6121-rainforest.jpg"
+  },
+  {
+    "city": "barcelona",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "barcelona-z14-8292-6119-satellite-ref.jpg",
+    "waterPct": "~82%",
+    "bridges": "yes",
+    "saveAs": "barcelona-z14-8292-6119-rainforest.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "boston-z14-4959-6060-satellite-ref.jpg",
+    "waterPct": "~61.2%",
+    "bridges": "yes",
+    "saveAs": "boston-z14-4959-6060-isometric.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "boston-z14-4959-6062-satellite-ref.jpg",
+    "waterPct": "~92%",
+    "bridges": "no",
+    "saveAs": "boston-z14-4959-6062-isometric.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "boston-z14-4959-6062-satellite-ref.jpg",
+    "waterPct": "~92%",
+    "bridges": "no",
+    "saveAs": "boston-z14-4959-6062-studioghibli.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "boston-z14-4959-6060-satellite-ref.jpg",
+    "waterPct": "~61.2%",
+    "bridges": "yes",
+    "saveAs": "boston-z14-4959-6060-cyberpunk.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "boston-z14-4959-6062-satellite-ref.jpg",
+    "waterPct": "~92%",
+    "bridges": "no",
+    "saveAs": "boston-z14-4959-6062-cyberpunk.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "boston-z14-4959-6060-satellite-ref.jpg",
+    "waterPct": "~61.2%",
+    "bridges": "yes",
+    "saveAs": "boston-z14-4959-6060-sinosphere.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "boston-z14-4959-6062-satellite-ref.jpg",
+    "waterPct": "~92%",
+    "bridges": "no",
+    "saveAs": "boston-z14-4959-6062-sinosphere.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "boston-z14-4958-6059-satellite-ref.jpg",
+    "waterPct": "~31.4%",
+    "bridges": "yes",
+    "saveAs": "boston-z14-4958-6059-rainforest.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "boston-z14-4959-6060-satellite-ref.jpg",
+    "waterPct": "~61.2%",
+    "bridges": "yes",
+    "saveAs": "boston-z14-4959-6060-rainforest.jpg"
+  },
+  {
+    "city": "boston",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "boston-z14-4959-6062-satellite-ref.jpg",
+    "waterPct": "~92%",
+    "bridges": "no",
+    "saveAs": "boston-z14-4959-6062-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5533-9869-satellite-ref.jpg",
+    "waterPct": "~72.8%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5533-9869-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5535-9870-satellite-ref.jpg",
+    "waterPct": "~80.6%",
+    "bridges": "yes",
+    "saveAs": "buenosaires-z14-5535-9870-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5535-9871-satellite-ref.jpg",
+    "waterPct": "~19%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5535-9871-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5536-9872-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5536-9872-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9873-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9873-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9874-satellite-ref.jpg",
+    "waterPct": "~66.5%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9874-isometric.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "buenosaires-z14-5533-9869-satellite-ref.jpg",
+    "waterPct": "~72.8%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5533-9869-studioghibli.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9873-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9873-studioghibli.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "buenosaires-z14-5533-9869-satellite-ref.jpg",
+    "waterPct": "~72.8%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5533-9869-cyberpunk.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9873-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9873-cyberpunk.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "buenosaires-z14-5533-9869-satellite-ref.jpg",
+    "waterPct": "~72.8%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5533-9869-sinosphere.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "buenosaires-z14-5535-9870-satellite-ref.jpg",
+    "waterPct": "~80.6%",
+    "bridges": "yes",
+    "saveAs": "buenosaires-z14-5535-9870-sinosphere.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9873-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9873-sinosphere.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9874-satellite-ref.jpg",
+    "waterPct": "~66.5%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9874-sinosphere.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5533-9869-satellite-ref.jpg",
+    "waterPct": "~72.8%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5533-9869-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5534-9870-satellite-ref.jpg",
+    "waterPct": "~40.8%",
+    "bridges": "yes",
+    "saveAs": "buenosaires-z14-5534-9870-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5535-9870-satellite-ref.jpg",
+    "waterPct": "~80.6%",
+    "bridges": "yes",
+    "saveAs": "buenosaires-z14-5535-9870-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5536-9872-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5536-9872-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9873-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9873-rainforest.jpg"
+  },
+  {
+    "city": "buenosaires",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "buenosaires-z14-5537-9874-satellite-ref.jpg",
+    "waterPct": "~66.5%",
+    "bridges": "no",
+    "saveAs": "buenosaires-z14-5537-9874-rainforest.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "chennai-z14-11846-7590-satellite-ref.jpg",
+    "waterPct": "~50.7%",
+    "bridges": "yes",
+    "saveAs": "chennai-z14-11846-7590-isometric.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "chennai-z14-11846-7591-satellite-ref.jpg",
+    "waterPct": "~66.1%",
+    "bridges": "no",
+    "saveAs": "chennai-z14-11846-7591-isometric.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "chennai-z14-11846-7591-satellite-ref.jpg",
+    "waterPct": "~66.1%",
+    "bridges": "no",
+    "saveAs": "chennai-z14-11846-7591-cyberpunk.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "chennai-z14-11846-7590-satellite-ref.jpg",
+    "waterPct": "~50.7%",
+    "bridges": "yes",
+    "saveAs": "chennai-z14-11846-7590-sinosphere.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "chennai-z14-11846-7591-satellite-ref.jpg",
+    "waterPct": "~66.1%",
+    "bridges": "no",
+    "saveAs": "chennai-z14-11846-7591-sinosphere.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chennai-z14-11846-7590-satellite-ref.jpg",
+    "waterPct": "~50.7%",
+    "bridges": "yes",
+    "saveAs": "chennai-z14-11846-7590-rainforest.jpg"
+  },
+  {
+    "city": "chennai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chennai-z14-11846-7591-satellite-ref.jpg",
+    "waterPct": "~66.1%",
+    "bridges": "no",
+    "saveAs": "chennai-z14-11846-7591-rainforest.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "chicago-z14-4204-6087-satellite-ref.jpg",
+    "waterPct": "~87.5%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6087-isometric.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "chicago-z14-4204-6089-satellite-ref.jpg",
+    "waterPct": "~44.2%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6089-isometric.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "chicago-z14-4205-6088-satellite-ref.jpg",
+    "waterPct": "~91.1%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4205-6088-isometric.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "chicago-z14-4204-6087-satellite-ref.jpg",
+    "waterPct": "~87.5%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6087-studioghibli.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "chicago-z14-4205-6088-satellite-ref.jpg",
+    "waterPct": "~91.1%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4205-6088-studioghibli.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "chicago-z14-4204-6087-satellite-ref.jpg",
+    "waterPct": "~87.5%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6087-cyberpunk.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "chicago-z14-4205-6088-satellite-ref.jpg",
+    "waterPct": "~91.1%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4205-6088-cyberpunk.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "chicago-z14-4204-6087-satellite-ref.jpg",
+    "waterPct": "~87.5%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6087-sinosphere.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "chicago-z14-4205-6088-satellite-ref.jpg",
+    "waterPct": "~91.1%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4205-6088-sinosphere.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chicago-z14-4204-6087-satellite-ref.jpg",
+    "waterPct": "~87.5%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6087-rainforest.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chicago-z14-4204-6088-satellite-ref.jpg",
+    "waterPct": "~24%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6088-rainforest.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chicago-z14-4204-6089-satellite-ref.jpg",
+    "waterPct": "~44.2%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4204-6089-rainforest.jpg"
+  },
+  {
+    "city": "chicago",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "chicago-z14-4205-6088-satellite-ref.jpg",
+    "waterPct": "~91.1%",
+    "bridges": "yes",
+    "saveAs": "chicago-z14-4205-6088-rainforest.jpg"
+  },
+  {
+    "city": "dalian",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dalian-z14-13727-6264-satellite-ref.jpg",
+    "waterPct": "~82.4%",
+    "bridges": "no",
+    "saveAs": "dalian-z14-13727-6264-isometric.jpg"
+  },
+  {
+    "city": "dalian",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "dalian-z14-13727-6264-satellite-ref.jpg",
+    "waterPct": "~82.4%",
+    "bridges": "no",
+    "saveAs": "dalian-z14-13727-6264-cyberpunk.jpg"
+  },
+  {
+    "city": "dalian",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "dalian-z14-13727-6264-satellite-ref.jpg",
+    "waterPct": "~82.4%",
+    "bridges": "no",
+    "saveAs": "dalian-z14-13727-6264-sinosphere.jpg"
+  },
+  {
+    "city": "dalian",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dalian-z14-13727-6264-satellite-ref.jpg",
+    "waterPct": "~82.4%",
+    "bridges": "no",
+    "saveAs": "dalian-z14-13727-6264-rainforest.jpg"
+  },
+  {
+    "city": "dalian",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dalian-z14-13727-6265-satellite-ref.jpg",
+    "waterPct": "~36.2%",
+    "bridges": "yes",
+    "saveAs": "dalian-z14-13727-6265-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10537-6998-satellite-ref.jpg",
+    "waterPct": "~79.6%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-6998-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10537-6999-satellite-ref.jpg",
+    "waterPct": "~71.4%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10537-6999-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10537-7000-satellite-ref.jpg",
+    "waterPct": "~74.7%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-7000-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10538-6998-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10538-6998-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10538-7000-satellite-ref.jpg",
+    "waterPct": "~88.2%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7000-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "doha-z14-10538-7001-satellite-ref.jpg",
+    "waterPct": "~54.5%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7001-isometric.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "doha-z14-10537-6998-satellite-ref.jpg",
+    "waterPct": "~79.6%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-6998-studioghibli.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "doha-z14-10538-6998-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10538-6998-studioghibli.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "doha-z14-10538-7000-satellite-ref.jpg",
+    "waterPct": "~88.2%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7000-studioghibli.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "doha-z14-10537-6998-satellite-ref.jpg",
+    "waterPct": "~79.6%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-6998-cyberpunk.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "doha-z14-10538-6998-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10538-6998-cyberpunk.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "doha-z14-10538-7000-satellite-ref.jpg",
+    "waterPct": "~88.2%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7000-cyberpunk.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "doha-z14-10538-7001-satellite-ref.jpg",
+    "waterPct": "~54.5%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7001-cyberpunk.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10537-6998-satellite-ref.jpg",
+    "waterPct": "~79.6%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-6998-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10537-6999-satellite-ref.jpg",
+    "waterPct": "~71.4%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10537-6999-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10537-7000-satellite-ref.jpg",
+    "waterPct": "~74.7%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-7000-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10538-6998-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10538-6998-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10538-7000-satellite-ref.jpg",
+    "waterPct": "~88.2%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7000-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "doha-z14-10538-7001-satellite-ref.jpg",
+    "waterPct": "~54.5%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7001-sinosphere.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10537-6998-satellite-ref.jpg",
+    "waterPct": "~79.6%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-6998-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10537-6999-satellite-ref.jpg",
+    "waterPct": "~71.4%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10537-6999-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10537-7000-satellite-ref.jpg",
+    "waterPct": "~74.7%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-7000-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10537-7001-satellite-ref.jpg",
+    "waterPct": "~44.4%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10537-7001-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10538-6998-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "doha-z14-10538-6998-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10538-7000-satellite-ref.jpg",
+    "waterPct": "~88.2%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7000-rainforest.jpg"
+  },
+  {
+    "city": "doha",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "doha-z14-10538-7001-satellite-ref.jpg",
+    "waterPct": "~54.5%",
+    "bridges": "yes",
+    "saveAs": "doha-z14-10538-7001-rainforest.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dubai-z14-10703-7006-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10703-7006-isometric.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dubai-z14-10703-7008-satellite-ref.jpg",
+    "waterPct": "~93.4%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7008-isometric.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dubai-z14-10703-7009-satellite-ref.jpg",
+    "waterPct": "~39.7%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7009-isometric.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dubai-z14-10704-7007-satellite-ref.jpg",
+    "waterPct": "~86.5%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10704-7007-isometric.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dubai-z14-10705-7006-satellite-ref.jpg",
+    "waterPct": "~54.1%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10705-7006-isometric.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "dubai-z14-10703-7006-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10703-7006-studioghibli.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "dubai-z14-10703-7008-satellite-ref.jpg",
+    "waterPct": "~93.4%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7008-studioghibli.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "dubai-z14-10704-7007-satellite-ref.jpg",
+    "waterPct": "~86.5%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10704-7007-studioghibli.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "dubai-z14-10703-7006-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10703-7006-cyberpunk.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "dubai-z14-10703-7008-satellite-ref.jpg",
+    "waterPct": "~93.4%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7008-cyberpunk.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "dubai-z14-10704-7007-satellite-ref.jpg",
+    "waterPct": "~86.5%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10704-7007-cyberpunk.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "dubai-z14-10703-7006-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10703-7006-sinosphere.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "dubai-z14-10703-7008-satellite-ref.jpg",
+    "waterPct": "~93.4%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7008-sinosphere.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "dubai-z14-10704-7007-satellite-ref.jpg",
+    "waterPct": "~86.5%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10704-7007-sinosphere.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dubai-z14-10703-7006-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10703-7006-rainforest.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dubai-z14-10703-7008-satellite-ref.jpg",
+    "waterPct": "~93.4%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7008-rainforest.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dubai-z14-10703-7009-satellite-ref.jpg",
+    "waterPct": "~39.7%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10703-7009-rainforest.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dubai-z14-10704-7007-satellite-ref.jpg",
+    "waterPct": "~86.5%",
+    "bridges": "no",
+    "saveAs": "dubai-z14-10704-7007-rainforest.jpg"
+  },
+  {
+    "city": "dubai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dubai-z14-10705-7006-satellite-ref.jpg",
+    "waterPct": "~54.1%",
+    "bridges": "yes",
+    "saveAs": "dubai-z14-10705-7006-rainforest.jpg"
+  },
+  {
+    "city": "dublin",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "dublin-z14-7909-5312-satellite-ref.jpg",
+    "waterPct": "~47.5%",
+    "bridges": "no",
+    "saveAs": "dublin-z14-7909-5312-isometric.jpg"
+  },
+  {
+    "city": "dublin",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "dublin-z14-7909-5312-satellite-ref.jpg",
+    "waterPct": "~47.5%",
+    "bridges": "no",
+    "saveAs": "dublin-z14-7909-5312-sinosphere.jpg"
+  },
+  {
+    "city": "dublin",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "dublin-z14-7909-5312-satellite-ref.jpg",
+    "waterPct": "~47.5%",
+    "bridges": "no",
+    "saveAs": "dublin-z14-7909-5312-rainforest.jpg"
+  },
+  {
+    "city": "hangzhou",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hangzhou-z14-13659-6746-satellite-ref.jpg",
+    "waterPct": "~33.9%",
+    "bridges": "yes",
+    "saveAs": "hangzhou-z14-13659-6746-isometric.jpg"
+  },
+  {
+    "city": "hangzhou",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "hangzhou-z14-13659-6746-satellite-ref.jpg",
+    "waterPct": "~33.9%",
+    "bridges": "yes",
+    "saveAs": "hangzhou-z14-13659-6746-cyberpunk.jpg"
+  },
+  {
+    "city": "hangzhou",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "hangzhou-z14-13659-6746-satellite-ref.jpg",
+    "waterPct": "~33.9%",
+    "bridges": "yes",
+    "saveAs": "hangzhou-z14-13659-6746-sinosphere.jpg"
+  },
+  {
+    "city": "hangzhou",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "hangzhou-z14-13659-6746-satellite-ref.jpg",
+    "waterPct": "~33.9%",
+    "bridges": "yes",
+    "saveAs": "hangzhou-z14-13659-6746-rainforest.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "istanbul-z14-9508-6143-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9508-6143-isometric.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "istanbul-z14-9511-6141-satellite-ref.jpg",
+    "waterPct": "~87.6%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6141-isometric.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "istanbul-z14-9511-6142-satellite-ref.jpg",
+    "waterPct": "~87.1%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6142-isometric.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "istanbul-z14-9512-6140-satellite-ref.jpg",
+    "waterPct": "~74.9%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9512-6140-isometric.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "istanbul-z14-9512-6143-satellite-ref.jpg",
+    "waterPct": "~74.2%",
+    "bridges": "no",
+    "saveAs": "istanbul-z14-9512-6143-isometric.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "istanbul-z14-9511-6141-satellite-ref.jpg",
+    "waterPct": "~87.6%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6141-studioghibli.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "istanbul-z14-9511-6142-satellite-ref.jpg",
+    "waterPct": "~87.1%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6142-studioghibli.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "istanbul-z14-9512-6140-satellite-ref.jpg",
+    "waterPct": "~74.9%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9512-6140-studioghibli.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "istanbul-z14-9511-6141-satellite-ref.jpg",
+    "waterPct": "~87.6%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6141-cyberpunk.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "istanbul-z14-9511-6142-satellite-ref.jpg",
+    "waterPct": "~87.1%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6142-cyberpunk.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "istanbul-z14-9512-6140-satellite-ref.jpg",
+    "waterPct": "~74.9%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9512-6140-cyberpunk.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "istanbul-z14-9512-6143-satellite-ref.jpg",
+    "waterPct": "~74.2%",
+    "bridges": "no",
+    "saveAs": "istanbul-z14-9512-6143-cyberpunk.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "istanbul-z14-9511-6141-satellite-ref.jpg",
+    "waterPct": "~87.6%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6141-sinosphere.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "istanbul-z14-9511-6142-satellite-ref.jpg",
+    "waterPct": "~87.1%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6142-sinosphere.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "istanbul-z14-9512-6140-satellite-ref.jpg",
+    "waterPct": "~74.9%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9512-6140-sinosphere.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "istanbul-z14-9512-6143-satellite-ref.jpg",
+    "waterPct": "~74.2%",
+    "bridges": "no",
+    "saveAs": "istanbul-z14-9512-6143-sinosphere.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "istanbul-z14-9508-6143-satellite-ref.jpg",
+    "waterPct": "~66.8%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9508-6143-rainforest.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "istanbul-z14-9511-6141-satellite-ref.jpg",
+    "waterPct": "~87.6%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6141-rainforest.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "istanbul-z14-9511-6142-satellite-ref.jpg",
+    "waterPct": "~87.1%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9511-6142-rainforest.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "istanbul-z14-9512-6140-satellite-ref.jpg",
+    "waterPct": "~74.9%",
+    "bridges": "yes",
+    "saveAs": "istanbul-z14-9512-6140-rainforest.jpg"
+  },
+  {
+    "city": "istanbul",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "istanbul-z14-9512-6143-satellite-ref.jpg",
+    "waterPct": "~74.2%",
+    "bridges": "no",
+    "saveAs": "istanbul-z14-9512-6143-rainforest.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "jakarta-z14-13053-8470-satellite-ref.jpg",
+    "waterPct": "~92.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13053-8470-isometric.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "jakarta-z14-13055-8470-satellite-ref.jpg",
+    "waterPct": "~59.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13055-8470-isometric.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "jakarta-z14-13053-8470-satellite-ref.jpg",
+    "waterPct": "~92.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13053-8470-studioghibli.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "jakarta-z14-13055-8470-satellite-ref.jpg",
+    "waterPct": "~59.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13055-8470-studioghibli.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "jakarta-z14-13053-8470-satellite-ref.jpg",
+    "waterPct": "~92.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13053-8470-cyberpunk.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "jakarta-z14-13055-8470-satellite-ref.jpg",
+    "waterPct": "~59.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13055-8470-cyberpunk.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "jakarta-z14-13051-8470-satellite-ref.jpg",
+    "waterPct": "~35.5%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13051-8470-sinosphere.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "jakarta-z14-13052-8470-satellite-ref.jpg",
+    "waterPct": "~27.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13052-8470-sinosphere.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "jakarta-z14-13053-8470-satellite-ref.jpg",
+    "waterPct": "~92.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13053-8470-sinosphere.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "jakarta-z14-13055-8470-satellite-ref.jpg",
+    "waterPct": "~59.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13055-8470-sinosphere.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "jakarta-z14-13051-8470-satellite-ref.jpg",
+    "waterPct": "~35.5%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13051-8470-rainforest.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "jakarta-z14-13052-8470-satellite-ref.jpg",
+    "waterPct": "~27.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13052-8470-rainforest.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "jakarta-z14-13053-8470-satellite-ref.jpg",
+    "waterPct": "~92.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13053-8470-rainforest.jpg"
+  },
+  {
+    "city": "jakarta",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "jakarta-z14-13055-8470-satellite-ref.jpg",
+    "waterPct": "~59.2%",
+    "bridges": "yes",
+    "saveAs": "jakarta-z14-13055-8470-rainforest.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "kinshasa-z14-8890-8388-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8890-8388-isometric.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "kinshasa-z14-8891-8388-satellite-ref.jpg",
+    "waterPct": "~95.7%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8891-8388-isometric.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "kinshasa-z14-8890-8388-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8890-8388-studioghibli.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "kinshasa-z14-8891-8388-satellite-ref.jpg",
+    "waterPct": "~95.7%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8891-8388-studioghibli.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "kinshasa-z14-8890-8388-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8890-8388-cyberpunk.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "kinshasa-z14-8891-8388-satellite-ref.jpg",
+    "waterPct": "~95.7%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8891-8388-cyberpunk.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "kinshasa-z14-8890-8388-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8890-8388-sinosphere.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "kinshasa-z14-8891-8388-satellite-ref.jpg",
+    "waterPct": "~95.7%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8891-8388-sinosphere.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "kinshasa-z14-8890-8388-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8890-8388-rainforest.jpg"
+  },
+  {
+    "city": "kinshasa",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "kinshasa-z14-8891-8388-satellite-ref.jpg",
+    "waterPct": "~95.7%",
+    "bridges": "no",
+    "saveAs": "kinshasa-z14-8891-8388-rainforest.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "lagos-z14-8347-7892-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7892-isometric.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "lagos-z14-8347-7893-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7893-isometric.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "lagos-z14-8347-7894-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "yes",
+    "saveAs": "lagos-z14-8347-7894-isometric.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "lagos-z14-8347-7893-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7893-studioghibli.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "lagos-z14-8347-7894-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "yes",
+    "saveAs": "lagos-z14-8347-7894-studioghibli.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "lagos-z14-8347-7892-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7892-cyberpunk.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "lagos-z14-8347-7893-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7893-cyberpunk.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "lagos-z14-8347-7894-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "yes",
+    "saveAs": "lagos-z14-8347-7894-cyberpunk.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "lagos-z14-8347-7892-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7892-sinosphere.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "lagos-z14-8347-7893-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7893-sinosphere.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "lagos-z14-8347-7894-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "yes",
+    "saveAs": "lagos-z14-8347-7894-sinosphere.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "lagos-z14-8347-7892-satellite-ref.jpg",
+    "waterPct": "~35.7%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7892-rainforest.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "lagos-z14-8347-7893-satellite-ref.jpg",
+    "waterPct": "~95.3%",
+    "bridges": "no",
+    "saveAs": "lagos-z14-8347-7893-rainforest.jpg"
+  },
+  {
+    "city": "lagos",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "lagos-z14-8347-7894-satellite-ref.jpg",
+    "waterPct": "~94.1%",
+    "bridges": "yes",
+    "saveAs": "lagos-z14-8347-7894-rainforest.jpg"
+  },
+  {
+    "city": "lima",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "lima-z14-4684-8747-satellite-ref.jpg",
+    "waterPct": "~93%",
+    "bridges": "yes",
+    "saveAs": "lima-z14-4684-8747-isometric.jpg"
+  },
+  {
+    "city": "lima",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "lima-z14-4684-8747-satellite-ref.jpg",
+    "waterPct": "~93%",
+    "bridges": "yes",
+    "saveAs": "lima-z14-4684-8747-studioghibli.jpg"
+  },
+  {
+    "city": "lima",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "lima-z14-4684-8747-satellite-ref.jpg",
+    "waterPct": "~93%",
+    "bridges": "yes",
+    "saveAs": "lima-z14-4684-8747-cyberpunk.jpg"
+  },
+  {
+    "city": "lima",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "lima-z14-4684-8747-satellite-ref.jpg",
+    "waterPct": "~93%",
+    "bridges": "yes",
+    "saveAs": "lima-z14-4684-8747-sinosphere.jpg"
+  },
+  {
+    "city": "lima",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "lima-z14-4684-8747-satellite-ref.jpg",
+    "waterPct": "~93%",
+    "bridges": "yes",
+    "saveAs": "lima-z14-4684-8747-rainforest.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "melbourne-z14-14787-10055-satellite-ref.jpg",
+    "waterPct": "~81.9%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14787-10055-isometric.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "melbourne-z14-14787-10056-satellite-ref.jpg",
+    "waterPct": "~93.5%",
+    "bridges": "no",
+    "saveAs": "melbourne-z14-14787-10056-isometric.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "melbourne-z14-14788-10055-satellite-ref.jpg",
+    "waterPct": "~64.1%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14788-10055-isometric.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "melbourne-z14-14789-10056-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14789-10056-isometric.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "melbourne-z14-14787-10055-satellite-ref.jpg",
+    "waterPct": "~81.9%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14787-10055-studioghibli.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "melbourne-z14-14787-10056-satellite-ref.jpg",
+    "waterPct": "~93.5%",
+    "bridges": "no",
+    "saveAs": "melbourne-z14-14787-10056-studioghibli.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "melbourne-z14-14789-10056-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14789-10056-studioghibli.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "melbourne-z14-14787-10055-satellite-ref.jpg",
+    "waterPct": "~81.9%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14787-10055-cyberpunk.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "melbourne-z14-14787-10056-satellite-ref.jpg",
+    "waterPct": "~93.5%",
+    "bridges": "no",
+    "saveAs": "melbourne-z14-14787-10056-cyberpunk.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "melbourne-z14-14787-10055-satellite-ref.jpg",
+    "waterPct": "~81.9%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14787-10055-sinosphere.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "melbourne-z14-14787-10056-satellite-ref.jpg",
+    "waterPct": "~93.5%",
+    "bridges": "no",
+    "saveAs": "melbourne-z14-14787-10056-sinosphere.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "melbourne-z14-14788-10055-satellite-ref.jpg",
+    "waterPct": "~64.1%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14788-10055-sinosphere.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "melbourne-z14-14789-10056-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14789-10056-sinosphere.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "melbourne-z14-14787-10055-satellite-ref.jpg",
+    "waterPct": "~81.9%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14787-10055-rainforest.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "melbourne-z14-14787-10056-satellite-ref.jpg",
+    "waterPct": "~93.5%",
+    "bridges": "no",
+    "saveAs": "melbourne-z14-14787-10056-rainforest.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "melbourne-z14-14788-10055-satellite-ref.jpg",
+    "waterPct": "~64.1%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14788-10055-rainforest.jpg"
+  },
+  {
+    "city": "melbourne",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "melbourne-z14-14789-10056-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "melbourne-z14-14789-10056-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4541-6978-satellite-ref.jpg",
+    "waterPct": "~12.3%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6978-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4541-6979-satellite-ref.jpg",
+    "waterPct": "~90.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6979-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4542-6978-satellite-ref.jpg",
+    "waterPct": "~66.3%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4542-6978-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4543-6975-satellite-ref.jpg",
+    "waterPct": "~85.7%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6975-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4543-6976-satellite-ref.jpg",
+    "waterPct": "~61.6%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6976-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4543-6977-satellite-ref.jpg",
+    "waterPct": "~59.1%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6977-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4543-6978-satellite-ref.jpg",
+    "waterPct": "~77.8%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6978-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4543-6979-satellite-ref.jpg",
+    "waterPct": "~70.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6979-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4544-6975-satellite-ref.jpg",
+    "waterPct": "~48.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6975-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4544-6978-satellite-ref.jpg",
+    "waterPct": "~54.6%",
+    "bridges": "no",
+    "saveAs": "miami-z14-4544-6978-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "miami-z14-4544-6979-satellite-ref.jpg",
+    "waterPct": "~79%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6979-isometric.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "miami-z14-4541-6979-satellite-ref.jpg",
+    "waterPct": "~90.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6979-studioghibli.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "miami-z14-4543-6975-satellite-ref.jpg",
+    "waterPct": "~85.7%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6975-studioghibli.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "miami-z14-4543-6978-satellite-ref.jpg",
+    "waterPct": "~77.8%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6978-studioghibli.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4541-6979-satellite-ref.jpg",
+    "waterPct": "~90.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6979-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4542-6978-satellite-ref.jpg",
+    "waterPct": "~66.3%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4542-6978-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4543-6975-satellite-ref.jpg",
+    "waterPct": "~85.7%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6975-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4543-6978-satellite-ref.jpg",
+    "waterPct": "~77.8%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6978-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4543-6979-satellite-ref.jpg",
+    "waterPct": "~70.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6979-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4544-6976-satellite-ref.jpg",
+    "waterPct": "~38.2%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6976-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "miami-z14-4544-6979-satellite-ref.jpg",
+    "waterPct": "~79%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6979-cyberpunk.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4541-6979-satellite-ref.jpg",
+    "waterPct": "~90.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6979-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4542-6978-satellite-ref.jpg",
+    "waterPct": "~66.3%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4542-6978-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4543-6975-satellite-ref.jpg",
+    "waterPct": "~85.7%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6975-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4543-6976-satellite-ref.jpg",
+    "waterPct": "~61.6%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6976-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4543-6978-satellite-ref.jpg",
+    "waterPct": "~77.8%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6978-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4543-6979-satellite-ref.jpg",
+    "waterPct": "~70.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6979-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "miami-z14-4544-6979-satellite-ref.jpg",
+    "waterPct": "~79%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6979-sinosphere.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4541-6979-satellite-ref.jpg",
+    "waterPct": "~90.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4541-6979-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4542-6976-satellite-ref.jpg",
+    "waterPct": "~17.4%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4542-6976-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4542-6978-satellite-ref.jpg",
+    "waterPct": "~66.3%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4542-6978-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4543-6975-satellite-ref.jpg",
+    "waterPct": "~85.7%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6975-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4543-6976-satellite-ref.jpg",
+    "waterPct": "~61.6%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6976-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4543-6978-satellite-ref.jpg",
+    "waterPct": "~77.8%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6978-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4543-6979-satellite-ref.jpg",
+    "waterPct": "~70.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4543-6979-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4544-6975-satellite-ref.jpg",
+    "waterPct": "~48.9%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6975-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4544-6976-satellite-ref.jpg",
+    "waterPct": "~38.2%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6976-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4544-6977-satellite-ref.jpg",
+    "waterPct": "~40.6%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6977-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4544-6978-satellite-ref.jpg",
+    "waterPct": "~54.6%",
+    "bridges": "no",
+    "saveAs": "miami-z14-4544-6978-rainforest.jpg"
+  },
+  {
+    "city": "miami",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "miami-z14-4544-6979-satellite-ref.jpg",
+    "waterPct": "~79%",
+    "bridges": "yes",
+    "saveAs": "miami-z14-4544-6979-rainforest.jpg"
+  },
+  {
+    "city": "minneapolis",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "minneapolis-z14-3945-5897-satellite-ref.jpg",
+    "waterPct": "~50.1%",
+    "bridges": "yes",
+    "saveAs": "minneapolis-z14-3945-5897-isometric.jpg"
+  },
+  {
+    "city": "minneapolis",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "minneapolis-z14-3945-5897-satellite-ref.jpg",
+    "waterPct": "~50.1%",
+    "bridges": "yes",
+    "saveAs": "minneapolis-z14-3945-5897-sinosphere.jpg"
+  },
+  {
+    "city": "minneapolis",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "minneapolis-z14-3945-5897-satellite-ref.jpg",
+    "waterPct": "~50.1%",
+    "bridges": "yes",
+    "saveAs": "minneapolis-z14-3945-5897-rainforest.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "mumbai-z14-11505-7304-satellite-ref.jpg",
+    "waterPct": "~56%",
+    "bridges": "no",
+    "saveAs": "mumbai-z14-11505-7304-isometric.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "mumbai-z14-11505-7309-satellite-ref.jpg",
+    "waterPct": "~77.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11505-7309-isometric.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "mumbai-z14-11506-7306-satellite-ref.jpg",
+    "waterPct": "~37.5%",
+    "bridges": "no",
+    "saveAs": "mumbai-z14-11506-7306-isometric.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "mumbai-z14-11506-7307-satellite-ref.jpg",
+    "waterPct": "~21.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7307-isometric.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "mumbai-z14-11506-7309-satellite-ref.jpg",
+    "waterPct": "~74.6%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7309-isometric.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "mumbai-z14-11505-7309-satellite-ref.jpg",
+    "waterPct": "~77.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11505-7309-studioghibli.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "mumbai-z14-11506-7309-satellite-ref.jpg",
+    "waterPct": "~74.6%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7309-studioghibli.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "mumbai-z14-11505-7309-satellite-ref.jpg",
+    "waterPct": "~77.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11505-7309-cyberpunk.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "mumbai-z14-11506-7309-satellite-ref.jpg",
+    "waterPct": "~74.6%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7309-cyberpunk.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "mumbai-z14-11505-7309-satellite-ref.jpg",
+    "waterPct": "~77.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11505-7309-sinosphere.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "mumbai-z14-11506-7307-satellite-ref.jpg",
+    "waterPct": "~21.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7307-sinosphere.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "mumbai-z14-11506-7309-satellite-ref.jpg",
+    "waterPct": "~74.6%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7309-sinosphere.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "mumbai-z14-11505-7309-satellite-ref.jpg",
+    "waterPct": "~77.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11505-7309-rainforest.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "mumbai-z14-11506-7307-satellite-ref.jpg",
+    "waterPct": "~21.2%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7307-rainforest.jpg"
+  },
+  {
+    "city": "mumbai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "mumbai-z14-11506-7309-satellite-ref.jpg",
+    "waterPct": "~74.6%",
+    "bridges": "yes",
+    "saveAs": "mumbai-z14-11506-7309-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4822-6159-satellite-ref.jpg",
+    "waterPct": "~23.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4822-6159-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4823-6157-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6157-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4823-6158-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6158-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4823-6159-satellite-ref.jpg",
+    "waterPct": "~47.3%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6159-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4824-6155-satellite-ref.jpg",
+    "waterPct": "~58.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4824-6155-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "newyork-z14-4825-6154-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6154-isometric.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "newyork-z14-4823-6157-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6157-studioghibli.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4823-6157-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6157-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4823-6158-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6158-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4823-6159-satellite-ref.jpg",
+    "waterPct": "~47.3%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6159-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4824-6155-satellite-ref.jpg",
+    "waterPct": "~58.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4824-6155-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4825-6154-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6154-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "newyork-z14-4825-6159-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6159-cyberpunk.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4823-6157-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6157-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4823-6158-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6158-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4823-6159-satellite-ref.jpg",
+    "waterPct": "~47.3%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6159-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4824-6155-satellite-ref.jpg",
+    "waterPct": "~58.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4824-6155-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4825-6154-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6154-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "newyork-z14-4825-6159-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6159-sinosphere.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4823-6157-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6157-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4823-6158-satellite-ref.jpg",
+    "waterPct": "~60%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6158-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4823-6159-satellite-ref.jpg",
+    "waterPct": "~47.3%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4823-6159-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4824-6155-satellite-ref.jpg",
+    "waterPct": "~58.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4824-6155-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4825-6154-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6154-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4825-6158-satellite-ref.jpg",
+    "waterPct": "~32.4%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6158-rainforest.jpg"
+  },
+  {
+    "city": "newyork",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "newyork-z14-4825-6159-satellite-ref.jpg",
+    "waterPct": "~30.7%",
+    "bridges": "yes",
+    "saveAs": "newyork-z14-4825-6159-rainforest.jpg"
+  },
+  {
+    "city": "osaka",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "osaka-z14-14355-6509-satellite-ref.jpg",
+    "waterPct": "~29.5%",
+    "bridges": "yes",
+    "saveAs": "osaka-z14-14355-6509-cyberpunk.jpg"
+  },
+  {
+    "city": "osaka",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "osaka-z14-14355-6509-satellite-ref.jpg",
+    "waterPct": "~29.5%",
+    "bridges": "yes",
+    "saveAs": "osaka-z14-14355-6509-sinosphere.jpg"
+  },
+  {
+    "city": "osaka",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "osaka-z14-14356-6509-satellite-ref.jpg",
+    "waterPct": "~22.6%",
+    "bridges": "yes",
+    "saveAs": "osaka-z14-14356-6509-sinosphere.jpg"
+  },
+  {
+    "city": "osaka",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "osaka-z14-14355-6509-satellite-ref.jpg",
+    "waterPct": "~29.5%",
+    "bridges": "yes",
+    "saveAs": "osaka-z14-14355-6509-rainforest.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13667-6427-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13667-6427-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13667-6428-satellite-ref.jpg",
+    "waterPct": "~62.6%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13667-6428-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13667-6430-satellite-ref.jpg",
+    "waterPct": "~46.8%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13667-6430-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13668-6426-satellite-ref.jpg",
+    "waterPct": "~34.4%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13668-6426-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13668-6430-satellite-ref.jpg",
+    "waterPct": "~27.9%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13668-6430-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13669-6431-satellite-ref.jpg",
+    "waterPct": "~93.2%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13669-6431-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13670-6430-satellite-ref.jpg",
+    "waterPct": "~45.3%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13670-6430-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "qingdao-z14-13671-6430-satellite-ref.jpg",
+    "waterPct": "~29.7%",
+    "bridges": "yes",
+    "saveAs": "qingdao-z14-13671-6430-isometric.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "qingdao-z14-13667-6427-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13667-6427-studioghibli.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "qingdao-z14-13669-6431-satellite-ref.jpg",
+    "waterPct": "~93.2%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13669-6431-studioghibli.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "qingdao-z14-13667-6427-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13667-6427-cyberpunk.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "qingdao-z14-13669-6431-satellite-ref.jpg",
+    "waterPct": "~93.2%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13669-6431-cyberpunk.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "qingdao-z14-13667-6427-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13667-6427-sinosphere.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "qingdao-z14-13669-6431-satellite-ref.jpg",
+    "waterPct": "~93.2%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13669-6431-sinosphere.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "qingdao-z14-13667-6427-satellite-ref.jpg",
+    "waterPct": "~83.7%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13667-6427-rainforest.jpg"
+  },
+  {
+    "city": "qingdao",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "qingdao-z14-13669-6431-satellite-ref.jpg",
+    "waterPct": "~93.2%",
+    "bridges": "no",
+    "saveAs": "qingdao-z14-13669-6431-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6224-9260-satellite-ref.jpg",
+    "waterPct": "~39.4%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6224-9260-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9261-satellite-ref.jpg",
+    "waterPct": "~49.8%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9261-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9262-satellite-ref.jpg",
+    "waterPct": "~47.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9262-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9261-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9262-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9262-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9261-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9262-satellite-ref.jpg",
+    "waterPct": "~93.1%",
+    "bridges": "no",
+    "saveAs": "riodejaneiro-z14-6227-9262-isometric.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9261-studioghibli.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9261-studioghibli.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9262-satellite-ref.jpg",
+    "waterPct": "~93.1%",
+    "bridges": "no",
+    "saveAs": "riodejaneiro-z14-6227-9262-studioghibli.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9262-satellite-ref.jpg",
+    "waterPct": "~47.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9262-cyberpunk.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9261-cyberpunk.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9262-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9262-cyberpunk.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9261-cyberpunk.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9262-satellite-ref.jpg",
+    "waterPct": "~93.1%",
+    "bridges": "no",
+    "saveAs": "riodejaneiro-z14-6227-9262-cyberpunk.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9262-satellite-ref.jpg",
+    "waterPct": "~47.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9262-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9261-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9262-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9262-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9261-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9262-satellite-ref.jpg",
+    "waterPct": "~93.1%",
+    "bridges": "no",
+    "saveAs": "riodejaneiro-z14-6227-9262-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9263-satellite-ref.jpg",
+    "waterPct": "~53.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9263-sinosphere.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9261-satellite-ref.jpg",
+    "waterPct": "~49.8%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9261-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6225-9262-satellite-ref.jpg",
+    "waterPct": "~47.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6225-9262-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9261-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6226-9262-satellite-ref.jpg",
+    "waterPct": "~78.2%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6226-9262-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9261-satellite-ref.jpg",
+    "waterPct": "~69.6%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9261-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9262-satellite-ref.jpg",
+    "waterPct": "~93.1%",
+    "bridges": "no",
+    "saveAs": "riodejaneiro-z14-6227-9262-rainforest.jpg"
+  },
+  {
+    "city": "riodejaneiro",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "riodejaneiro-z14-6227-9263-satellite-ref.jpg",
+    "waterPct": "~53.9%",
+    "bridges": "yes",
+    "saveAs": "riodejaneiro-z14-6227-9263-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2856-6614-satellite-ref.jpg",
+    "waterPct": "~16.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2856-6614-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2856-6615-satellite-ref.jpg",
+    "waterPct": "~52.8%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6615-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2856-6616-satellite-ref.jpg",
+    "waterPct": "~50.7%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6616-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2857-6614-satellite-ref.jpg",
+    "waterPct": "~62.6%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2857-6614-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2857-6616-satellite-ref.jpg",
+    "waterPct": "~54.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2857-6616-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2858-6614-satellite-ref.jpg",
+    "waterPct": "~62%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2858-6614-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2858-6616-satellite-ref.jpg",
+    "waterPct": "~44.3%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2858-6616-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2859-6614-satellite-ref.jpg",
+    "waterPct": "~13.6%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2859-6614-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2859-6615-satellite-ref.jpg",
+    "waterPct": "~45.9%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2859-6615-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sandiego-z14-2860-6616-satellite-ref.jpg",
+    "waterPct": "~77.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2860-6616-isometric.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "sandiego-z14-2856-6614-satellite-ref.jpg",
+    "waterPct": "~16.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2856-6614-studioghibli.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sandiego-z14-2856-6612-satellite-ref.jpg",
+    "waterPct": "~20%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6612-cyberpunk.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sandiego-z14-2856-6614-satellite-ref.jpg",
+    "waterPct": "~16.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2856-6614-cyberpunk.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sandiego-z14-2858-6614-satellite-ref.jpg",
+    "waterPct": "~62%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2858-6614-cyberpunk.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sandiego-z14-2860-6616-satellite-ref.jpg",
+    "waterPct": "~77.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2860-6616-cyberpunk.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2856-6611-satellite-ref.jpg",
+    "waterPct": "~57.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6611-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2856-6614-satellite-ref.jpg",
+    "waterPct": "~16.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2856-6614-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2857-6614-satellite-ref.jpg",
+    "waterPct": "~62.6%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2857-6614-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2857-6616-satellite-ref.jpg",
+    "waterPct": "~54.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2857-6616-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2858-6614-satellite-ref.jpg",
+    "waterPct": "~62%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2858-6614-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2859-6614-satellite-ref.jpg",
+    "waterPct": "~13.6%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2859-6614-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sandiego-z14-2860-6616-satellite-ref.jpg",
+    "waterPct": "~77.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2860-6616-sinosphere.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2856-6611-satellite-ref.jpg",
+    "waterPct": "~57.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6611-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2856-6612-satellite-ref.jpg",
+    "waterPct": "~20%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6612-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2856-6614-satellite-ref.jpg",
+    "waterPct": "~16.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2856-6614-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2856-6615-satellite-ref.jpg",
+    "waterPct": "~52.8%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6615-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2856-6616-satellite-ref.jpg",
+    "waterPct": "~50.7%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2856-6616-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2857-6611-satellite-ref.jpg",
+    "waterPct": "~27.2%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2857-6611-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2857-6614-satellite-ref.jpg",
+    "waterPct": "~62.6%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2857-6614-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2857-6615-satellite-ref.jpg",
+    "waterPct": "~13.9%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2857-6615-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2857-6616-satellite-ref.jpg",
+    "waterPct": "~54.6%",
+    "bridges": "no",
+    "saveAs": "sandiego-z14-2857-6616-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2858-6614-satellite-ref.jpg",
+    "waterPct": "~62%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2858-6614-rainforest.jpg"
+  },
+  {
+    "city": "sandiego",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sandiego-z14-2860-6616-satellite-ref.jpg",
+    "waterPct": "~77.1%",
+    "bridges": "yes",
+    "saveAs": "sandiego-z14-2860-6616-rainforest.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6332-satellite-ref.jpg",
+    "waterPct": "~33.6%",
+    "bridges": "no",
+    "saveAs": "sanfrancisco-z14-2616-6332-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6333-satellite-ref.jpg",
+    "waterPct": "~36.1%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6333-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6334-satellite-ref.jpg",
+    "waterPct": "~46.7%",
+    "bridges": "no",
+    "saveAs": "sanfrancisco-z14-2616-6334-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6335-satellite-ref.jpg",
+    "waterPct": "~56%",
+    "bridges": "no",
+    "saveAs": "sanfrancisco-z14-2616-6335-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6336-satellite-ref.jpg",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6336-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sanfrancisco-z14-2617-6331-satellite-ref.jpg",
+    "waterPct": "~64.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2617-6331-isometric.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6336-satellite-ref.jpg",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6336-studioghibli.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "sanfrancisco-z14-2617-6331-satellite-ref.jpg",
+    "waterPct": "~64.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2617-6331-studioghibli.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6336-satellite-ref.jpg",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6336-cyberpunk.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sanfrancisco-z14-2617-6331-satellite-ref.jpg",
+    "waterPct": "~64.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2617-6331-cyberpunk.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6336-satellite-ref.jpg",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6336-sinosphere.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sanfrancisco-z14-2617-6331-satellite-ref.jpg",
+    "waterPct": "~64.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2617-6331-sinosphere.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6334-satellite-ref.jpg",
+    "waterPct": "~46.7%",
+    "bridges": "no",
+    "saveAs": "sanfrancisco-z14-2616-6334-rainforest.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6335-satellite-ref.jpg",
+    "waterPct": "~56%",
+    "bridges": "no",
+    "saveAs": "sanfrancisco-z14-2616-6335-rainforest.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sanfrancisco-z14-2616-6336-satellite-ref.jpg",
+    "waterPct": "~73.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2616-6336-rainforest.jpg"
+  },
+  {
+    "city": "sanfrancisco",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sanfrancisco-z14-2617-6331-satellite-ref.jpg",
+    "waterPct": "~64.4%",
+    "bridges": "yes",
+    "saveAs": "sanfrancisco-z14-2617-6331-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2621-5720-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2621-5720-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2622-5720-satellite-ref.jpg",
+    "waterPct": "~41.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2622-5720-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2622-5722-satellite-ref.jpg",
+    "waterPct": "~93.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2622-5722-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2623-5721-satellite-ref.jpg",
+    "waterPct": "~51.2%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2623-5721-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2624-5717-satellite-ref.jpg",
+    "waterPct": "~24.8%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2624-5717-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2624-5719-satellite-ref.jpg",
+    "waterPct": "~48.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5719-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "seattle-z14-2624-5720-satellite-ref.jpg",
+    "waterPct": "~22.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5720-isometric.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "seattle-z14-2622-5722-satellite-ref.jpg",
+    "waterPct": "~93.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2622-5722-studioghibli.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "seattle-z14-2622-5722-satellite-ref.jpg",
+    "waterPct": "~93.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2622-5722-cyberpunk.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "seattle-z14-2624-5719-satellite-ref.jpg",
+    "waterPct": "~48.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5719-cyberpunk.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2621-5720-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2621-5720-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2622-5722-satellite-ref.jpg",
+    "waterPct": "~93.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2622-5722-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2623-5721-satellite-ref.jpg",
+    "waterPct": "~51.2%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2623-5721-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2624-5717-satellite-ref.jpg",
+    "waterPct": "~24.8%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2624-5717-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2624-5719-satellite-ref.jpg",
+    "waterPct": "~48.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5719-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2624-5720-satellite-ref.jpg",
+    "waterPct": "~22.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5720-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "seattle-z14-2626-5722-satellite-ref.jpg",
+    "waterPct": "~34.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2626-5722-sinosphere.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2621-5720-satellite-ref.jpg",
+    "waterPct": "~77.9%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2621-5720-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2622-5722-satellite-ref.jpg",
+    "waterPct": "~93.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2622-5722-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2623-5721-satellite-ref.jpg",
+    "waterPct": "~51.2%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2623-5721-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2624-5717-satellite-ref.jpg",
+    "waterPct": "~24.8%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2624-5717-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2624-5719-satellite-ref.jpg",
+    "waterPct": "~48.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5719-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2624-5720-satellite-ref.jpg",
+    "waterPct": "~22.4%",
+    "bridges": "yes",
+    "saveAs": "seattle-z14-2624-5720-rainforest.jpg"
+  },
+  {
+    "city": "seattle",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "seattle-z14-2626-5722-satellite-ref.jpg",
+    "waterPct": "~34.9%",
+    "bridges": "no",
+    "saveAs": "seattle-z14-2626-5722-rainforest.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "shenzhen-z14-13379-7139-satellite-ref.jpg",
+    "waterPct": "~44.9%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13379-7139-isometric.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "shenzhen-z14-13380-7139-satellite-ref.jpg",
+    "waterPct": "~60.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13380-7139-isometric.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "shenzhen-z14-13381-7140-satellite-ref.jpg",
+    "waterPct": "~50.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13381-7140-isometric.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "shenzhen-z14-13381-7140-satellite-ref.jpg",
+    "waterPct": "~50.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13381-7140-studioghibli.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "shenzhen-z14-13381-7140-satellite-ref.jpg",
+    "waterPct": "~50.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13381-7140-cyberpunk.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "shenzhen-z14-13380-7139-satellite-ref.jpg",
+    "waterPct": "~60.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13380-7139-sinosphere.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "shenzhen-z14-13381-7140-satellite-ref.jpg",
+    "waterPct": "~50.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13381-7140-sinosphere.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "shenzhen-z14-13380-7139-satellite-ref.jpg",
+    "waterPct": "~60.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13380-7139-rainforest.jpg"
+  },
+  {
+    "city": "shenzhen",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "shenzhen-z14-13381-7140-satellite-ref.jpg",
+    "waterPct": "~50.8%",
+    "bridges": "yes",
+    "saveAs": "shenzhen-z14-13381-7140-rainforest.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12915-8134-satellite-ref.jpg",
+    "waterPct": "~62.5%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12915-8134-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12916-8134-satellite-ref.jpg",
+    "waterPct": "~28.7%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12916-8134-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12917-8135-satellite-ref.jpg",
+    "waterPct": "~49.9%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12917-8135-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12918-8134-satellite-ref.jpg",
+    "waterPct": "~63.6%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12918-8134-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12918-8135-satellite-ref.jpg",
+    "waterPct": "~91.6%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12918-8135-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "singapore-z14-12920-8133-satellite-ref.jpg",
+    "waterPct": "~89.9%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12920-8133-isometric.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "singapore-z14-12918-8135-satellite-ref.jpg",
+    "waterPct": "~91.6%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12918-8135-studioghibli.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "singapore-z14-12920-8133-satellite-ref.jpg",
+    "waterPct": "~89.9%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12920-8133-studioghibli.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "singapore-z14-12918-8134-satellite-ref.jpg",
+    "waterPct": "~63.6%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12918-8134-cyberpunk.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "singapore-z14-12918-8135-satellite-ref.jpg",
+    "waterPct": "~91.6%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12918-8135-cyberpunk.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "singapore-z14-12920-8133-satellite-ref.jpg",
+    "waterPct": "~89.9%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12920-8133-cyberpunk.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "singapore-z14-12915-8134-satellite-ref.jpg",
+    "waterPct": "~62.5%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12915-8134-sinosphere.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "singapore-z14-12918-8134-satellite-ref.jpg",
+    "waterPct": "~63.6%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12918-8134-sinosphere.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "singapore-z14-12918-8135-satellite-ref.jpg",
+    "waterPct": "~91.6%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12918-8135-sinosphere.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "singapore-z14-12920-8133-satellite-ref.jpg",
+    "waterPct": "~89.9%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12920-8133-sinosphere.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "singapore-z14-12915-8134-satellite-ref.jpg",
+    "waterPct": "~62.5%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12915-8134-rainforest.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "singapore-z14-12917-8135-satellite-ref.jpg",
+    "waterPct": "~49.9%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12917-8135-rainforest.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "singapore-z14-12918-8134-satellite-ref.jpg",
+    "waterPct": "~63.6%",
+    "bridges": "yes",
+    "saveAs": "singapore-z14-12918-8134-rainforest.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "singapore-z14-12918-8135-satellite-ref.jpg",
+    "waterPct": "~91.6%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12918-8135-rainforest.jpg"
+  },
+  {
+    "city": "singapore",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "singapore-z14-12920-8133-satellite-ref.jpg",
+    "waterPct": "~89.9%",
+    "bridges": "no",
+    "saveAs": "singapore-z14-12920-8133-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9011-4817-satellite-ref.jpg",
+    "waterPct": "~23.8%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9011-4817-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9015-4815-satellite-ref.jpg",
+    "waterPct": "~23.5%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4815-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9015-4819-satellite-ref.jpg",
+    "waterPct": "~34.7%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4819-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9016-4815-satellite-ref.jpg",
+    "waterPct": "~35.9%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4815-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9016-4816-satellite-ref.jpg",
+    "waterPct": "~48%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4816-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9016-4818-satellite-ref.jpg",
+    "waterPct": "~14.9%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4818-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "stockholm-z14-9016-4819-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4819-isometric.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "stockholm-z14-9016-4819-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4819-cyberpunk.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9015-4815-satellite-ref.jpg",
+    "waterPct": "~23.5%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4815-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9015-4818-satellite-ref.jpg",
+    "waterPct": "~28.7%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4818-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9015-4819-satellite-ref.jpg",
+    "waterPct": "~34.7%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4819-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9016-4816-satellite-ref.jpg",
+    "waterPct": "~48%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4816-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9016-4818-satellite-ref.jpg",
+    "waterPct": "~14.9%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4818-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "stockholm-z14-9016-4819-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4819-sinosphere.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9011-4817-satellite-ref.jpg",
+    "waterPct": "~23.8%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9011-4817-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9011-4819-satellite-ref.jpg",
+    "waterPct": "~20.4%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9011-4819-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9013-4818-satellite-ref.jpg",
+    "waterPct": "~40.4%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9013-4818-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9015-4815-satellite-ref.jpg",
+    "waterPct": "~23.5%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4815-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9015-4818-satellite-ref.jpg",
+    "waterPct": "~28.7%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4818-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9015-4819-satellite-ref.jpg",
+    "waterPct": "~34.7%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9015-4819-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9016-4816-satellite-ref.jpg",
+    "waterPct": "~48%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4816-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9016-4818-satellite-ref.jpg",
+    "waterPct": "~14.9%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4818-rainforest.jpg"
+  },
+  {
+    "city": "stockholm",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "stockholm-z14-9016-4819-satellite-ref.jpg",
+    "waterPct": "~44.6%",
+    "bridges": "yes",
+    "saveAs": "stockholm-z14-9016-4819-rainforest.jpg"
+  },
+  {
+    "city": "suzhou",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "suzhou-z14-13683-6687-satellite-ref.jpg",
+    "waterPct": "~37.6%",
+    "bridges": "yes",
+    "saveAs": "suzhou-z14-13683-6687-isometric.jpg"
+  },
+  {
+    "city": "suzhou",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "suzhou-z14-13683-6687-satellite-ref.jpg",
+    "waterPct": "~37.6%",
+    "bridges": "yes",
+    "saveAs": "suzhou-z14-13683-6687-rainforest.jpg"
+  },
+  {
+    "city": "sydney",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "sydney-z14-15072-9830-satellite-ref.jpg",
+    "waterPct": "~47.2%",
+    "bridges": "yes",
+    "saveAs": "sydney-z14-15072-9830-isometric.jpg"
+  },
+  {
+    "city": "sydney",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "sydney-z14-15072-9830-satellite-ref.jpg",
+    "waterPct": "~47.2%",
+    "bridges": "yes",
+    "saveAs": "sydney-z14-15072-9830-studioghibli.jpg"
+  },
+  {
+    "city": "sydney",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "sydney-z14-15072-9830-satellite-ref.jpg",
+    "waterPct": "~47.2%",
+    "bridges": "yes",
+    "saveAs": "sydney-z14-15072-9830-cyberpunk.jpg"
+  },
+  {
+    "city": "sydney",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "sydney-z14-15072-9830-satellite-ref.jpg",
+    "waterPct": "~47.2%",
+    "bridges": "yes",
+    "saveAs": "sydney-z14-15072-9830-sinosphere.jpg"
+  },
+  {
+    "city": "sydney",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "sydney-z14-15072-9830-satellite-ref.jpg",
+    "waterPct": "~47.2%",
+    "bridges": "yes",
+    "saveAs": "sydney-z14-15072-9830-rainforest.jpg"
+  },
+  {
+    "city": "wuxi",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "wuxi-z14-13662-6678-satellite-ref.jpg",
+    "waterPct": "~53.7%",
+    "bridges": "yes",
+    "saveAs": "wuxi-z14-13662-6678-isometric.jpg"
+  },
+  {
+    "city": "wuxi",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "wuxi-z14-13662-6678-satellite-ref.jpg",
+    "waterPct": "~53.7%",
+    "bridges": "yes",
+    "saveAs": "wuxi-z14-13662-6678-sinosphere.jpg"
+  },
+  {
+    "city": "wuxi",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "wuxi-z14-13662-6678-satellite-ref.jpg",
+    "waterPct": "~53.7%",
+    "bridges": "yes",
+    "saveAs": "wuxi-z14-13662-6678-rainforest.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "yantai-z14-13719-6348-satellite-ref.jpg",
+    "waterPct": "~95.1%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6348-isometric.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "studioghibli",
+    "ref": "ghibli_ref.jpg",
+    "satFile": "yantai-z14-13719-6348-satellite-ref.jpg",
+    "waterPct": "~95.1%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6348-studioghibli.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "cyberpunk",
+    "ref": "cyber_ref.jpg",
+    "satFile": "yantai-z14-13719-6348-satellite-ref.jpg",
+    "waterPct": "~95.1%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6348-cyberpunk.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "sinosphere",
+    "ref": "sinosphere_ref.jpg",
+    "satFile": "yantai-z14-13719-6348-satellite-ref.jpg",
+    "waterPct": "~95.1%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6348-sinosphere.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "yantai-z14-13719-6348-satellite-ref.jpg",
+    "waterPct": "~95.1%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6348-rainforest.jpg"
+  },
+  {
+    "city": "yantai",
+    "style": "rainforest",
+    "ref": "rainforest_ref.jpg",
+    "satFile": "yantai-z14-13719-6349-satellite-ref.jpg",
+    "waterPct": "~54%",
+    "bridges": "no",
+    "saveAs": "yantai-z14-13719-6349-rainforest.jpg"
+  },
+  {
+    "city": "zurich",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "zurich-z14-8580-5738-satellite-ref.jpg",
+    "waterPct": "~35.1%",
+    "bridges": "yes",
+    "saveAs": "zurich-z14-8580-5738-isometric.jpg"
+  }
+]
