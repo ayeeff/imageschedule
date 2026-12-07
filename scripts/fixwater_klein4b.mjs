@@ -114,6 +114,11 @@ async function callFlux4b(prompt, satBuf, satName, styleBuf, styleName) {
 const jobs = JSON.parse(fs.readFileSync(JOBS_PATH, "utf8"));
 const refCache = new Map();
 const refEdgeCache = new Map();
+for (const ref of new Set(jobs.map((j) => j.ref))) {
+  const rb = fs.readFileSync(path.resolve(ref));
+  refCache.set(ref, rb);
+  refEdgeCache.set(ref, await edgeVec(rb));
+}
 
 let done = 0;
 let passed = 0;
@@ -129,11 +134,6 @@ async function worker() {
     fs.mkdirSync(outDir, { recursive: true });
     const outPath = path.join(outDir, job.saveAs);
 
-    if (!refCache.has(job.ref)) {
-      const rb = fs.readFileSync(path.resolve(job.ref));
-      refCache.set(job.ref, rb);
-      refEdgeCache.set(job.ref, await edgeVec(rb));
-    }
     const styleBuf = refCache.get(job.ref);
     const refE = refEdgeCache.get(job.ref);
     const rawSatBuf = fs.readFileSync(path.resolve(SAT_ROOT, job.satFile));
