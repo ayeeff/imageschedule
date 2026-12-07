@@ -1,0 +1,14 @@
+[
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref_16x9.jpg",
+    "satFile": "hongkong-z14-13389-7150-sat.jpg",
+    "tileId": "z14/13389/7150",
+    "waterPct": "75%",
+    "bridges": "yes",
+    "mode": "water",
+    "allowWater": true,
+    "saveAs": "hongkong-z14-13389-7150-isometric.jpg"
+  }
+]
