@@ -10,9 +10,9 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 | Layer | Done | Remaining |
 |---|---|---|
-| isometric | 66 | 320 |
-| studioghibli | 66 | 320 |
-| cyberpunk | 66 | 320 |
+| isometric | 67 | 319 |
+| studioghibli | 67 | 319 |
+| cyberpunk | 67 | 319 |
 | sinosphere | 66 | 320 |
 | rainforest | 66 | 320 |
 <!-- STATUS:END -->
@@ -115,7 +115,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 - **hongkong**
   - [x] Stanley Market & Repulse Bay (`22.2190, 114.2120`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/stanley-market-repulse-bay-z14-13389-7154-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/stanley-market-repulse-bay-z14-13389-7154-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/stanley-market-repulse-bay-z14-13389-7154-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/stanley-market-repulse-bay-z14-13389-7154-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/stanley-market-repulse-bay-z14-13389-7154-rainforest.jpg)
   - [x] Sha Tin / Tai Wai & Ten Thousand Buddhas (`22.3820, 114.1910`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/sha-tin-tai-wai-ten-thousand-buddhas-z14-13388-7146-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/sha-tin-tai-wai-ten-thousand-buddhas-z14-13388-7146-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/sha-tin-tai-wai-ten-thousand-buddhas-z14-13388-7146-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/sha-tin-tai-wai-ten-thousand-buddhas-z14-13388-7146-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/sha-tin-tai-wai-ten-thousand-buddhas-z14-13388-7146-rainforest.jpg)
-  - [ ] Lantau / Tung Chung & Ngong Ping (`22.2560, 113.9030`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
+  - [ ] Lantau / Tung Chung & Ngong Ping (`22.2560, 113.9030`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/lantau-tung-chung-ngong-ping-z14-13375-7152-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/lantau-tung-chung-ngong-ping-z14-13375-7152-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/hongkong/lantau-tung-chung-ngong-ping-z14-13375-7152-cyberpunk.jpg) · ⬜ sinosphere · ⬜ rainforest
   - [ ] Sai Kung Waterfront (`22.3814, 114.2705`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
   - [ ] Hong Kong Disneyland (`22.3130, 114.0413`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **beijing**
