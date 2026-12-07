@@ -16,8 +16,10 @@ const MAX_GATE_ATTEMPTS = Number(process.env.MAX_GATE_ATTEMPTS || 3);
 const G1_MIN_URBAN = 0.20;
 const G1_MIN_FOREST = 0.12;
 const FOREST_MAX_GEN_BUILT = 0.18;
+const INLAND_MAX_GEN_WATER = 0.05;
 
-const STYLE_PROMPTS = {
+// Water-capable style prompts (used ONLY when job.mode === "water" or job.allowWater === true)
+const WATER_STYLE_PROMPTS = {
   isometric:
     "Transform input_image_0 (aerial satellite map tile) into the exact Isometric / SimCity 3D pixel-art style of input_image_1: crisp dark outlines, sunlit pixel-art building blocks, clean street grids, compact towers and houses matching the satellite layout, calm sandy-beige roads, green parks, and calm uniform teal-blue open water. Strictly 1:1 square full-bleed map tile, no sky, no horizon, no text.",
   studioghibli:
@@ -30,17 +32,32 @@ const STYLE_PROMPTS = {
     "Transform input_image_0 (aerial satellite map tile) into the exact overgrown rainforest solarpunk anime 3D pixel-art style of input_image_1: warm cedar and teak timber buildings, terracotta gabled roofs, lush cascading emerald vines, dense tropical canopy with coral-red blossoms, warm stone alleys, and calm uniform turquoise-jade open water.",
 };
 
+// Pure inland urban/land prompts: ZERO water/ocean/sea/reservoir words so FLUX never paints teal patches onto dark shadows.
+const LAND_STYLE_PROMPTS = {
+  isometric:
+    "Transform input_image_0 (aerial satellite map tile) into the exact Isometric / SimCity 3D pixel-art style of input_image_1: crisp dark ink outlines, sunlit pixel-art building blocks, clean street grids, compact towers and houses matching the satellite layout, calm sandy-beige roads, lush green parks, and dense layered emerald forested hills.",
+  studioghibli:
+    "Transform input_image_0 (aerial satellite map tile) into the exact hand-drawn Studio Ghibli pixel-art and cel-shaded architectural style of input_image_1: dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), mossy meadow-green and mint-teal rooftops, terracotta roofs (#cc6b47), calm sandy-beige roads (#d6b68b), and lush green forested hills.",
+  cyberpunk:
+    "Transform input_image_0 (aerial satellite map tile) into the exact bright-twilight Cyberpunk 3D pixel-art style of input_image_1: slate-sage megabuildings (#556a72, #6c8086), crisp dark outlines (#18212b), subtle neon cyan (#00e5ff), magenta (#ff3385) and amber (#ffaa2b) signs and lit windows, asphalt roads (#48545c), and legible olive-emerald forested hills.",
+  sinosphere:
+    "Transform input_image_0 (aerial satellite map tile) into the exact East Asian Sinosphere 3D pixel-art style of input_image_1 in warm golden-hour sunlight: upturned dark-slate tiled eaves, jade-teal and imperial-gold glazed roofs, sunlit cedar timber walls, stone avenues, sculpted pines, pink sakura trees, and forested slopes.",
+  rainforest:
+    "Transform input_image_0 (aerial satellite map tile) into the exact overgrown rainforest solarpunk anime 3D pixel-art style of input_image_1: warm cedar timber buildings, terracotta gabled roofs, cascading emerald vines, dense tropical canopy with coral-red blossoms, and warm stone alleys.",
+};
+
+// Pure forest/mountain prompts: ZERO building words AND ZERO water/ocean/reservoir words.
 const FOREST_STYLE_PROMPTS = {
   isometric:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact cel-shaded isometric pixel-art foliage style of input_image_1: crisp dark ink outlines, dense layered dark-green and emerald tree canopies, contoured ridges, shaded valleys, natural rock outcrops, and any real reservoir, stream, or dirt trail visible in input_image_0.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact cel-shaded isometric pixel-art foliage style of input_image_1: crisp dark ink outlines, dense layered dark-green and emerald tree canopies, contoured ridges, shaded wooded valleys, natural rock outcrops, and thin mountain trails.",
   studioghibli:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact hand-drawn Studio Ghibli foliage style of input_image_1: crisp slate-teal outlines, lush sunlit meadow-green and deep-pine tree canopies, grassy clearings, ridges, and any real reservoir, stream, or winding trail visible in input_image_0.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact hand-drawn Studio Ghibli foliage style of input_image_1: crisp slate-teal outlines, lush sunlit meadow-green and deep-pine tree canopies, grassy clearings, wooded ridges, and winding mountain paths.",
   cyberpunk:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact bright-twilight cel-shaded foliage style of input_image_1: crisp dark outlines, layered olive-pine and muted emerald tree canopies, contoured ridges, and any real reservoir, stream, or mountain road visible in input_image_0.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact bright-twilight cel-shaded foliage style of input_image_1: crisp dark outlines, layered olive-pine and muted emerald tree canopies, contoured ridges, and wooded valleys.",
   sinosphere:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact golden-hour East Asian cel-shaded foliage style of input_image_1: crisp dark outlines, layered ink-pine and warm-olive forested slopes, limestone ridges, occasional pink sakura trees, and any real reservoir, stream, or path visible in input_image_0.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact golden-hour East Asian cel-shaded foliage style of input_image_1: crisp dark outlines, layered ink-pine and warm-olive forested slopes, limestone ridges, and occasional pink sakura trees.",
   rainforest:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact tropical anime cel-shaded jungle canopy style of input_image_1: crisp dark outlines, dense layered emerald and deep-jungle tree canopies with tiny coral-red blossoms, mossy ridges, and any real stream or clearing visible in input_image_0.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact tropical anime cel-shaded jungle canopy style of input_image_1: crisp dark outlines, dense layered emerald and deep-jungle tree canopies with tiny coral-red blossoms, mossy ridges, and wooded valleys.",
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -74,19 +91,20 @@ function corr(a, b) {
   return (da && db) ? num / Math.sqrt(da * db) : 0;
 }
 
-// Measure forest vs built-up fraction on a 128x128 downsample of satellite or render.
+// Measure forest, built-up, and stylized teal-water fraction on a 128x128 downsample.
 async function measureLandCover(buf) {
   const { data } = await sharp(buf).resize(128, 128, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  let forest = 0, built = 0, n = data.length / 3;
+  let forest = 0, built = 0, water = 0, n = data.length / 3;
   for (let i = 0; i < data.length; i += 3) {
     const r = data[i], g = data[i + 1], b = data[i + 2];
     const l = 0.299 * r + 0.587 * g + 0.114 * b;
     const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
     const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
-    if (g >= r + 3 && g >= b + 4 && l < 135) forest++;
+    if (b >= r + 14 && g >= r + 10 && l > 75 && l < 210) water++;
+    else if (g >= r + 3 && g >= b + 4 && l < 135) forest++;
     else if (l >= 95 && sat < 0.28) built++;
   }
-  return { forestFrac: forest / n, builtFrac: built / n };
+  return { forestFrac: forest / n, builtFrac: built / n, waterFrac: water / n };
 }
 
 // Mild gamma lift (0.75) on dark satellite tiles (< 80 mean lum) so dark forested
@@ -171,22 +189,23 @@ async function worker() {
     const satE = await edgeVec(rawSatBuf);
     const satCover = await measureLandCover(rawSatBuf);
 
-    // Auto-route pure-forest / hillside tiles to forest-only prompt (no urban words!)
     const isForest = job.mode === "forest" || (job.mode === "land" && satCover.forestFrac > 0.70 && satCover.builtFrac < 0.05);
     const effectiveMode = isForest ? "forest" : (job.mode || "water");
+    const allowWater = effectiveMode === "water" || job.allowWater === true;
     const g1Min = isForest ? G1_MIN_FOREST : G1_MIN_URBAN;
 
     let basePrompt;
     if (effectiveMode === "forest") {
-      basePrompt = `${FOREST_STYLE_PROMPTS[job.style]} This tile is natural forested mountain terrain — render ONLY lush green forested hills, tree canopies, ridges, valleys, and any real reservoir, stream, or thin road explicitly visible in input_image_0. NEVER invent buildings, houses, skyscrapers, stadiums, city grids, piers, or open ocean. Use input_image_1 ONLY for tree linework and colour palette. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text, no sky, and no horizon.`;
+      basePrompt = `${FOREST_STYLE_PROMPTS[job.style]} Follow input_image_0 strictly: every dark-green shadowed hillside is dense green forested mountain terrain. Use input_image_1 ONLY for tree linework and green foliage palette. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text, no sky, and no horizon.`;
     } else if (effectiveMode === "land") {
-      basePrompt = `${STYLE_PROMPTS[job.style]} Follow input_image_0 strictly for geography: keep every road, intersection, river, canal, reservoir, green forested mountain/hillside, park, and city block in the exact same position and orientation. Render dark green forested mountains and hillsides as lush stylized green trees and forested hills — NEVER turn hills, forests, or land into ocean, sea, or waterfront piers. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout, waterfront, piers, stadium, or buildings. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text labels, no sky, and no horizon.`;
+      const styleBase = allowWater ? WATER_STYLE_PROMPTS[job.style] : LAND_STYLE_PROMPTS[job.style];
+      basePrompt = `${styleBase} Follow input_image_0 strictly for geography: keep every road, intersection, park, dense green forested mountain slope, and city block in the exact same position and orientation. Every dark-green shadowed hillside in input_image_0 is dense forested terrain. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout or landmarks. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text, no sky, and no horizon.`;
     } else {
       const bridgeRule =
         job.bridges === "yes"
           ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
           : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
-      basePrompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+      basePrompt = `${WATER_STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
     }
 
     try {
@@ -196,18 +215,23 @@ async function worker() {
         const prompt = gTry === 1
           ? basePrompt
           : isForest
-            ? `PURE FOREST TERRAIN ONLY: Draw ZERO buildings, ZERO houses, ZERO stadiums, and ZERO ocean — follow input_image_0's green forested hillsides strictly. ${basePrompt}`
-            : `STRICT GEOGRAPHY LOCK: Follow input_image_0 ONLY for all geography, roads, rivers, and forested hills. Do NOT copy the layout, buildings, stadium, or water of input_image_1. ${basePrompt}`;
+            ? `PURE FORESTED HILLS ONLY: Keep the entire frame lush green forested mountain slopes matching input_image_0. ${basePrompt}`
+            : `STRICT GEOGRAPHY LOCK: Follow input_image_0 ONLY for all roads, city blocks, and green forested hills. ${basePrompt}`;
         totalCalls++;
         const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
         const genE = await edgeVec(outBuf);
         const cSat = corr(genE, satE);
         const cRef = corr(genE, refE);
-        const genCover = isForest ? await measureLandCover(outBuf) : null;
+        const genCover = await measureLandCover(outBuf);
         const noFakeCity = !isForest || genCover.builtFrac <= FOREST_MAX_GEN_BUILT;
-        const ok = cSat >= g1Min && cSat > cRef && noFakeCity;
-        const score = cSat - Math.max(0, cRef) - (isForest ? genCover.builtFrac * 2 : 0);
-        if (!best || score > best.score) best = { outBuf, cSat, cRef, ok, attempt: gTry, score, genBuilt: genCover ? genCover.builtFrac : 0 };
+        const noFakeWater = allowWater || genCover.waterFrac <= INLAND_MAX_GEN_WATER;
+        const ok = cSat >= g1Min && cSat > cRef && noFakeCity && noFakeWater;
+        const score = cSat - Math.max(0, cRef)
+          - (isForest ? genCover.builtFrac * 2 : 0)
+          - (!allowWater ? genCover.waterFrac * 3 : 0);
+        if (!best || score > best.score) {
+          best = { outBuf, cSat, cRef, ok, attempt: gTry, score, genBuilt: genCover.builtFrac, genWater: genCover.waterFrac };
+        }
         if (ok) { gateOk = true; break; }
       }
       fs.writeFileSync(outPath, best.outBuf);
@@ -215,7 +239,8 @@ async function worker() {
       if (gateOk) passed++;
       console.log(
         `[${done}/${jobs.length}] ${job.saveAs} mode=${effectiveMode} try=${best.attempt} sat=${best.cSat.toFixed(3)} ref=${best.cRef.toFixed(3)}` +
-        (isForest ? ` genBuilt=${(best.genBuilt * 100).toFixed(0)}%` : "") +
+        (isForest ? ` built=${(best.genBuilt * 100).toFixed(0)}%` : "") +
+        (!allowWater ? ` water=${(best.genWater * 100).toFixed(0)}%` : "") +
         ` ${gateOk ? "PASS" : "FAIL"}${lifted ? " (lifted)" : ""}`
       );
     } catch (err) {
