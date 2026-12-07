@@ -32,6 +32,20 @@ const WATER_STYLE_PROMPTS = {
     "Transform input_image_0 (aerial satellite map tile) into the exact overgrown rainforest solarpunk anime 3D pixel-art style of input_image_1: warm cedar and teak timber buildings, terracotta gabled roofs, lush cascading emerald vines, dense tropical canopy with coral-red blossoms, warm stone alleys, and calm uniform turquoise-jade open water.",
 };
 
+// Pure open-sea / >=70% water prompts: ZERO urban/building/tower/house/street-grid words so FLUX never invents islands on open harbour.
+const WATER_ONLY_PROMPTS = {
+  isometric:
+    "Transform input_image_0 (aerial satellite map tile of calm open sea and coastline) into the exact Isometric / SimCity cel-shaded pixel-art style of input_image_1: crisp dark ink outlines, calm uniform teal-blue open water, and stylized coastal land/shorelines matching ONLY the real land visible in input_image_0.",
+  studioghibli:
+    "Transform input_image_0 (aerial satellite map tile of calm open sea and coastline) into the exact hand-drawn Studio Ghibli cel-shaded pixel-art style of input_image_1: dark slate-teal outlines (#1e313d), calm uniform mint-teal water (#4db3a2), and stylized coastal shorelines matching ONLY the real land visible in input_image_0.",
+  cyberpunk:
+    "Transform input_image_0 (aerial satellite map tile of calm open sea and coastline) into the exact bright-twilight Cyberpunk cel-shaded style of input_image_1: crisp dark outlines (#18212b), calm deep steel-teal open water (#2b5769), and stylized coastal shorelines matching ONLY the real land visible in input_image_0.",
+  sinosphere:
+    "Transform input_image_0 (aerial satellite map tile of calm open sea and coastline) into the exact golden-hour East Asian Sinosphere cel-shaded style of input_image_1: crisp dark outlines, clear jade-teal open water (#327e7c), and stylized coastal shorelines matching ONLY the real land visible in input_image_0.",
+  rainforest:
+    "Transform input_image_0 (aerial satellite map tile of calm open sea and coastline) into the exact tropical anime cel-shaded style of input_image_1: crisp dark outlines, calm uniform turquoise-jade open water, and stylized coastal shorelines matching ONLY the real land visible in input_image_0.",
+};
+
 // Pure inland urban/land prompts: ZERO water/ocean/sea/reservoir words so FLUX never paints teal patches onto dark shadows.
 const LAND_STYLE_PROMPTS = {
   isometric:
@@ -192,6 +206,8 @@ async function worker() {
     const isForest = job.mode === "forest" || (job.mode === "land" && satCover.forestFrac > 0.70 && satCover.builtFrac < 0.05);
     const effectiveMode = isForest ? "forest" : (job.mode || "water");
     const allowWater = effectiveMode === "water" || job.allowWater === true;
+    const waterPctNum = parseFloat(String(job.waterPct || "0").replace(/[^0-9.]/g, "")) || 0;
+    const isHeavyWater = effectiveMode === "water" && waterPctNum >= 70;
     const g1Min = isForest ? G1_MIN_FOREST : G1_MIN_URBAN;
 
     let basePrompt;
@@ -201,11 +217,12 @@ async function worker() {
       const styleBase = allowWater ? WATER_STYLE_PROMPTS[job.style] : LAND_STYLE_PROMPTS[job.style];
       basePrompt = `${styleBase} Follow input_image_0 strictly for geography: keep every road, intersection, park, dense green forested mountain slope, and city block in the exact same position and orientation. Every dark-green shadowed hillside in input_image_0 is dense forested terrain. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout or landmarks. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text, no sky, and no horizon.`;
     } else {
+      const styleBase = isHeavyWater ? WATER_ONLY_PROMPTS[job.style] : WATER_STYLE_PROMPTS[job.style];
       const bridgeRule =
         job.bridges === "yes"
-          ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
-          : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
-      basePrompt = `${WATER_STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+          ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0."
+          : "Keep all open water completely empty and calm.";
+      basePrompt = `${styleBase} CRITICAL: ${job.waterPct} of input_image_0 is open water — render EVERY dark sea, bay, and harbor area as calm, empty, flat stylized open water. ${bridgeRule} Use input_image_1 ONLY for colour palette and ink style; NEVER copy its layout or buildings. Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
     }
 
     try {
@@ -216,18 +233,24 @@ async function worker() {
           ? basePrompt
           : isForest
             ? `PURE FORESTED HILLS ONLY: Keep the entire frame lush green forested mountain slopes matching input_image_0. ${basePrompt}`
-            : `STRICT GEOGRAPHY LOCK: Follow input_image_0 ONLY for all roads, city blocks, and green forested hills. ${basePrompt}`;
+            : isHeavyWater
+              ? `EMPTY OPEN HARBOUR WATER ONLY: Keep all dark sea areas 100% flat empty teal water matching input_image_0; draw land ONLY where input_image_0 shows real land. ${basePrompt}`
+              : `STRICT GEOGRAPHY LOCK: Follow input_image_0 ONLY for all roads, city blocks, and green forested hills. ${basePrompt}`;
         totalCalls++;
         const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
         const genE = await edgeVec(outBuf);
         const cSat = corr(genE, satE);
         const cRef = corr(genE, refE);
         const genCover = await measureLandCover(outBuf);
-        const noFakeCity = !isForest || genCover.builtFrac <= FOREST_MAX_GEN_BUILT;
+        const noFakeCity = isForest
+          ? genCover.builtFrac <= FOREST_MAX_GEN_BUILT
+          : isHeavyWater
+            ? genCover.builtFrac <= satCover.builtFrac + 0.14
+            : true;
         const noFakeWater = allowWater || genCover.waterFrac <= INLAND_MAX_GEN_WATER;
         const ok = cSat >= g1Min && cSat > cRef && noFakeCity && noFakeWater;
         const score = cSat - Math.max(0, cRef)
-          - (isForest ? genCover.builtFrac * 2 : 0)
+          - ((isForest || isHeavyWater) ? Math.max(0, genCover.builtFrac - satCover.builtFrac) * 2 : 0)
           - (!allowWater ? genCover.waterFrac * 3 : 0);
         if (!best || score > best.score) {
           best = { outBuf, cSat, cRef, ok, attempt: gTry, score, genBuilt: genCover.builtFrac, genWater: genCover.waterFrac };
@@ -239,7 +262,7 @@ async function worker() {
       if (gateOk) passed++;
       console.log(
         `[${done}/${jobs.length}] ${job.saveAs} mode=${effectiveMode} try=${best.attempt} sat=${best.cSat.toFixed(3)} ref=${best.cRef.toFixed(3)}` +
-        (isForest ? ` built=${(best.genBuilt * 100).toFixed(0)}%` : "") +
+        ((isForest || isHeavyWater) ? ` built=${(best.genBuilt * 100).toFixed(0)}%` : "") +
         (!allowWater ? ` water=${(best.genWater * 100).toFixed(0)}%` : "") +
         ` ${gateOk ? "PASS" : "FAIL"}${lifted ? " (lifted)" : ""}`
       );
