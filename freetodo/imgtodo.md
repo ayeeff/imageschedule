@@ -6,15 +6,15 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
 
 
 <!-- STATUS:START -->
-**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 52/386 suburbs complete
+**Layer status** (✅ rendered + uploaded, ⬜ not yet) — 53/386 suburbs complete
 
 | Layer | Done | Remaining |
 |---|---|---|
 | isometric | 53 | 333 |
 | studioghibli | 53 | 333 |
-| cyberpunk | 52 | 334 |
+| cyberpunk | 53 | 333 |
 | sinosphere | 53 | 333 |
-| rainforest | 52 | 334 |
+| rainforest | 53 | 333 |
 <!-- STATUS:END -->
 
 ---
@@ -98,7 +98,7 @@ These locations are candidates for high-detail `z14–z16` (+ `z12/z13` transpar
   - [x] Kobe Harborland / Sannomiya (`34.6800, 135.1860`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/kobe-harborland-sannomiya-z14-14344-6507-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/kobe-harborland-sannomiya-z14-14344-6507-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/kobe-harborland-sannomiya-z14-14344-6507-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/kobe-harborland-sannomiya-z14-14344-6507-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/kobe-harborland-sannomiya-z14-14344-6507-rainforest.jpg)
   - [x] Sakai Mozu Tombs (Daisen Kofun) (`34.5637, 135.4876`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/sakai-mozu-tombs-daisen-kofun-z14-14358-6513-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/sakai-mozu-tombs-daisen-kofun-z14-14358-6513-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/sakai-mozu-tombs-daisen-kofun-z14-14358-6513-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/sakai-mozu-tombs-daisen-kofun-z14-14358-6513-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/osaka/sakai-mozu-tombs-daisen-kofun-z14-14358-6513-rainforest.jpg)
 - **nagoya**
-  - [ ] Legoland / Kinjofuto Port (`35.0505, 136.8435`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-studioghibli.jpg) · ⬜ cyberpunk · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-sinosphere.jpg) · ⬜ rainforest
+  - [x] Legoland / Kinjofuto Port (`35.0505, 136.8435`) — ✅ [isometric](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-isometric.jpg) · ✅ [studioghibli](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-studioghibli.jpg) · ✅ [cyberpunk](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-cyberpunk.jpg) · ✅ [sinosphere](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-sinosphere.jpg) · ✅ [rainforest](https://github.com/ayeeff/imageschedule/blob/main/freetodo/renders/nagoya/legoland-kinjofuto-port-z14-14419-6486-rainforest.jpg)
   - [ ] Inuyama Castle Town (`35.3883, 136.9392`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
   - [ ] Higashiyama Zoo & Botanical Gardens (`35.1560, 136.9810`) — ⬜ isometric · ⬜ studioghibli · ⬜ cyberpunk · ⬜ sinosphere · ⬜ rainforest
 - **seoul**
