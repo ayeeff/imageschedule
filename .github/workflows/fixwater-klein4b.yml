@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install dependencies (sharp)
+        run: npm install --no-audit --no-fund
       - name: Generate Hong Kong fix-water tiles with flux-2-klein-4b
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

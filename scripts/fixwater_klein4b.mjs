@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import sharp from "sharp";
 
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
@@ -11,6 +12,8 @@ const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const JOBS_PATH = path.resolve(process.env.JOBS_PATH || "fixwater_hk/jobs.json");
 const OUT_ROOT = path.resolve(process.env.OUT_ROOT || "fixwater_hk/out");
 const SAT_ROOT = process.env.SAT_ROOT || "fixwater_hk";
+const MAX_GATE_ATTEMPTS = Number(process.env.MAX_GATE_ATTEMPTS || 3);
+const G1_MIN = 0.10;
 
 const STYLE_PROMPTS = {
   isometric:
@@ -26,6 +29,51 @@ const STYLE_PROMPTS = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function edgeVec(buf) {
+  const { data } = await sharp(buf).resize(128, 128, { fit: "fill" }).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const out = new Float64Array(126 * 126);
+  let idx = 0;
+  for (let y = 1; y < 127; y++) {
+    for (let x = 1; x < 127; x++) {
+      const gx = -data[(y - 1) * 128 + (x - 1)] + data[(y - 1) * 128 + (x + 1)]
+        - 2 * data[y * 128 + (x - 1)] + 2 * data[y * 128 + (x + 1)]
+        - data[(y + 1) * 128 + (x - 1)] + data[(y + 1) * 128 + (x + 1)];
+      const gy = -data[(y - 1) * 128 + (x - 1)] - 2 * data[(y - 1) * 128 + x] - data[(y - 1) * 128 + (x + 1)]
+        + data[(y + 1) * 128 + (x - 1)] + 2 * data[(y + 1) * 128 + x] + data[(y + 1) * 128 + (x + 1)];
+      out[idx++] = Math.hypot(gx, gy);
+    }
+  }
+  return out;
+}
+
+function corr(a, b) {
+  let ma = 0, mb = 0;
+  for (let i = 0; i < a.length; i++) { ma += a[i]; mb += b[i]; }
+  ma /= a.length; mb /= b.length;
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i] - ma, y = b[i] - mb;
+    num += x * y; da += x * x; db += y * y;
+  }
+  return (da && db) ? num / Math.sqrt(da * db) : 0;
+}
+
+// Mild gamma lift (0.75) on dark satellite tiles (< 80 mean lum) so dark forested
+// mountain ridges, valleys, and trails stay visible and anchor input_image_0.
+async function prepDarkSat(satBuf) {
+  const s = await sharp(satBuf).stats();
+  const lum = 0.299 * s.channels[0].mean + 0.587 * s.channels[1].mean + 0.114 * s.channels[2].mean;
+  if (lum >= 80) return { buf: satBuf, lifted: false, lum };
+  const { data, info } = await sharp(satBuf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const lut = new Uint8Array(256);
+  for (let v = 0; v < 256; v++) lut[v] = Math.round(255 * Math.pow(v / 255, 0.75));
+  for (let i = 0; i < data.length; i++) data[i] = lut[data[i]];
+  const lifted = await sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } })
+    .jpeg({ quality: 92 })
+    .toBuffer();
+  return { buf: lifted, lifted: true, lum };
+}
 
 async function callFlux4b(prompt, satBuf, satName, styleBuf, styleName) {
   const form = new FormData();
@@ -65,9 +113,12 @@ async function callFlux4b(prompt, satBuf, satName, styleBuf, styleName) {
 
 const jobs = JSON.parse(fs.readFileSync(JOBS_PATH, "utf8"));
 const refCache = new Map();
+const refEdgeCache = new Map();
 
 let done = 0;
+let passed = 0;
 let failed = 0;
+let totalCalls = 0;
 let idx = 0;
 const CONCURRENCY = 4;
 
@@ -79,27 +130,50 @@ async function worker() {
     const outPath = path.join(outDir, job.saveAs);
 
     if (!refCache.has(job.ref)) {
-      refCache.set(job.ref, fs.readFileSync(path.resolve(job.ref)));
+      const rb = fs.readFileSync(path.resolve(job.ref));
+      refCache.set(job.ref, rb);
+      refEdgeCache.set(job.ref, await edgeVec(rb));
     }
     const styleBuf = refCache.get(job.ref);
-    const satBuf = fs.readFileSync(path.resolve(SAT_ROOT, job.satFile));
+    const refE = refEdgeCache.get(job.ref);
+    const rawSatBuf = fs.readFileSync(path.resolve(SAT_ROOT, job.satFile));
+    const { buf: satBuf, lifted } = await prepDarkSat(rawSatBuf);
+    const satE = await edgeVec(rawSatBuf);
 
-    let prompt;
+    let basePrompt;
     if (job.mode === "land") {
-      prompt = `${STYLE_PROMPTS[job.style]} Follow input_image_0 strictly for geography: keep every road, intersection, river, canal, reservoir, green forested mountain/hillside, park, and city block in the exact same position and orientation. Render dark green forested mountains and hillsides as lush stylized green trees and forested hills — NEVER turn hills, forests, or land into ocean, sea, or waterfront piers. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout, waterfront, piers, or buildings. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text labels, no sky, and no horizon.`;
+      basePrompt = `${STYLE_PROMPTS[job.style]} Follow input_image_0 strictly for geography: keep every road, intersection, river, canal, reservoir, green forested mountain/hillside, park, and city block in the exact same position and orientation. Render dark green forested mountains and hillsides as lush stylized green trees and forested hills — NEVER turn hills, forests, or land into ocean, sea, or waterfront piers. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout, waterfront, piers, stadium, or buildings. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text labels, no sky, and no horizon.`;
     } else {
       const bridgeRule =
         job.bridges === "yes"
           ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
           : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
-      prompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+      basePrompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
     }
 
     try {
-      const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
-      fs.writeFileSync(outPath, outBuf);
+      let best = null;
+      let gateOk = false;
+      for (let gTry = 1; gTry <= MAX_GATE_ATTEMPTS; gTry++) {
+        const prompt = gTry === 1
+          ? basePrompt
+          : `STRICT GEOGRAPHY LOCK: Follow input_image_0 ONLY for all geography, roads, rivers, and forested hills. Do NOT copy the layout, buildings, stadium, or water of input_image_1. ${basePrompt}`;
+        totalCalls++;
+        const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
+        const genE = await edgeVec(outBuf);
+        const cSat = corr(genE, satE);
+        const cRef = corr(genE, refE);
+        const ok = cSat >= G1_MIN && cSat > cRef;
+        const score = cSat - Math.max(0, cRef);
+        if (!best || score > best.score) best = { outBuf, cSat, cRef, ok, attempt: gTry, score };
+        if (ok) { gateOk = true; break; }
+      }
+      fs.writeFileSync(outPath, best.outBuf);
       done++;
-      console.log(`[${done}/${jobs.length}] ${job.saveAs} (${outBuf.length} bytes)`);
+      if (gateOk) passed++;
+      console.log(
+        `[${done}/${jobs.length}] ${job.saveAs} try=${best.attempt} sat=${best.cSat.toFixed(3)} ref=${best.cRef.toFixed(3)} ${gateOk ? "PASS" : "FAIL"}${lifted ? " (lifted)" : ""}`
+      );
     } catch (err) {
       failed++;
       console.error(`[FAIL] ${job.saveAs}: ${err.message}`);
@@ -108,5 +182,5 @@ async function worker() {
 }
 
 await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
-console.log(JSON.stringify({ model: MODEL, total: jobs.length, done, failed }, null, 2));
+console.log(JSON.stringify({ model: MODEL, total: jobs.length, done, passed, failed, totalCalls }, null, 2));
 if (failed > 0) process.exit(1);

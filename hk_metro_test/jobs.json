@@ -2,7 +2,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13386-7145-sat.jpg",
     "tileId": "z14/13386/7145",
     "waterPct": "0%",
@@ -13,7 +13,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13387-7145-sat.jpg",
     "tileId": "z14/13387/7145",
     "waterPct": "0%",
@@ -24,7 +24,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13388-7145-sat.jpg",
     "tileId": "z14/13388/7145",
     "waterPct": "0%",
@@ -35,7 +35,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13389-7145-sat.jpg",
     "tileId": "z14/13389/7145",
     "waterPct": "0%",
@@ -46,7 +46,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13386-7146-sat.jpg",
     "tileId": "z14/13386/7146",
     "waterPct": "0%",
@@ -57,7 +57,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13387-7146-sat.jpg",
     "tileId": "z14/13387/7146",
     "waterPct": "0%",
@@ -68,7 +68,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13388-7146-sat.jpg",
     "tileId": "z14/13388/7146",
     "waterPct": "0%",
@@ -79,7 +79,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13389-7146-sat.jpg",
     "tileId": "z14/13389/7146",
     "waterPct": "0%",
@@ -90,7 +90,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13386-7147-sat.jpg",
     "tileId": "z14/13386/7147",
     "waterPct": "0%",
@@ -101,7 +101,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13387-7147-sat.jpg",
     "tileId": "z14/13387/7147",
     "waterPct": "0%",
@@ -112,7 +112,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13388-7147-sat.jpg",
     "tileId": "z14/13388/7147",
     "waterPct": "0%",
@@ -123,7 +123,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13389-7147-sat.jpg",
     "tileId": "z14/13389/7147",
     "waterPct": "0%",
@@ -134,7 +134,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13386-7148-sat.jpg",
     "tileId": "z14/13386/7148",
     "waterPct": "0%",
@@ -145,7 +145,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13387-7148-sat.jpg",
     "tileId": "z14/13387/7148",
     "waterPct": "0%",
@@ -156,7 +156,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13388-7148-sat.jpg",
     "tileId": "z14/13388/7148",
     "waterPct": "0%",
@@ -167,7 +167,7 @@
   {
     "city": "hongkong",
     "style": "isometric",
-    "ref": "isometric_ref.jpg",
+    "ref": "isometric_ref_16x9.jpg",
     "satFile": "hongkong-z14-13389-7148-sat.jpg",
     "tileId": "z14/13389/7148",
     "waterPct": "0%",
