@@ -84,11 +84,16 @@ async function worker() {
     const styleBuf = refCache.get(job.ref);
     const satBuf = fs.readFileSync(path.resolve(SAT_ROOT, job.satFile));
 
-    const bridgeRule =
-      job.bridges === "yes"
-        ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
-        : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
-    const prompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+    let prompt;
+    if (job.mode === "land") {
+      prompt = `${STYLE_PROMPTS[job.style]} Follow input_image_0 strictly for geography: keep every road, intersection, river, canal, reservoir, green forested mountain/hillside, park, and city block in the exact same position and orientation. Render dark green forested mountains and hillsides as lush stylized green trees and forested hills — NEVER turn hills, forests, or land into ocean, sea, or waterfront piers. Use input_image_1 ONLY for art style, linework, and palette; NEVER copy its layout, waterfront, piers, or buildings. Output one top-down orthographic 1024x1024 full-bleed map tile edge to edge, with no borders, no frames, no text labels, no sky, and no horizon.`;
+    } else {
+      const bridgeRule =
+        job.bridges === "yes"
+          ? "Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0; do NOT invent new ones."
+          : "Do NOT invent bridges, piers, islands, or causeways across the open water.";
+      prompt = `${STYLE_PROMPTS[job.style]} CRITICAL: ${job.waterPct} of input_image_0 is open water — keep EVERY dark sea, bay, harbor, and water area 100% calm, empty, flat stylized open water (never draw buildings, islands, or parks on water). Use input_image_1 ONLY for art style and palette; NEVER copy its layout or buildings. ${bridgeRule} Strictly 1:1 square 1024x1024 full-bleed map tile, no sky, no horizon, no text.`;
+    }
 
     try {
       const outBuf = await callFlux4b(prompt, satBuf, job.satFile, styleBuf, job.ref);
