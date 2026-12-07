@@ -1,0 +1,22 @@
+name: Edit 3 Style Refs (FLUX.2 Klein 4B)
+on:
+  workflow_dispatch:
+
+jobs:
+  edit-refs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install sharp
+      - name: Edit sinosphere, cyber, rainforest 16:9 refs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/edit_3refs.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edited-refs
+          path: edited_refs/

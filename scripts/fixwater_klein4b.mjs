@@ -53,9 +53,9 @@ const LAND_STYLE_PROMPTS = {
   studioghibli:
     "Transform input_image_0 (aerial satellite map tile) into the exact hand-drawn Studio Ghibli pixel-art and cel-shaded architectural style of input_image_1: dark slate-teal outlines (#1e313d), sunlit cream-white stucco walls (#f5f2e1), mossy meadow-green and mint-teal rooftops, terracotta roofs (#cc6b47), calm sandy-beige roads (#d6b68b), and lush green forested hills.",
   cyberpunk:
-    "Transform input_image_0 (aerial satellite map tile) into the exact bright-twilight Cyberpunk 3D pixel-art style of input_image_1: slate-sage megabuildings (#556a72, #6c8086), crisp dark outlines (#18212b), subtle neon cyan (#00e5ff), magenta (#ff3385) and amber (#ffaa2b) signs and lit windows, asphalt roads (#48545c), and legible olive-emerald forested hills.",
+    "Transform input_image_0 (aerial satellite map tile) into the exact bright-twilight Cyberpunk 3D pixel-art style of input_image_1: slate-blue and gunmetal megabuildings (#3b4c5e, #54687a), crisp dark outlines (#18212b), subtle neon cyan (#00e5ff), magenta (#ff3385) and amber (#ffaa2b) signs and lit windows, dark asphalt roads (#2f3844), and cool slate-teal forested hills (#2a4c54, #34585c).",
   sinosphere:
-    "Transform input_image_0 (aerial satellite map tile) into the exact East Asian Sinosphere 3D pixel-art style of input_image_1 in warm golden-hour sunlight: upturned dark-slate tiled eaves, jade-teal and imperial-gold glazed roofs, sunlit cedar timber walls, stone avenues, sculpted pines, pink sakura trees, and forested slopes.",
+    "Transform input_image_0 (aerial satellite map tile) into the exact East Asian Sinosphere 3D pixel-art style of input_image_1 in even bright daylight: upturned dark-slate tiled eaves, jade-teal and imperial-gold glazed roofs, sunlit cedar timber walls, light stone avenues, sculpted pines, pink sakura trees, and lush jade-green forested slopes.",
   rainforest:
     "Transform input_image_0 (aerial satellite map tile) into the exact overgrown rainforest solarpunk anime 3D pixel-art style of input_image_1: warm cedar timber buildings, terracotta gabled roofs, cascading emerald vines, dense tropical canopy with coral-red blossoms, and warm stone alleys.",
 };
@@ -67,11 +67,11 @@ const FOREST_STYLE_PROMPTS = {
   studioghibli:
     "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact hand-drawn Studio Ghibli foliage style of input_image_1: crisp slate-teal outlines, lush sunlit meadow-green and deep-pine tree canopies, grassy clearings, wooded ridges, and winding mountain paths.",
   cyberpunk:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact bright-twilight cel-shaded foliage style of input_image_1: crisp dark outlines, layered olive-pine and muted emerald tree canopies, contoured ridges, and wooded valleys.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact bright-twilight cel-shaded foliage style of input_image_1: crisp dark outlines (#18212b), layered cool slate-teal and muted pine-teal tree canopies (#2a4c54, #34585c), contoured ridges, and wooded valleys.",
   sinosphere:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact golden-hour East Asian cel-shaded foliage style of input_image_1: crisp dark outlines, layered ink-pine and warm-olive forested slopes, limestone ridges, and occasional pink sakura trees.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact even-daylight East Asian cel-shaded foliage style of input_image_1: crisp dark outlines, layered lush jade-green and pine tree canopies, shaded green valleys, and occasional pink sakura trees.",
   rainforest:
-    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact tropical anime cel-shaded jungle canopy style of input_image_1: crisp dark outlines, dense layered emerald and deep-jungle tree canopies with tiny coral-red blossoms, mossy ridges, and wooded valleys.",
+    "Transform input_image_0 (aerial satellite map tile of natural forested hills and mountains) into the exact even-daylight tropical anime cel-shaded jungle canopy style of input_image_1: crisp dark outlines, dense layered sunlit emerald-green tree canopies with tiny coral-red blossoms, mossy ridges, and wooded valleys.",
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
