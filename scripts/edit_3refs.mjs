@@ -8,19 +8,9 @@ const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 
 const EDITS = [
   {
-    file: 'sinosphere_ref_16x9.jpg',
-    prompt:
-      'Edit input_image_0 to have completely uniform, even daylight color balance across the entire image: replace the warm tan-brown rocky hill in the top-left with lush jade-green pine forest matching the green trees, remove any harsh yellow-golden cast so roads are clean light-stone grey-cream, keep the exact East Asian dark-slate and jade-teal pagoda roofs, pink sakura trees, and clear jade-teal canal water.',
-  },
-  {
     file: 'cyber_ref_16x9.jpg',
     prompt:
-      'Edit input_image_0 to have completely uniform, even cool overcast twilight lighting and color temperature across the entire image: replace the tan desert hill in the top-left and warm olive-green grass with deep cool slate-teal and muted pine-teal foliage (#2a4c54, #34585c) matching the cool steel-blue buildings (#3b4c5e, #54687a), dark asphalt roads (#2f3844), neon cyan/magenta/amber accents, and deep steel-teal canal water (#2b5769).',
-  },
-  {
-    file: 'rainforest_ref_16x9.jpg',
-    prompt:
-      'Edit input_image_0 to have completely uniform, even glare-free daylight lighting across the entire image: replace the orange-tan cliff in the top-left with lush emerald rainforest foliage, brighten deep shadows slightly so all jungle canopies share one even lush emerald-green tone with subtle coral-red blossoms, warm cedar and terracotta roofs, and light warm stone paths.',
+      'Edit input_image_0 into vibrant v5 Cyberpunk Night City isometric pixel-art with rich color variety across buildings: give different towers distinct varied facade colors (deep indigo-violet #332e59, cool steel-blue #445a70, dark teal-slate #26505c, warm charcoal-plum #42354a), bright glowing neon cyan (#00e5ff), hot magenta (#ff3385), electric purple (#a855f7), and warm amber (#ffaa2b) rooftop signs, trim strips, and lit windows, while keeping the forested hills cool slate-teal (#2a4c54) with zero tan/brown desert.',
   },
 ];
 
