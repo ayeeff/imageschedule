@@ -1,0 +1,162 @@
+[
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13386-7145-sat.jpg",
+    "tileId": "z14/13386/7145",
+    "waterPct": "~67.3%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7145-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13387-7145-sat.jpg",
+    "tileId": "z14/13387/7145",
+    "waterPct": "~80.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13387-7145-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13388-7145-sat.jpg",
+    "tileId": "z14/13388/7145",
+    "waterPct": "~44.1%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13388-7145-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13389-7145-sat.jpg",
+    "tileId": "z14/13389/7145",
+    "waterPct": "~18.0%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13389-7145-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13386-7146-sat.jpg",
+    "tileId": "z14/13386/7146",
+    "waterPct": "~48.1%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7146-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13387-7146-sat.jpg",
+    "tileId": "z14/13387/7146",
+    "waterPct": "~52.1%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13387-7146-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13388-7146-sat.jpg",
+    "tileId": "z14/13388/7146",
+    "waterPct": "~25.8%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13388-7146-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13389-7146-sat.jpg",
+    "tileId": "z14/13389/7146",
+    "waterPct": "~9.3%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13389-7146-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13386-7147-sat.jpg",
+    "tileId": "z14/13386/7147",
+    "waterPct": "~34.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7147-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13387-7147-sat.jpg",
+    "tileId": "z14/13387/7147",
+    "waterPct": "~56.9%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13387-7147-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13388-7147-sat.jpg",
+    "tileId": "z14/13388/7147",
+    "waterPct": "~29.0%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13388-7147-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13389-7147-sat.jpg",
+    "tileId": "z14/13389/7147",
+    "waterPct": "~29.2%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13389-7147-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13386-7148-sat.jpg",
+    "tileId": "z14/13386/7148",
+    "waterPct": "~16.7%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13386-7148-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13387-7148-sat.jpg",
+    "tileId": "z14/13387/7148",
+    "waterPct": "~22.2%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13387-7148-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13388-7148-sat.jpg",
+    "tileId": "z14/13388/7148",
+    "waterPct": "~11.3%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13388-7148-isometric.jpg"
+  },
+  {
+    "city": "hongkong",
+    "style": "isometric",
+    "ref": "isometric_ref.jpg",
+    "satFile": "hongkong-z14-13389-7148-sat.jpg",
+    "tileId": "z14/13389/7148",
+    "waterPct": "~11.5%",
+    "bridges": "yes",
+    "saveAs": "hongkong-z14-13389-7148-isometric.jpg"
+  }
+]
