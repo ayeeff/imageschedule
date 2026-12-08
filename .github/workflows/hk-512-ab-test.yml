@@ -1,0 +1,50 @@
+name: Hong Kong 512x512 A/B Test (FLUX.2 Klein 4B)
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs_path:
+        description: "Jobs JSON path"
+        required: false
+        default: "hk_pre1207_test/jobs_16ab.json"
+      mode:
+        description: "ab (both ref1024 and ref512) or ref512_only"
+        required: false
+        default: "ab"
+
+jobs:
+  run-hk-512-ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies (sharp)
+        run: npm install --no-audit --no-fund
+      - name: Run 512x512 with 1024 refs
+        if: ${{ inputs.mode != 'ref512_only' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          JOBS_PATH: ${{ inputs.jobs_path || 'hk_pre1207_test/jobs_16ab.json' }}
+          SAT_ROOT: hk_pre1207_test/sat
+          OUT_SIZE: "512"
+          REF_SIZE: "1024"
+        run: node scripts/run_hk_512_ab.mjs
+      - name: Run 512x512 with 512 refs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          JOBS_PATH: ${{ inputs.jobs_path || 'hk_pre1207_test/jobs_16ab.json' }}
+          SAT_ROOT: hk_pre1207_test/sat
+          OUT_SIZE: "512"
+          REF_SIZE: "512"
+        run: node scripts/run_hk_512_ab.mjs
+      - name: Upload A/B outputs and summaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: hk-512-ab-results
+          path: hk_pre1207_test/out_*
+          retention-days: 7
