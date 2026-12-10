@@ -1,0 +1,38 @@
+name: Hong Kong Rainforest 456 Satellite-Backed Cells
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies (sharp)
+        run: npm install --no-audit --no-fund
+      - name: Render satellite-backed remaining cells with FLUX.2 Klein 4B
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          JOBS_PATH: hk_rainforest_470/jobs.json
+          SAT_ROOT: hk_rainforest_470/sat
+          OUT_ROOT: hk_rainforest_470/out
+          OUT_SIZE: "512"
+          REF_SIZE: "512"
+          MAX_GATE_ATTEMPTS: "3"
+        run: node scripts/run_hk_styles.mjs
+      - name: Upload rendered outputs and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hk-rainforest-470-rendered
+          path: hk_rainforest_470/out/
+          retention-days: 7
+          if-no-files-found: error
