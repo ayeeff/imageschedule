@@ -20,19 +20,19 @@ import { regionalUrbanBlock, regionForCity, REGIONAL_PRESETS } from "./regional_
 export { FULL_BLEED_CLAUSE, regionalUrbanBlock, regionForCity, REGIONAL_PRESETS };
 
 const NADIR_PREFIX =
-  "Strict 90-degree vertical nadir satellite map illustration, flat top-down orthographic plan view looking straight down at the ground, zero 3D tilt, zero isometric projection. Exactly preserve the spatial layout, boundaries, and color regions of input_image_0.";
+  "Orthographic 2.5D high-angle top-down map illustration: keep the ground plane, layout, boundaries, and color regions strictly locked to the exact 2D planimetric layout of input_image_0 so all edges align seamlessly. Extrude structures vertically in subtle high-angle 2.5D relief showing short south-facing elevations, varied 2.5D top surfaces, and crisp cast shadows anchored to their exact footprints in input_image_0.";
 
 const NADIR_SUFFIX =
-  "Clean 2D vector cartography style, flat cel-shaded colors, overhead nadir perspective.";
+  "Clean cel-shaded 2.5D cartography style, crisp dark ink outlines, consistent high-angle orthographic relief with varied colors on neighboring structures.";
 
 const UNIFIED_WATER_RULE =
   "Render ONLY the blue-masked regions as flat open sea and bay water; solid dry hillside ground everywhere outside the blue mask.";
 
 const UNIFIED_URBAN_FOREST_RULES =
-  "Render all grey and white linear roads, multi-lane highways, overpasses, and bridges continuously across the terrain without interruption. Fill the entire urban and suburban footprint with dense, tightly packed rows of small individual residential houses, compact flat-roofed urban buildings, and narrow streets matching the exact built footprint — never replace residential blocks with empty grey plazas or large parks. Render all green regions strictly as a dense, unbroken mountain forest or park made exclusively of flat, round top-down circular leaf canopies with natural brown dirt clearings, rocky mountain ridges, and olive-green grassy slopes in any open terrain gaps; zero roads, zero buildings, zero tree trunks, and zero pointed conifer spires inside the green canopy. Completely dry inland terrain, solid ground everywhere.";
+  "Render all grey and white linear roads, multi-lane highways, overpasses, and bridges continuously across the terrain without interruption. Fill the entire urban and suburban footprint with dense, tightly packed 2.5D extruded buildings and narrow streets matching the exact built footprint — give neighboring buildings varied roof and facade colors within the style palette rather than repeating one uniform color, and never replace residential blocks with empty grey plazas or large parks. Render all green regions strictly as a dense, unbroken mountain forest or park made of layered cel-shaded 2.5D tree canopies with natural brown dirt clearings, rocky mountain ridges, and olive-green grassy slopes in any open terrain gaps; zero roads and zero buildings inside the green canopy. Completely dry inland terrain, solid ground everywhere.";
 
 const UNIFIED_COASTAL_URBAN_FOREST_RULES =
-  "Render all grey and white linear roads, multi-lane highways, overpasses, and bridges continuously across the terrain and water without interruption. Fill the entire urban and suburban footprint with dense, tightly packed rows of small individual residential houses, compact flat-roofed urban buildings, and narrow streets matching the exact built footprint — never replace residential blocks with empty grey plazas or large parks. Render all green and dark-earth regions across the hillside strictly as a dense, unbroken mountain forest or park made exclusively of flat, round top-down circular leaf canopies with natural brown dirt clearings, rocky slopes, and olive-green meadow patches in any forest gaps; zero roads, zero buildings, zero tree trunks, and zero pointed conifer spires inside the green canopy. Solid dry hillside ground everywhere outside the blue mask.";
+  "Render all grey and white linear roads, multi-lane highways, overpasses, and bridges continuously across the terrain and water without interruption. Fill the entire urban and suburban footprint with dense, tightly packed 2.5D extruded buildings and narrow streets matching the exact built footprint — give neighboring buildings varied roof and facade colors within the style palette rather than repeating one uniform color, and never replace residential blocks with empty grey plazas or large parks. Render all green and dark-earth regions across the hillside strictly as a dense, unbroken mountain forest or park made of layered cel-shaded 2.5D tree canopies with natural brown dirt clearings, rocky slopes, and olive-green meadow patches in any forest gaps; zero roads and zero buildings inside the green canopy. Solid dry hillside ground everywhere outside the blue mask.";
 
 function formatQuadrantRegion(ul, ur, ll, lr, minFrac = 0.35) {
   const hasUL = ul >= minFrac, hasUR = ur >= minFrac, hasLL = ll >= minFrac, hasLR = lr >= minFrac;
@@ -260,7 +260,8 @@ export function buildCellPrompt({ style, promptClass, mode, waterPctLabel, bridg
     ? `, including shallow bay water areas (${mudflatPctLabel || "present"}) which must also be painted as calm flat stylized deep-blue open water`
     : "";
   const anchor = spatialAnchor ? ` ${spatialAnchor.trim()}` : "";
-  const regionalBlock = regionalUrbanBlock(city);
+  const isStylizedTheme = ["sinosphere", "studioghibli", "cyberpunk", "rainforest"].includes(String(style || "").toLowerCase());
+  const regionalBlock = isStylizedTheme ? "" : regionalUrbanBlock(city);
   const regionalSuffix = regionalBlock ? ` ${regionalBlock}` : "";
 
   if (promptClass === "FOREST") {
