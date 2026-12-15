@@ -24,9 +24,6 @@ const NADIR_PREFIX =
 const NADIR_SUFFIX =
   "Clean 2D hand-drawn line art, flat cel-shaded colors, no tilt, no isometric perspective.";
 
-const NO_RED_LINE_CLAUSE =
-  "CRITICAL: The red boundary line in input_image_0 is ONLY an invisible mask guide — NEVER draw or leave any red line, red outline, red curb, or red stroke in the final image; completely erase all red pixels into seamless natural ground, shoreline, or foliage.";
-
 function formatQuadrantRegion(ul, ur, ll, lr, minFrac = 0.35) {
   const hasUL = ul >= minFrac, hasUR = ur >= minFrac, hasLL = ll >= minFrac, hasLR = lr >= minFrac;
   const count = (hasUL ? 1 : 0) + (hasUR ? 1 : 0) + (hasLL ? 1 : 0) + (hasLR ? 1 : 0);
@@ -76,7 +73,7 @@ export function describeSpatialAnchors({ sourceCover = null, sourceWater = null,
     if (!region) return "";
     return promptClass === "WATER_ONLY"
       ? ` The ${region} is deep blue open water — keep it 100% calm and empty.`
-      : ` The ${region} is deep blue open water — snap coastal edges cleanly to the red shoreline boundary and keep land strictly on the non-water side.`;
+      : ` The ${region} is deep blue open water — snap coastal edges cleanly to the concrete seawall shoreline and keep land strictly on the non-water side.`;
   }
   const cArr = sourceCover && sourceCover.kinds ? decodeBlockMap(sourceCover.kinds) : null;
   const cGrid = sourceCover && sourceCover.grid ? Number(sourceCover.grid) : 0;
@@ -85,7 +82,7 @@ export function describeSpatialAnchors({ sourceCover = null, sourceWater = null,
   if (!region) return "";
   return promptClass === "FOREST"
     ? ` The ${region} green region is an unbroken, dense wild forest canopy with zero structures.`
-    : ` The ${region} green region is an unbroken, dense wild forest canopy with zero roads and zero buildings; keep urban footprints strictly outside the red forest boundary.`;
+    : ` The ${region} green region is an unbroken, dense wild forest canopy with zero roads and zero buildings; keep urban footprints strictly outside the textured green forest edge.`;
 }
 
 export const WATER_STYLE_PROMPTS = {
@@ -172,12 +169,12 @@ export function buildCellPrompt({ style, promptClass, mode, waterPctLabel, bridg
 
   if (promptClass === "FOREST") {
     const waterClause = hasVerifiedWater
-      ? ` CRITICAL: ${waterPctLabel} of input_image_0 is verified open water, clearly marked in blue inside the red outline — replace it with ONLY calm, empty, flat stylized water${mudflatNote}, erase the red line, and put NO structures on it.${bridgeKeep}`
+      ? ` CRITICAL: ${waterPctLabel} of input_image_0 is verified open water, clearly marked as blue rippled water bordered by a grey concrete seawall — keep it ONLY calm, empty, flat stylized water${mudflatNote} with NO structures on it.${bridgeKeep}`
       : "";
-    return `${styleBase}${anchor} Follow input_image_0 strictly: keep the terrain inside the forest red outline faithful to input_image_0 — preserve the exact ridges, paths, clearings, shadows, and tree cover in the same positions, erase the red line cleanly into natural greenery, and draw ZERO buildings, courtyards, or roads inside the forest red outline or within 20m. Use input_image_1 ONLY for tree linework and foliage palette.${waterClause} ${NADIR_SUFFIX} ${NO_RED_LINE_CLAUSE} ${FULL_BLEED_CLAUSE}`;
+    return `${styleBase}${anchor} Follow input_image_0 strictly: keep the textured green forest canopy faithful to input_image_0 — preserve the exact ridges, paths, clearings, shadows, and dense tree crowns in the same positions, and draw ZERO buildings, courtyards, or roads inside the forest canopy. Use input_image_1 ONLY for tree linework and foliage palette.${waterClause} ${NADIR_SUFFIX} ${FULL_BLEED_CLAUSE}`;
   }
   if (promptClass === "LAND") {
-    return `${styleBase}${anchor} The red boundary line marks the exact edge where the wild forest meets the town: keep the terrain inside the green forest region unbroken and faithful to input_image_0 (exact ridges, paths, clearings, and tree cover; ZERO roads, ZERO buildings inside or within 20m). Outside the forest boundary, match every road, intersection, park, and building footprint of input_image_0. Use input_image_1 ONLY for art style and palette. ${NADIR_SUFFIX} ${NO_RED_LINE_CLAUSE} ${FULL_BLEED_CLAUSE}`;
+    return `${styleBase}${anchor} Keep the textured green forest canopy unbroken and faithful to input_image_0 (exact ridges, paths, clearings, and dense top-down tree crowns; ZERO roads, ZERO buildings inside the green canopy). Outside the forest canopy, match every road, intersection, park, and building footprint of input_image_0 strictly from 90-degree top-down. Use input_image_1 ONLY for art style and palette. ${NADIR_SUFFIX} ${FULL_BLEED_CLAUSE}`;
   }
   if (promptClass === "WATER_ONLY") {
     const bridgeRule =
@@ -187,14 +184,14 @@ export function buildCellPrompt({ style, promptClass, mode, waterPctLabel, bridg
     const mudflatSentence = hasMudflatWater
       ? ` Shallow bay water areas (${mudflatPctLabel || "present"}) are calm open water — render them as flat empty stylized water with zero structures.`
       : "";
-    return `${styleBase}${anchor} CRITICAL: ${waterPctLabel} of input_image_0 is verified open water marked in blue inside the red shoreline boundary — keep all water areas 100% calm, empty, flat stylized water with zero structures inside or within 20m, and erase the red line cleanly into natural shoreline.${mudflatSentence} ${bridgeRule} Use input_image_1 ONLY for palette and ink style; NEVER copy its layout or geometry. ${NADIR_SUFFIX} ${NO_RED_LINE_CLAUSE} ${FULL_BLEED_CLAUSE}`;
+    return `${styleBase}${anchor} CRITICAL: ${waterPctLabel} of input_image_0 is verified open water marked as blue rippled water — keep all blue water areas 100% calm, empty, flat stylized water with zero structures inside, matching the natural shoreline edge.${mudflatSentence} ${bridgeRule} Use input_image_1 ONLY for palette and ink style; NEVER copy its layout or geometry. ${NADIR_SUFFIX} ${FULL_BLEED_CLAUSE}`;
   }
   // WATER_STYLE - coastal / mixed, water present but land dominates.
   const bridgeRule = bridgesLabel === "yes"
     ? " Preserve ONLY the real bridges, piers, or causeways explicitly visible in input_image_0."
     : "";
-  const waterClause = ` CRITICAL: ${waterPctLabel} of input_image_0 is verified open water marked in blue inside the red shoreline boundary — keep all blue water areas 100% calm, empty, flat stylized water${mudflatNote} with ZERO structures inside or within 20m.${bridgeRule}`;
-  return `${styleBase}${anchor}${waterClause} The red shoreline boundary marks the exact coastal edge separating open water from land. Keep any green forest region faithful to input_image_0 (exact ridges, paths, clearings, and tree cover; ZERO structures inside or within 20m). Match the exact coastline, road grid, and building footprints of input_image_0. Use input_image_1 ONLY for style and palette. ${NADIR_SUFFIX} ${NO_RED_LINE_CLAUSE} ${FULL_BLEED_CLAUSE}`;
+  const waterClause = ` CRITICAL: ${waterPctLabel} of input_image_0 is verified open water marked as blue rippled water bordered by a concrete seawall — keep all blue water areas 100% calm, empty, flat stylized water${mudflatNote} with ZERO structures inside.${bridgeRule}`;
+  return `${styleBase}${anchor}${waterClause} Keep any textured green forest region faithful to input_image_0 (exact ridges, paths, clearings, and dense top-down tree crowns; ZERO structures inside). Match the exact seawall coastline, road grid, and building footprints of input_image_0. Use input_image_1 ONLY for style and palette. ${NADIR_SUFFIX} ${FULL_BLEED_CLAUSE}`;
 }
 
 // Retry prefixes. Only the failing constraint is restated, never softened
@@ -206,7 +203,7 @@ export function retryPrefix({ promptClass, failures = [] } = {}) {
   // lock", so the water-specific failures are named first.
   const list = (Array.isArray(failures) ? failures : []).map(String);
   if (list.some((f) => f.startsWith("G18-deep-dropped-water"))) {
-    return "RESTORE THE OPEN WATER: verified open water inside the red outline was replaced by forest, land and buildings; keep every blue water area water in its exact position, with no land, trees, buildings, walls or structures on or beside it.";
+    return "RESTORE THE OPEN WATER: verified open water was replaced by forest, land and buildings; keep every blue rippled water area water in its exact position up to the concrete seawall, with no land, trees, buildings, walls or structures on it.";
   }
   if (list.some((f) => f.startsWith("G12-dropped-water"))) {
     return "RESTORE THE OPEN WATER: the verified open water in input_image_0 was dropped; keep all blue water in place and draw land only where input_image_0 shows real land.";
