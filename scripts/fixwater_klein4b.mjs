@@ -786,23 +786,23 @@ const allowWater = waterFractionVerified ? waterFraction >= WATER_FRACTION_MODE_
         // as soon as nothing else is outstanding; gateOk stays false, so the
         // tile is not promoted until a person has looked at it.
         const outstanding = rendererFixableFailures(lastFailures);
-        if (!ok && gTry < MAX_GATE_ATTEMPTS && outstanding.length > 0) {
-          console.log(`  [retry] ${job.saveAs} attempt ${gTry} failed (${outstanding.join(",")}) - the next attempt restates that constraint`);
-        }
-        if (outstanding.length === 0) {
-          gateOk = ok;
-          break;
-        }
         const score = cSat - Math.max(0, cRef)
           - ((isForest || isHeavyWater) ? Math.max(0, genCover.builtFrac - satCover.builtFrac) * 2 : 0)
           - (!allowWater ? genCover.waterFrac * 3 : 0)
           - gates.failures.length * 0.5;
-        if (!best || score > best.score) {
+        if (outstanding.length === 0 || !best || score > best.score) {
           best = {
             outBuf, cSat, cRef, ok, attempt: gTry, score, composite,
             genBuilt: genCover.builtFrac, genForest: genCover.forestFrac, genWater: genCover.waterFrac,
             waterScreen, gateFailures: gates.failures, compare, waterPolicy,
           };
+        }
+        if (outstanding.length === 0) {
+          gateOk = ok;
+          break;
+        }
+        if (!ok && gTry < MAX_GATE_ATTEMPTS) {
+          console.log(`  [retry] ${job.saveAs} attempt ${gTry} failed (${outstanding.join(",")}) - the next attempt restates that constraint`);
         }
         if (ok) { gateOk = true; break; }
       }
