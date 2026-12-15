@@ -62,7 +62,7 @@ const MAX_GATE_ATTEMPTS = Number(process.env.MAX_GATE_ATTEMPTS || 3);
 // changes what the model is shown, so it is an explicit opt-in until measured.
 const WATER_MARK_INPUT = process.env.WATER_MARK_INPUT === "1";
 const PRECONDITION_LFW = process.env.PRECONDITION_LFW === "1";
-const CLASS_STYLE_REFS = process.env.CLASS_STYLE_REFS === "1";
+const CLASS_STYLE_REFS = process.env.CLASS_STYLE_REFS !== "0";
 // Post-render water cutout composite (lib/water_composite.mjs). Opt-in only
 // (WATER_COMPOSITE=1) now that 2-pass pre-render satellite patching handles
 // water/forest conditioning before FLUX without slicing coastal buildings.
@@ -345,14 +345,21 @@ for (const ref of new Set(jobs.map((j) => j.ref))) {
   refEdgeCache.set(ref, await edgeVec(rb));
 }
 
+const STYLE_REF_ALIASES = { studioghibli: "ghibli", cyberpunk: "cyber" };
+
 function resolveStyleRef(job, promptClass) {
   if (!CLASS_STYLE_REFS || !job.style) return job.ref;
   const suffix = promptClass === "FOREST" ? "forest" : promptClass === "WATER_ONLY" ? "water" : "";
   if (!suffix) return job.ref;
-  const candidate = `${job.style}_ref_${suffix}.jpg`;
-  const resolved = path.resolve(path.dirname(path.resolve(job.ref)), candidate);
-  if (fs.existsSync(resolved)) return candidate;
-  if (fs.existsSync(path.resolve(candidate))) return candidate;
+  const styleKey = String(job.style).toLowerCase();
+  const names = [`${styleKey}_ref_${suffix}.jpg`];
+  if (STYLE_REF_ALIASES[styleKey]) names.push(`${STYLE_REF_ALIASES[styleKey]}_ref_${suffix}.jpg`);
+  const refDir = job.ref ? path.dirname(path.resolve(job.ref)) : process.cwd();
+  for (const candidate of names) {
+    const resolved = path.resolve(refDir, candidate);
+    if (fs.existsSync(resolved)) return candidate;
+    if (fs.existsSync(path.resolve(candidate))) return candidate;
+  }
   return job.ref;
 }
 

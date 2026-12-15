@@ -374,7 +374,25 @@ for (const job of jobs) {
   });
   const prompt = builtPrompt.prompt;
 
-  const picture2 = job.picture2 || job.nbr || job.ref;
+  const basePicture2 = job.picture2 || job.nbr || job.ref;
+  const classStyleRefsEnabled = process.env.CLASS_STYLE_REFS !== "0";
+  const styleAliases = { studioghibli: "ghibli", cyberpunk: "cyber" };
+  let picture2 = basePicture2;
+  if (classStyleRefsEnabled && job.style && !job.picture2 && !job.nbr) {
+    const suffix = promptClass === "FOREST" ? "forest" : promptClass === "WATER_ONLY" ? "water" : "";
+    if (suffix) {
+      const styleKey = String(job.style).toLowerCase();
+      const names = [`${styleKey}_ref_${suffix}.jpg`];
+      if (styleAliases[styleKey]) names.push(`${styleAliases[styleKey]}_ref_${suffix}.jpg`);
+      const refDir = basePicture2 ? path.dirname(path.resolve(basePicture2)) : process.cwd();
+      for (const candidate of names) {
+        if (fs.existsSync(path.resolve(refDir, candidate)) || fs.existsSync(path.resolve(candidate))) {
+          picture2 = candidate;
+          break;
+        }
+      }
+    }
+  }
   let picture2Width = 0;
   let picture2Height = 0;
   if (picture2 && fs.existsSync(path.resolve(picture2))) {

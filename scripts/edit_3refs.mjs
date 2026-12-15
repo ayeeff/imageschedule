@@ -5,41 +5,68 @@ import sharp from 'sharp';
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
-const SRC_FILE = 'rainforest_ref_16x9.jpg';
 
 const EDITS = [
   {
-    file: 'isometric_ref_16x9.jpg',
+    src: 'sinosphere_ref_forest.jpg',
+    file: 'isometric_ref_forest.jpg',
     prompt:
-      'Restyle input_image_0 into classic SimCity / isometric.nyc daylight pixel-art 2.5D architectural cartography, keeping the exact 2.5D high-angle orthographic layout, varied building shapes, and cast shadows. Give neighboring buildings distinct varied colors (warm terracotta, sandstone, cream limestone, slate-blue, sage-green, brick-red, and glass-teal) with rooftop HVAC units and water towers, clean sandy-beige streets with crosswalks, green park trees, concrete seawall, and calm teal-blue harbour water. Crisp 1px dark ink outlines, full-bleed, no text, no borders.',
+      'Restyle input_image_0 into classic SimCity / isometric.nyc daylight cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render layered emerald and bright green pixel-art broadleaf tree canopies with crisp 1px dark ink outlines, natural sandy-beige dirt clearings, rocky ridges, and thin mountain trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
   },
   {
-    file: 'ghibli_ref_16x9.jpg',
+    src: 'sinosphere_ref_forest.jpg',
+    file: 'studioghibli_ref_forest.jpg',
     prompt:
-      'Restyle input_image_0 into hand-drawn Studio Ghibli cel-shaded 2.5D cartography, keeping the exact 2.5D high-angle orthographic layout, varied building shapes, and cast shadows. Use dark slate-teal outlines (#1e313d), cream-white stucco walls (#f5f2e1), and give neighboring buildings distinct varied roof colors (mossy meadow-green #6ea855, warm terracotta #cc6b47, ochre-gold, slate-blue, and coral-brick), sandy-beige roads (#d6b68b), lush green trees with marigold orange flowers (#e8a848), stone seawall, and calm mint-teal water (#4db3a2). Full-bleed, no text, no borders.',
+      'Restyle input_image_0 into hand-drawn Studio Ghibli cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render lush sunlit meadow-green and deep-emerald tree canopies with dark slate-teal ink outlines (#1e313d), tiny marigold orange wildflower accents (#e8a848), grassy clearings, wooded ridges, and winding mountain trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
   },
   {
-    file: 'cyber_ref_16x9.jpg',
+    src: 'sinosphere_ref_forest.jpg',
+    file: 'cyberpunk_ref_forest.jpg',
     prompt:
-      'Restyle input_image_0 into glare-free overcast twilight Cyberpunk Night City 2.5D pixel-art cartography, keeping the exact 2.5D high-angle orthographic layout, varied building shapes, and cast shadows. Give neighboring buildings distinct varied facade and roof colors (deep indigo-violet #332e59, steel-blue #445a70, dark teal-slate #26505c, charcoal-plum #42354a, gunmetal #54687a) with crisp dark outlines (#18212b) and bright neon cyan (#00e5ff), hot magenta (#ff3385), electric purple, and warm amber (#ffaa2b) rooftop trim and lit windows, dark asphalt avenues (#2f3844), cool slate-teal park trees (#2a4c54), and deep steel-teal water (#2b5769). Balanced mid-tone exposure, never pitch-black, no text, no borders.',
+      'Restyle input_image_0 into glare-free overcast twilight Cyberpunk Night City cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render layered cool slate-teal and muted emerald-teal tree canopies (#2a4c54, #34585c) with crisp dark outlines (#18212b), dark slate rocky ridges, and dim mountain trails. Balanced mid-tone exposure, never pitch-black, zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
   },
   {
-    file: 'sinosphere_ref_16x9.jpg',
+    src: 'sinosphere_ref_forest.jpg',
+    file: 'rainforest_ref_forest.jpg',
     prompt:
-      'Restyle input_image_0 into bright daylight East Asian Sinosphere cel-shaded 2.5D architectural cartography, keeping the exact 2.5D high-angle orthographic layout, varied building shapes, and cast shadows. Transform roofs into sweeping upturned tiled eaves, pagodas, courtyard compounds, and timber halls, giving neighboring buildings distinct varied colors distributed across every block (imperial-gold #eb9b1c, sacred lapis-teal #19639e, jade-green #22734f, cinnabar-vermilion #d12130, warm cedar timber, white plaster, and charcoal-slate), warm stone streets with glowing amber and crimson lanterns, layered green pine and blooming pink sakura trees, stone seawall, and clear jade-teal water (#327e7c). Full-bleed, no text, no borders.',
+      'Restyle input_image_0 into lush tropical Rainforest Solarpunk cel-shaded 2.5D jungle canopy cartography, keeping the exact top-down 2.5D terrain layout. Render dense layered sunlit emerald-green and lime tropical tree canopies (#2d6e36, #4fa347, #8bc34a) with dark forest-ink outlines (#1d2b22), bright coral-red flower clusters (#e05246), mossy ridges, and winding jungle trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
+  },
+  {
+    src: 'sinosphere_ref_water.jpg',
+    file: 'isometric_ref_water.jpg',
+    prompt:
+      'Restyle input_image_0 into classic SimCity / isometric.nyc daylight cel-shaded open harbour water cartography. Uniform calm teal-blue open water with subtle gentle cel-shaded water ripples and crisp 1px dark ink linework. Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
+  },
+  {
+    src: 'sinosphere_ref_water.jpg',
+    file: 'studioghibli_ref_water.jpg',
+    prompt:
+      'Restyle input_image_0 into hand-drawn Studio Ghibli cel-shaded open sea water cartography. Uniform calm mint-teal open water (#4db3a2) with subtle gentle cel-shaded water ripples and dark slate-teal ink linework (#1e313d). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
+  },
+  {
+    src: 'sinosphere_ref_water.jpg',
+    file: 'cyberpunk_ref_water.jpg',
+    prompt:
+      'Restyle input_image_0 into glare-free overcast twilight Cyberpunk Night City cel-shaded open sea water cartography. Uniform calm deep steel-teal open water (#2b5769) with subtle gentle cel-shaded water ripples and crisp dark outlines (#18212b). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
+  },
+  {
+    src: 'sinosphere_ref_water.jpg',
+    file: 'rainforest_ref_water.jpg',
+    prompt:
+      'Restyle input_image_0 into bright daylight tropical Rainforest Solarpunk cel-shaded open sea water cartography. Uniform calm turquoise-jade open water (#3b9c8f) with subtle gentle cel-shaded water ripples and dark forest-ink linework (#1d2b22). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
   },
 ];
 
 fs.mkdirSync('edited_refs', { recursive: true });
-const imgBuf = fs.readFileSync(SRC_FILE);
 
 for (const item of EDITS) {
+  const imgBuf = fs.readFileSync(item.src);
   const form = new FormData();
   form.append('prompt', item.prompt);
   form.append('width', '1024');
   form.append('height', '576');
   form.append('steps', '4');
-  form.append('input_image_0', new Blob([imgBuf], { type: 'image/jpeg' }), SRC_FILE);
+  form.append('input_image_0', new Blob([imgBuf], { type: 'image/jpeg' }), item.src);
 
   const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/run/${MODEL}`, {
     method: 'POST',
