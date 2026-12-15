@@ -345,19 +345,21 @@ for (const ref of new Set(jobs.map((j) => j.ref))) {
   refEdgeCache.set(ref, await edgeVec(rb));
 }
 
-const STYLE_REF_ALIASES = { studioghibli: "ghibli", cyberpunk: "cyber" };
+const STYLE_REF_ALIASES = { ghibli: "studioghibli", cyber: "cyberpunk" };
 
-function resolveStyleRef(job, promptClass) {
-  if (!CLASS_STYLE_REFS || !job.style) return job.ref;
-  const suffix = promptClass === "FOREST" ? "forest" : promptClass === "WATER_ONLY" ? "water" : "";
-  if (!suffix) return job.ref;
+function resolveStyleRef(job, _promptClass) {
+  if (!job.style) return job.ref;
   const styleKey = String(job.style).toLowerCase();
-  const names = [`${styleKey}_ref_${suffix}.jpg`];
-  if (STYLE_REF_ALIASES[styleKey]) names.push(`${STYLE_REF_ALIASES[styleKey]}_ref_${suffix}.jpg`);
+  const canonical = STYLE_REF_ALIASES[styleKey] || styleKey;
   const refDir = job.ref ? path.dirname(path.resolve(job.ref)) : process.cwd();
-  for (const candidate of names) {
-    const resolved = path.resolve(refDir, candidate);
-    if (fs.existsSync(resolved)) return candidate;
+  const candidates = [
+    `${canonical}_ref_master.jpg`,
+    `${canonical}_ref_1x1.jpg`,
+    `${styleKey}_ref_master.jpg`,
+    `${styleKey}_ref_1x1.jpg`,
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(path.resolve(refDir, candidate))) return candidate;
     if (fs.existsSync(path.resolve(candidate))) return candidate;
   }
   return job.ref;

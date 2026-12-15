@@ -6,82 +6,86 @@ const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 
-const EDITS = [
+const STYLES = [
   {
-    src: 'sinosphere_ref_forest.jpg',
-    file: 'isometric_ref_forest.jpg',
+    key: 'isometric',
     prompt:
-      'Restyle input_image_0 into classic SimCity / isometric.nyc daylight cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render layered emerald and bright green pixel-art broadleaf tree canopies with crisp 1px dark ink outlines, natural sandy-beige dirt clearings, rocky ridges, and thin mountain trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
+      'Elevated 45-degree isometric miniature city map illustration, fine-grained dense urban blocks, diagonal avenues, small detailed buildings with two visible side facades and pitched or detailed roofs in varied colors (terracotta, sandstone, cream, slate-blue, sage-green, brick-red, glass-teal), lush street trees and park foliage, natural sandy-green shoreline meeting smooth turquoise coastal water in the lower right corner with natural shoreline waves and no piers, no jetties, no boxy seawalls. Crisp hand-inked architectural outlines, warm daylight, soft directional drop shadows, cohesive cel-shaded isometric game-art palette, uniform 1:10000 miniature map scale, full-bleed edge to edge, no borders, no text.',
   },
   {
-    src: 'sinosphere_ref_forest.jpg',
-    file: 'studioghibli_ref_forest.jpg',
+    key: 'studioghibli',
     prompt:
-      'Restyle input_image_0 into hand-drawn Studio Ghibli cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render lush sunlit meadow-green and deep-emerald tree canopies with dark slate-teal ink outlines (#1e313d), tiny marigold orange wildflower accents (#e8a848), grassy clearings, wooded ridges, and winding mountain trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
+      'Elevated 45-degree isometric miniature city map illustration in hand-drawn Studio Ghibli cel-shaded style, fine-grained dense urban blocks, diagonal avenues, small detailed buildings with two visible side facades and pitched roofs in varied colors (mossy meadow-green, warm terracotta, ochre-gold, slate-blue, cream-white stucco, coral-brick), lush street trees with marigold orange flowers, natural sandy-green shoreline meeting smooth mint-teal coastal water in the lower right corner with natural shoreline waves and no piers, no jetties, no boxy seawalls. Crisp dark slate-teal hand-inked outlines, warm daylight, soft directional drop shadows, uniform 1:10000 miniature map scale, full-bleed edge to edge, no borders, no text.',
   },
   {
-    src: 'sinosphere_ref_forest.jpg',
-    file: 'cyberpunk_ref_forest.jpg',
+    key: 'cyberpunk',
     prompt:
-      'Restyle input_image_0 into glare-free overcast twilight Cyberpunk Night City cel-shaded 2.5D mountain forest cartography, keeping the exact top-down 2.5D terrain layout. Render layered cool slate-teal and muted emerald-teal tree canopies (#2a4c54, #34585c) with crisp dark outlines (#18212b), dark slate rocky ridges, and dim mountain trails. Balanced mid-tone exposure, never pitch-black, zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
+      'Elevated 45-degree isometric miniature city map illustration in glare-free overcast twilight Cyberpunk Night City cel-shaded pixel-art style, fine-grained dense urban blocks, diagonal avenues, small detailed futuristic buildings and towers with two visible side facades and varied roof/facade colors (deep indigo-violet, steel-blue, dark teal-slate, charcoal-plum, gunmetal) accented with neon cyan, hot magenta, electric purple, and warm amber trim and lit windows, dark asphalt streets, slate-teal park trees, natural dark rocky-sand shoreline meeting smooth deep steel-teal coastal water in the lower right corner with natural shoreline waves and no piers, no jetties, no boxy seawalls. Crisp dark ink outlines, balanced mid-tone exposure, uniform 1:10000 miniature map scale, full-bleed edge to edge, no borders, no text.',
   },
   {
-    src: 'sinosphere_ref_forest.jpg',
-    file: 'rainforest_ref_forest.jpg',
+    key: 'rainforest',
     prompt:
-      'Restyle input_image_0 into lush tropical Rainforest Solarpunk cel-shaded 2.5D jungle canopy cartography, keeping the exact top-down 2.5D terrain layout. Render dense layered sunlit emerald-green and lime tropical tree canopies (#2d6e36, #4fa347, #8bc34a) with dark forest-ink outlines (#1d2b22), bright coral-red flower clusters (#e05246), mossy ridges, and winding jungle trails. Zero buildings, zero roads, zero water, full-bleed, no text, no borders.',
+      'Elevated 45-degree isometric miniature city map illustration in lush overgrown Rainforest Solarpunk cel-shaded style, fine-grained dense urban blocks, diagonal stone avenues, small detailed timber and stone buildings with two visible side facades and varied roof colors (sun-baked terracotta, rust-red, warm cedar, moss-green, ochre-thatch, weathered teal-copper) draped in emerald vines, dense tropical canopy trees with coral-red flower clusters, natural sandy-green shoreline meeting smooth turquoise-jade coastal water in the lower right corner with natural shoreline waves and no piers, no jetties, no boxy seawalls. Crisp dark forest-ink outlines, warm daylight, soft directional drop shadows, uniform 1:10000 miniature map scale, full-bleed edge to edge, no borders, no text.',
   },
   {
-    src: 'sinosphere_ref_water.jpg',
-    file: 'isometric_ref_water.jpg',
+    key: 'sinosphere',
     prompt:
-      'Restyle input_image_0 into classic SimCity / isometric.nyc daylight cel-shaded open harbour water cartography. Uniform calm teal-blue open water with subtle gentle cel-shaded water ripples and crisp 1px dark ink linework. Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
-  },
-  {
-    src: 'sinosphere_ref_water.jpg',
-    file: 'studioghibli_ref_water.jpg',
-    prompt:
-      'Restyle input_image_0 into hand-drawn Studio Ghibli cel-shaded open sea water cartography. Uniform calm mint-teal open water (#4db3a2) with subtle gentle cel-shaded water ripples and dark slate-teal ink linework (#1e313d). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
-  },
-  {
-    src: 'sinosphere_ref_water.jpg',
-    file: 'cyberpunk_ref_water.jpg',
-    prompt:
-      'Restyle input_image_0 into glare-free overcast twilight Cyberpunk Night City cel-shaded open sea water cartography. Uniform calm deep steel-teal open water (#2b5769) with subtle gentle cel-shaded water ripples and crisp dark outlines (#18212b). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
-  },
-  {
-    src: 'sinosphere_ref_water.jpg',
-    file: 'rainforest_ref_water.jpg',
-    prompt:
-      'Restyle input_image_0 into bright daylight tropical Rainforest Solarpunk cel-shaded open sea water cartography. Uniform calm turquoise-jade open water (#3b9c8f) with subtle gentle cel-shaded water ripples and dark forest-ink linework (#1d2b22). Zero land, zero islands, zero boats, zero piers, zero buildings, zero trees, full-bleed, no text, no borders.',
+      'Elevated 45-degree isometric miniature city map illustration in bright daylight East Asian Sinosphere cel-shaded style, fine-grained dense urban blocks, diagonal stone avenues, small detailed traditional buildings, courtyard compounds, and pagodas with two visible side facades, sweeping upturned tiled eaves, and varied roof/facade colors across every block (imperial-gold, sacred lapis-teal, jade-green, cinnabar-vermilion, warm cedar timber, white plaster, charcoal-slate), glowing red/amber lanterns, pine and blooming pink sakura trees, natural sandy-green shoreline meeting smooth clear jade-teal coastal water in the lower right corner with natural shoreline waves and no piers, no jetties, no boxy seawalls. Crisp dark ink outlines, warm daylight, soft directional drop shadows, uniform 1:10000 miniature map scale, full-bleed edge to edge, no borders, no text.',
   },
 ];
 
-fs.mkdirSync('edited_refs', { recursive: true });
-
-for (const item of EDITS) {
-  const imgBuf = fs.readFileSync(item.src);
-  const form = new FormData();
-  form.append('prompt', item.prompt);
-  form.append('width', '1024');
-  form.append('height', '576');
-  form.append('steps', '4');
-  form.append('input_image_0', new Blob([imgBuf], { type: 'image/jpeg' }), item.src);
-
+async function runFlux(form) {
   const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/run/${MODEL}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${TOKEN}` },
     body: form,
   });
-  if (!res.ok) throw new Error(`API ${res.status} for ${item.file}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
   const ct = res.headers.get('content-type') || '';
-  let outBuf;
   if (ct.includes('application/json')) {
     const json = await res.json();
-    outBuf = Buffer.from(json.result.image, 'base64');
-  } else {
-    outBuf = Buffer.from(await res.arrayBuffer());
+    return Buffer.from(json.result.image, 'base64');
   }
-  await sharp(outBuf).resize(1024, 576).jpeg({ quality: 94 }).toFile(path.join('edited_refs', item.file));
-  console.log('Edited', item.file);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+fs.mkdirSync('edited_refs', { recursive: true });
+
+for (const s of STYLES) {
+  // 1. Generate 1024x1024 true 45-degree oblique master
+  const f1 = new FormData();
+  f1.append('prompt', s.prompt);
+  f1.append('width', '1024');
+  f1.append('height', '1024');
+  f1.append('steps', '4');
+  const raw1x1 = await runFlux(f1);
+  const buf1x1 = await sharp(raw1x1).resize(1024, 1024, { fit: 'cover' }).jpeg({ quality: 94 }).toBuffer();
+  fs.writeFileSync(path.join('edited_refs', `${s.key}_ref_master.jpg`), buf1x1);
+  fs.writeFileSync(path.join('edited_refs', `${s.key}_ref_1x1.jpg`), buf1x1);
+
+  // 2. Outpaint horizontally to 1024x576 while keeping identical 576x576 center scale
+  const center576 = await sharp(buf1x1).resize(576, 576, { fit: 'fill' }).toBuffer();
+  const seed16x9 = await sharp(center576)
+    .extend({ top: 0, bottom: 0, left: 224, right: 224, extendWith: 'mirror' })
+    .jpeg({ quality: 92 })
+    .toBuffer();
+
+  const f2 = new FormData();
+  f2.append(
+    'prompt',
+    'Seamlessly outpaint and extend the left and right edges of input_image_0 horizontally to fill the 16:9 frame while keeping the central urban and coastal scene, building scale, 45-degree oblique projection, line weights, and colors completely unchanged. Full-bleed edge to edge, no borders, no text.'
+  );
+  f2.append('width', '1024');
+  f2.append('height', '576');
+  f2.append('steps', '4');
+  f2.append('input_image_0', new Blob([seed16x9], { type: 'image/jpeg' }), `${s.key}_seed.jpg`);
+  const raw16x9 = await runFlux(f2);
+  const out16x9 = await sharp(raw16x9)
+    .resize(1024, 576, { fit: 'fill' })
+    .composite([{ input: center576, left: 224, top: 0 }])
+    .jpeg({ quality: 94 })
+    .toBuffer();
+  fs.writeFileSync(path.join('edited_refs', `${s.key}_ref_16x9.jpg`), out16x9);
+  fs.writeFileSync(path.join('edited_refs', `${s.key}_ref.jpg`), out16x9);
+  console.log('Built 4 refs for', s.key);
 }
