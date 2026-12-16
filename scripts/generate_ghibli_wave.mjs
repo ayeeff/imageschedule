@@ -14,11 +14,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { requirePreflight, requirePostflightPassed } from "./lib/gate_enforce.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGETS_PATH = path.join(ROOT, "targets.json");
 const STATE_PATH = path.join(ROOT, "state", "patched.json");
-const STYLE_REF_PATH = path.join(ROOT, "ghibli_ref.jpg");
+const STYLE_REF_PATH = path.join(ROOT, "studioghibli_ref.jpg");
 const REFS_DIR = path.join(ROOT, "refs");
 const ARTWORK_DIR = path.join(ROOT, "artwork");
 
@@ -144,6 +145,11 @@ async function main() {
     console.log("All 137 cities are complete!");
     return;
   }
+
+  // Gate stage 1 is mandatory: every quadrant this run would pay for must be
+  // cleared by a preflight artifact before the first generation call.
+  const gateUnits = queue.flatMap((slug) => [0, 1].flatMap((qy) => [0, 1].map((qx) => slug + "/" + qx + "-" + qy)));
+  requirePreflight({ units: gateUnits, label: "generate_ghibli_wave" });
 
   const styleBuf = fs.readFileSync(STYLE_REF_PATH);
 

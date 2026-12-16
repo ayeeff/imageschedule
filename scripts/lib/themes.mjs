@@ -9,7 +9,7 @@ export const THEMES = {
   studioghibli: {
     suffix: "studioghibli",
     label: "Studio Ghibli 3D Pixel Art",
-    styleRef: "ghibli_ref.jpg",
+    styleRef: "studioghibli_ref.jpg",
     styleMime: "image/jpeg",
     stateFile: "state/r2-full-studioghibli.json",
     bg: { r: 214, g: 182, b: 139, alpha: 1 },
@@ -31,7 +31,7 @@ export const THEMES = {
   cyberpunk: {
     suffix: "cyberpunk",
     label: "Cyberpunk Night City 3D Pixel Art",
-    styleRef: "cyber_ref.jpg",
+    styleRef: "cyberpunk_ref.jpg",
     styleMime: "image/jpeg",
     stateFile: "state/r2-full-cyberpunk.json",
     bg: { r: 46, g: 58, b: 72, alpha: 1 },
